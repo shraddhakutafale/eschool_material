@@ -1,0 +1,35 @@
+<h2 mat-dialog-title style="background-color: #007bff; color: white; padding: 10px; border-radius: 5px;">
+  Configure Tax
+</h2>
+  <!-- Select Tax Type -->
+  <div class="field-group mt-2">
+    <label class="field-label">Select Tax Type *</label>
+    <mat-form-field appearance="outline" class="small-input">
+      <mat-select>
+        <mat-option value="gst_india">GST (India)</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <!-- GST Type -->
+  <div class="field-group">
+    <label class="field-label">GST Type *</label>
+    <mat-radio-group class="radio-group">
+      <mat-radio-button value="igst">IGST</mat-radio-button>
+      <mat-radio-button value="cgst_sgst" checked>CGST & SGST</mat-radio-button>
+    </mat-radio-group>
+  </div>
+
+  <!-- Add Discount Field -->
+  <div class="field-group">
+    <label class="field-label">Add Discount</label>
+    <mat-form-field appearance="outline" class="small-input">
+      <input matInput type="number" placeholder="Enter discount %">
+    </mat-form-field>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="button-group">
+    <button mat-button type="button">Cancel</button>
+    <button mat-raised-button color="primary" type="submit">Save Changes</button>
+  </div>

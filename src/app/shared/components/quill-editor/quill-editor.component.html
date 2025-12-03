@@ -1,0 +1,17 @@
+  <button style="margin: 10px;" type="button" class="btn btn-sm btn-outline-primary" (click)="openMedia('image')">
+              <i class="bi bi-image"></i> Add Image
+            </button>
+
+<quill-editor
+  [(ngModel)]="editorContent"
+  (ngModelChange)="onEditorChange($event)"
+  [modules]="editorConfig"
+  (onEditorCreated)="onEditorCreated($event)">
+</quill-editor>
+
+<!-- Media library -->
+<app-media-library
+  *ngIf="showMediaLibrary"
+  (mediaSelected)="onMediaSelected($event)"
+  (close)="showMediaLibrary = false">
+</app-media-library>

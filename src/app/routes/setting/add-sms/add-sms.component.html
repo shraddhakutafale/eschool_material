@@ -1,0 +1,82 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Add SMS
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="smsForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+
+      <!-- Template ID -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Template ID:</label>
+          <input class="form-control" matInput formControlName="templateId" placeholder="Enter Template ID">
+          <div *ngIf="smsForm.get('templateId')?.invalid && smsForm.get('templateId')?.touched" class="text-danger">
+            Template ID is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- SMS Gateway URL -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">SMS Gateway URL:</label>
+          <input class="form-control" matInput formControlName="smsGatewayUrl" placeholder="Enter Gateway URL">
+          <div *ngIf="smsForm.get('smsGatewayUrl')?.invalid && smsForm.get('smsGatewayUrl')?.touched" class="text-danger">
+            Gateway URL is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- Auth Key -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Auth Key:</label>
+          <input class="form-control" matInput formControlName="authkey" placeholder="Enter Auth Key">
+          <div *ngIf="smsForm.get('authkey')?.invalid && smsForm.get('authkey')?.touched" class="text-danger">
+            Auth Key is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- API Element -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">API Element:</label>
+          <input class="form-control" matInput formControlName="apiElement" placeholder="Enter API Element">
+          <div *ngIf="smsForm.get('apiElement')?.invalid && smsForm.get('apiElement')?.touched" class="text-danger">
+            API Element is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- Updated User ID -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Updated User ID:</label>
+          <input class="form-control" matInput formControlName="updUserId" placeholder="Enter Updated User ID">
+          <div *ngIf="smsForm.get('updUserId')?.invalid && smsForm.get('updUserId')?.touched" class="text-danger">
+            Updated User ID is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- Updated Datetime -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Updated Datetime:</label>
+          <input class="form-control" matInput type="datetime-local" formControlName="updDatetime">
+          <div *ngIf="smsForm.get('updDatetime')?.invalid && smsForm.get('updDatetime')?.touched" class="text-danger">
+            Updated Datetime is required.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="smsForm.invalid" class="btn btn-primary btn-sm">Submit</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

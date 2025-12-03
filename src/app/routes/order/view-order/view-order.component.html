@@ -1,0 +1,48 @@
+<div class="dialog-container">
+    <div class="id-card">
+      <!-- Close Button -->
+      <button class="close-btn" (click)="close()">&times;</button>
+  
+      <!-- Customer Name and Order Details -->
+      <div class="customer-info">
+        <div class="customer-name"><strong>{{ order.businessNameFor }}</strong></div>
+        
+        <!-- Order Information -->
+        <div class="order-info">
+            <div><strong>Order No:</strong> {{ order.orderNo }}</div>
+            <div><strong>Order Date:</strong> {{ order.orderDate | date: 'yyyy/MM/dd' }}</div>
+            <div><strong>Mobile No:</strong> {{ order.mobileNo }}</div>
+          </div>
+          
+      </div>
+  
+      <!-- Table for Order Items -->
+      <table class="customer-details">
+        <thead>
+          <tr>
+            <th><input type="checkbox" /></th>
+            <th><strong>Item</strong></th>
+            <th><strong>Item Code</strong></th>
+            <th><strong>Unit Name</strong></th>
+            <th><strong>Unit Size</strong></th>
+            <th><strong>Quantity</strong></th>
+            <th><strong>Rate</strong></th>
+            <th><strong>Amount</strong></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of order.items">
+            <td><input type="checkbox" /></td>
+            <td>{{ item.item.itemName }}</td>
+            <td>{{ item.item.sku }}</td>
+            <td>{{ item.item.unitName }}</td>
+            <td>{{ item.item.unitSize }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.rate }}</td>
+            <td>{{ item.amount }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  

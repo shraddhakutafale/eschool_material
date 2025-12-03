@@ -1,0 +1,99 @@
+<page-header class="bg-green-50" />
+
+<div class="row">
+  <div class="col-sm-12" style="margin-bottom: 10px;">
+    <button class="m-x-4" mat-flat-button color="success" style="float: right;" (click)="add()"><mat-icon>add</mat-icon>Add Solution</button>
+    <button class="m-x-4" mat-flat-button style="float: right;" (click)="filters()"><mat-icon>settings</mat-icon>Filter</button>
+  </div>
+</div>
+<div class="row" style="margin-top: 10px;" *ngIf="showFields">
+  <div class="col-sm-12">
+    <mat-card class="filter">
+      <mat-card-content>
+        <div class="row col-sm-12">
+          <div class="col-sm-4 d-flex align-items-center">
+            <label class="col-sm-5 text-right">Service Name:</label>
+            <input type="text" [(ngModel)]="filter.itemName" placeholder="Enter Service Name" class="form-control col-sm-7">
+          </div>
+          <div class="col-sm-4 d-flex align-items-center">
+            <label class="col-sm-5 text-right">SKU</label>
+            <input type="text" [(ngModel)]="filter.sku" placeholder="Enter SKU" class="form-control col-sm-7">
+          </div>
+          <div class="col-sm-4 d-flex align-items-center">
+            <label class="col-sm-5 text-right">Base Pricing:</label>
+            <input type="text" [(ngModel)]="filter.mrp" placeholder="Enter Base Pricing" class="form-control col-sm-7">
+          </div>
+        </div>
+
+           <!-- New Row for Select Range -->
+           <div class="row col-sm-12" style="margin-top: 20px;">
+            <div class="col-sm-4 d-flex align-items-center">
+              <label class="col-sm-5 text-end text-nowrap">Select Range:</label>
+                <mat-select placeholder="Select Range"  class="form-control w-100" [(ngModel)]="filter.dateRange" (selectionChange)="onDateRangeChange()">
+                  <mat-option value="today">Current Date</mat-option>
+                  <mat-option value="last7days">Last 7 Days</mat-option>
+                  <mat-option value="last30days">Last 30 Days</mat-option>
+                </mat-select>
+            </div>
+
+            <div class="col-sm-4 d-flex align-items-center">
+            <label class="col-sm-5 text-right">Start Date:</label>
+            <input type="date" [(ngModel)]="filter.startDate" class="form-control col-sm-7">
+            </div>
+
+            <div class="col-sm-4 d-flex align-items-center">
+              <label class="col-sm-5 text-right">End Date:</label>
+              <input type="date" [(ngModel)]="filter.endDate" class="form-control col-sm-7">
+            </div>
+          </div>
+
+
+        <div class="row col-sm-12" style="margin-top: 20px">
+          <div class="col-sm-12 d-flex justify-content-end">
+            <button mat-raised-button class="buttonClass me-3" (click)="clearFilter()">
+              <mat-icon>settings_backup_restore</mat-icon>
+              Clear
+            </button>
+            <button mat-raised-button style="background-color: #1469C0; color: white;" (click)="filterSearch()">
+              <mat-icon>youtube_searched_for</mat-icon>
+              Search
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+<mat-paginator
+  [length]="totalRecords"
+  [pageSize]="pageSize"
+  [pageIndex]="page"
+  [pageSizeOptions]="[5, 10, 50, 100]"
+  (page)="changePage($event)"
+  (perPageChange)="changePageSize($event)"
+  >
+</mat-paginator>
+
+<mtx-grid
+  [data]="list"
+  [columns]="columns"
+  [loading]="isLoading"
+  [columnResizable]="columnResizable"
+  [multiSelectable]="multiSelectable"
+  [rowSelectable]="rowSelectable"
+  [hideRowSelectionCheckbox]="hideRowSelectionCheckbox"
+  [rowHover]="rowHover"
+  [rowStriped]="rowStriped"
+  [showToolbar]="showToolbar"
+  [toolbarTitle]="'Data Grid Toolbar'"
+  [columnHideable]="columnHideable"
+  [columnSortable]="columnSortable"
+  [columnPinnable]="columnPinnable"
+  [pageOnFront]="showPaginator"
+  [showPaginator]="showPaginator"
+  [pageSizeOptions]="[5, 10, 50, 100]"
+  [pageIndex]="0"
+  [pageSize]="5"
+  (sortChange)="changeSort($event)"
+  (selectionChange)="changeSelect($event)"
+/>

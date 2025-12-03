@@ -1,0 +1,75 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Add Batch Details
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="batchesForm" (ngSubmit)="onSubmit()">
+    <!-- Batch Name & Intake -->
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <label for="batch-name" class="form-label">Batch Name:</label>
+        <input
+          id="batch-name"
+          type="text"
+          class="form-control border rounded-3 p-2"
+          formControlName="batchName"
+          placeholder="Enter Batch Name"
+        />
+        <div *ngIf="batchesForm.get('batchName')?.invalid && batchesForm.get('batchName')?.touched" class="text-danger">
+          Please enter a valid Batch Name.
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="intake" class="form-label">Intake (Strength):</label>
+        <input
+          id="intake"
+          type="number"
+          class="form-control border rounded-3 p-2"
+          formControlName="intake"
+          placeholder="Enter Strength"
+        />
+        <div *ngIf="batchesForm.get('intake')?.invalid && batchesForm.get('intake')?.touched" class="text-danger">
+          Please enter a valid Intake.
+        </div>
+      </div>
+    </div>
+
+    <!-- Start Time & End Time -->
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <label for="start-time" class="form-label">Start Time:</label>
+        <input
+          id="start-time"
+          type="time"
+          class="form-control border rounded-3 p-2"
+          formControlName="startTime"
+        />
+        <div *ngIf="batchesForm.get('startTime')?.invalid && batchesForm.get('startTime')?.touched" class="text-danger">
+          Please enter a valid Start Time.
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="end-time" class="form-label">End Time:</label>
+        <input
+          id="end-time"
+          type="time"
+          class="form-control border rounded-3 p-2"
+          formControlName="endTime"
+        />
+        <div *ngIf="batchesForm.get('endTime')?.invalid && batchesForm.get('endTime')?.touched" class="text-danger">
+          Please enter a valid End Time.
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialog Actions -->
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="batchesForm.invalid" class="btn btn-primary btn-sm">
+        Submit
+      </button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

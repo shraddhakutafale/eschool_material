@@ -1,0 +1,18 @@
+<mat-dialog-content>
+    <div class="row col-sm-12">
+      <image-cropper
+  [imageChangedEvent]="imageChangedEvent"
+  [maintainAspectRatio]="false"  
+  format="png"
+  (imageCropped)="imageCropped($event)"
+  (imageLoaded)="imageLoaded($event)"
+  (cropperReady)="cropperReady()"
+  (loadImageFailed)="loadImageFailed()"
+></image-cropper>
+
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-raised-button (click)="onClose()">Close</button> <!-- Close button triggers onClose() -->
+  <button mat-raised-button color="primary" (click)="cropSelected()">Submit</button>
+</mat-dialog-actions>

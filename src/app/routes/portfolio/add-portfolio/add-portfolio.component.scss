@@ -1,0 +1,121 @@
+// Global Styles
+.container {
+  margin-top: 20px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+// Header Styling
+h4 {
+  font-weight: 600;
+  color: #333;
+}
+
+.btn-success {
+  background-color: #28a745;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease-in-out;
+  &:hover {
+    background-color: #218838;
+    transform: scale(1.05);
+  }
+}
+
+// Form Inputs
+.form-label {
+  font-weight: 500;
+  color: #555;
+}
+
+.form-control {
+  border-radius: 8px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+  &:focus {
+    border-color: #28a745;
+    box-shadow: 0px 0px 5px rgba(40, 167, 69, 0.5);
+  }
+}
+
+// Card Styles
+.card {
+  background: #f8f9fa;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+h5 {
+  font-weight: 600;
+  color: #444;
+}
+
+
+
+// Mat Tab Styling
+::ng-deep .mat-tab-label {
+  color: #333;
+  font-weight: 500;
+  text-transform: none;
+  transition: 0.3s;
+  &:hover {
+    color: #28a745;
+  }
+}
+
+::ng-deep .mat-tab-label-active {
+  color: #28a745;
+  font-weight: bold;
+}
+
+// Editor Toolbar
+.editor-toolbar {
+  display: flex;
+  gap: 10px;
+  background: #f1f1f1;
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: inset 0px 1px 3px rgba(0, 0, 0, 0.1);
+
+  button {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    color: #555;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+      color: #28a745;
+      transform: scale(1.1);
+    }
+  }
+}
+
+// Content Editor
+.content-editor {
+  min-height: 200px;
+  background: #fff;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-top: 10px;
+  transition: 0.3s;
+
+  &:focus {
+    border-color: #28a745;
+    box-shadow: 0px 0px 5px rgba(40, 167, 69, 0.5);
+  }
+}
+.upload-box {
+  background-size: cover; /* Ensure the image covers the area */
+  background-position: center; /* Center the image */
+  background-repeat: no-repeat; /* Prevent repeating */
+}

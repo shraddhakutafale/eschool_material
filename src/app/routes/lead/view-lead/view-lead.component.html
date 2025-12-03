@@ -1,0 +1,57 @@
+<div class="dialog-container">
+  <div class="id-card">
+
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Lead Name -->
+    <div class="lead-details">
+      <h2 class="lead-name">{{ lead?.fName }} {{ lead?.lName }}</h2>
+    </div>
+
+    <hr class="divider">
+
+    <div class="contact-info">
+      <!-- Email -->
+      <div class="contact-item">
+        <strong>Email:</strong> <span>{{ lead?.email }}</span>
+      </div>
+
+      <!-- Mobile -->
+      <div class="contact-item">
+        <strong>Mobile:</strong> <span>{{ lead?.primaryMobileNo }}</span>
+      </div>
+
+
+
+      <!-- Status Selection (Default: New) -->
+      <div class="contact-item">
+        <strong>Status:</strong>
+        <select [(ngModel)]="lead.status" >
+          <option [selected]="!lead.status || lead.status === 'New'" value="New">New</option>
+          <option value="FollowUp">FollowUp</option>
+          <option value="Converted">Converted</option>
+          <option value="Not Interested">Not Interested</option>
+        </select>
+      </div>
+
+      <!-- Follow-Up Date (Only for FollowUp) -->
+      <div class="contact-item" *ngIf="lead?.status === 'FollowUp'">
+        <strong>Follow-Up Date:</strong>
+        <input type="date" [(ngModel)]="lead.followUpDate">
+      </div>
+
+      <!-- Remark (For FollowUp & Converted) -->
+      <div class="contact-item" *ngIf="lead?.status === 'FollowUp' || lead?.status === 'Converted'">
+        <strong>Remark:</strong>
+        <textarea [(ngModel)]="lead.remark" placeholder="Enter your remark..."></textarea>
+      </div>
+    </div>
+
+    <!-- Save Button -->
+    <div class="button-container">
+      <button class="save-btn" (click)="saveLead()">Save</button>
+    </div>
+
+  </div>
+</div>

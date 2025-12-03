@@ -1,0 +1,49 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Add Subject Details
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="subjectsForm" (ngSubmit)="onSubmit()">
+    <!-- Subject Name -->
+    <div class="row mb-4">
+      <div class="col-md-12">
+        <label for="subject-name" class="form-label">Subject Name:</label>
+        <input
+          id="subject-name"
+          type="text"
+          class="form-control border rounded-3 p-2"
+          formControlName="subjectName"
+          placeholder="Enter Subject Name"
+        />
+        <div *ngIf="subjectsForm.get('subjectName')?.invalid && subjectsForm.get('subjectName')?.touched" class="text-danger">
+          Please enter a valid Subject Name.
+        </div>
+      </div>
+    </div>
+
+    <!-- Subject Description -->
+    <div class="row mb-4">
+      <div class="col-md-12">
+        <label for="subject-description" class="form-label">Subject Description:</label>
+        <textarea
+          id="subject-description"
+          rows="3"
+          class="form-control border rounded-3 p-2"
+          formControlName="description"
+          placeholder="Enter Subject Description"
+        ></textarea>
+        <div *ngIf="subjectsForm.get('description')?.invalid && subjectsForm.get('description')?.touched" class="text-danger">
+          Please enter a valid Subject Description.
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialog Actions -->
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="subjectsForm.invalid" class="btn btn-primary btn-sm">
+        Submit
+      </button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

@@ -1,0 +1,87 @@
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <!-- Top Bar with Buttons -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-people"></i>
+      Add New Part Details
+    </h4>
+    <div>
+      <button class="btn btn-success rounded-pill" (click)="addPart()">
+        <i class="bi bi-check2"></i>
+        Save Part
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="partForm">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card shadow-sm mb-4 p-3">
+
+          <div class="row">
+            <!-- Row 1: State, District, Constituency -->
+            <div class="col-md-4 mb-3">
+              <label class="form-label">State <span class="text-danger">*</span></label>
+       <select class="form-select" formControlName="stateName"
+        (change)="onStateChange($event)">
+  <option value="">Select State</option>
+  <option *ngFor="let state of stateList" [value]="state">
+    {{ state }}
+  </option>
+</select>
+
+
+
+
+
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+  <label class="form-label">District <span class="text-danger">*</span></label>
+<select class="form-select" formControlName="districtName">
+  <option value="">Select District</option>
+  <option *ngFor="let dist of districtList" [value]="dist">
+    {{ dist }}
+  </option>
+</select>
+
+
+
+</div>
+
+           <div class="col-md-4 mb-3">
+  <label class="form-label">Constituency <span class="text-danger">*</span></label>
+
+ <select class="form-select" formControlName="constituencyId"
+        (change)="onConstituencyChange($event)">
+  <option value="">Select Constituency</option>
+  <option *ngFor="let c of constituencyList" [value]="c.constituencyId">
+    {{ c.constituencyName }} ({{ c.constituencyCode }})
+  </option>
+</select>
+
+
+</div>
+
+          </div>
+
+          <div class="row">
+            
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Part No <span class="text-danger">*</span></label>
+              <input type="number" class="form-control" formControlName="partNo" />
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Part Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" formControlName="partName" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

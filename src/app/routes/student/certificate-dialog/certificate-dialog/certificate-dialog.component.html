@@ -1,0 +1,90 @@
+<div class="bg-white p-4 border shadow mt-4 rounded" style="width: 100%;" #certificateContent *ngIf="student?.firstName">
+  <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+    <h5 class="mb-0 fw-bold text-dark">View Certificate Details</h5>
+    <button class="btn btn-sm btn-light border" (click)="close()"><i class="bi bi-x-lg"></i></button>
+  </div>
+
+  <div class="row border-bottom pb-2 mb-3">
+    <div class="col-md-4"><p><strong>Sr. No:</strong> {{ student?.srNo || 'N/A' }}</p></div>
+    <div class="col-md-4 text-center"><p><strong>General Reg. No:</strong> <u> {{ student?.generalRegisterNo }}</u></p></div>
+    <div class="col-md-4 text-end"><p><strong>Medium:</strong> <u> {{ student?.medium }}</u></p></div>
+  </div>
+
+  <h4 class="text-center text-decoration-underline mb-1">CERTIFICATE</h4>
+
+  <div class="d-flex justify-content-between mb-3 mt-4">
+    <div><strong>Student ID:</strong> {{ student?.studentId }}</div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <p><strong>Name of the Student:</strong> {{ student?.firstName }}  {{ student?.lastName }}</p>
+      <p><strong>Mother's Name:</strong> {{ student?.motherName }}</p>
+      <p><strong>Mobile No:</strong> {{ student?.mobileNo }}</p>
+      <p><strong>Gender:</strong> {{ student?.gender }}</p>
+      <p><strong>Nationality:</strong> {{ student?.nationality }}</p>
+      <p><strong>Religion:</strong> {{ student?.religion }}</p>
+      <p><strong>Place of Birth:</strong> {{ student?.birthPlace}}</p>
+      <p><strong>Blood Group:</strong> {{ student?.bloodGroup }}</p>
+    </div>
+    <div class="col-md-6">
+      <p><strong>Cast:</strong> {{ student?.cast || student?.cast }}</p>
+      <p><strong>Sub-Cast:</strong> {{ student?.subCast }}</p>
+      <p><strong>Mother Tongue:</strong> {{ student?.motherTongue }}</p>
+      <p><strong>Category:</strong> {{ student?.category }}</p>
+      <p><strong>Aadhar No:</strong> {{ student?.aadharNo }}</p>
+      <p><strong>Physically Handicapped:</strong> {{ student?.physicallyHandicapped ? 'Yes' : 'No' }}</p>
+      <p><strong>Selected Courses:</strong> {{ student?.selectedCourses }}</p>
+    </div>
+  </div>
+
+  <div class="mb-3"><strong>Date of Birth:</strong> {{ student?.birthDate}}</div>
+
+  <div class="row mt-3">
+    <div class="col-md-6"><p><strong>Date of Admission:</strong> {{ student?.registeredDate || student?.admissionDate }}</p></div>
+    <div class="col-md-6"><p><strong>Leaving Date:</strong> {{ student?.dueDate || student?.leavingDate }}</p></div>
+  </div>
+
+  <div class="mt-5 d-flex justify-content-between">
+    <p><strong>Signature of Class Teacher</strong></p>
+    <p><strong>Principal's Signature</strong></p>
+  </div>
+
+  <div class="text-end mt-4  no-print">
+    <button class="btn btn-secondary me-2" (click)="printCertificate()">Print Certificate</button>
+  </div>
+</div>
+
+<!-- 
+
+<div class="certificate-border mt-4">
+  <div class="certificate-header">
+    <h2>INSTITUTE NAME</h2>
+    <p><em>Recognized by XYZ Authority | Affiliated with ABC</em></p>
+  </div>
+
+  <div class="certificate-title">
+    <h1>CERTIFICATE OF COMPLETION</h1>
+  </div>
+
+  <div class="certificate-body">
+    <p>This is to certify that</p>
+    <h2 class="recipient-name">John Doe</h2>
+    <p>has successfully completed the</p>
+    <h3 class="course-name">Full Stack Web Development</h3>
+    <p>Training program from</p>
+    <p><strong>01 January 2024</strong> to <strong>30 June 2024</strong></p>
+    <p>with <strong>Excellent</strong> performance.</p>
+  </div>
+
+  <div class="certificate-footer">
+    <div class="footer-section">
+      <p>___________________</p>
+      <p><strong>Instructor</strong></p>
+    </div>
+    <div class="footer-section">
+      <p>___________________</p>
+      <p><strong>Director</strong></p>
+    </div>
+  </div>
+</div> -->

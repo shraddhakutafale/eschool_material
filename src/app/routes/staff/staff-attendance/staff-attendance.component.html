@@ -1,0 +1,163 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<page-header class="bg-green-50" />
+
+<div class="row">
+  <div class="col-sm-12">
+    <!-- <button class="m-x-4" mat-flat-button color="success" style="float: right" (click)="add()">
+      <mat-icon>add</mat-icon>
+      Add Student
+    </button> -->
+    <button class="m-x-4" mat-flat-button style="float: right" (click)="filters()">
+      <mat-icon>settings</mat-icon>
+      Filter
+    </button>
+  </div>
+</div>
+<div class="row" style="margin-top: 10px" *ngIf="showFields">
+  <div class="col-sm-12">
+    <mat-card class="filter">
+      <mat-card-content>
+        <div class="row col-sm-12">
+          <div class="col-sm-6 d-flex align-items-center">
+            <label class="col-sm-5 text-end text-nowrap">First Name:</label>
+            <input
+              type="text"
+              [(ngModel)]="filter.empName"
+              placeholder="Enter First Name"
+              class="form-control col-sm-7"
+            />
+          </div>
+
+          <div class="col-sm-6 d-flex align-items-center">
+            <label class="col-sm-5 text-end text-nowrap">Last Name:</label>
+            <input
+              type="text"
+              [(ngModel)]="filter.empCode"
+              placeholder="Enter Last Name"
+              class="form-control col-sm-7"
+            />
+          </div>
+        </div>
+
+        <div class="row col-sm-12" style="margin-top: 20px">
+          <div class="col-sm-12 d-flex justify-content-end">
+            <button mat-raised-button class="buttonClass me-3" (click)="clearFilter()">
+              <mat-icon>settings_backup_restore</mat-icon>
+              Clear
+            </button>
+            <button
+              mat-raised-button
+              style="background-color: #055fb9; color: white"
+              (click)="filterSearch()"
+            >
+              <mat-icon>youtube_searched_for</mat-icon>
+              Search
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<div class="row" style="margin-top: 10px">
+  <div class="col-sm-4">
+<mat-form-field appearance="outline" style="height: 30px; font-size: 13px;"  class="w-100">
+      <mat-label>Academic Year</mat-label>
+      <mat-select [(ngModel)]="filter.academicYear" (ngModelChange)="filterSearch()">
+        <mat-option *ngFor="let year of academicYears" [value]="year">{{ year }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="col-sm-8" style="margin-top: 10px">
+    <mat-paginator
+      [length]="totalRecords"
+      [pageSize]="pageSize"
+      [pageIndex]="page"
+      [pageSizeOptions]="[5, 10, 50, 100]"
+      (page)="changePage($event)"
+      (perPageChange)="changePageSize($event)"
+    ></mat-paginator>
+  </div>
+</div>
+
+<div class="mat-table-wrapper">
+  <!-- Loader Spinner displayed while loading data -->
+  <div *ngIf="isLoading" class="loader-container">
+    <mat-progress-bar mode="indeterminate" diameter="50"></mat-progress-bar>
+  </div>
+  <mat-table [dataSource]="list" matSort class="mat-table">
+    <!-- Select All Checkbox in Header -->
+  <ng-container matColumnDef="select">
+      <mat-header-cell *matHeaderCellDef>
+        <mat-checkbox (change)="toggleAllRows($event.checked)" [checked]="isAllSelected()" [indeterminate]="isSomeSelected()"></mat-checkbox>
+      </mat-header-cell>
+      <mat-cell *matCellDef="let row">
+        <mat-checkbox (change)="toggleRow(row)" [checked]="selection.isSelected(row)"></mat-checkbox>
+      </mat-cell>
+    </ng-container>
+    <!-- Checkbox Column for Row Selection -->
+    <ng-container matColumnDef="empName">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Employee Name</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.empName }}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="empCode">
+      <mat-header-cell *matHeaderCellDef>Employee Code</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.empCode }}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="empCategory">
+      <mat-header-cell *matHeaderCellDef>Designation</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.empCategory }}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="empDoj">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Date Of joining</mat-header-cell>
+      <mat-cell *matCellDef="let row">
+        <a href="javascript:void(0)">{{ row.empDoj}}</a>
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="empDol">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Date Of leaving</mat-header-cell>
+      <mat-cell *matCellDef="let row">
+        <a href="javascript:void(0)">{{ row.empDol}}</a>
+      </mat-cell>
+    </ng-container>
+    <!-- In Time Column -->
+   <ng-container matColumnDef="inTime">
+    <mat-header-cell *matHeaderCellDef>In Time</mat-header-cell>
+    <mat-cell *matCellDef="let row">
+        <!-- <mat-form-field appearance="outline" class="time-field"> -->
+        <input matInput type="time" [(ngModel)]="row.inTime" >
+        <!-- </mat-form-field> -->
+    </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="outTime">
+    <mat-header-cell *matHeaderCellDef>Out Time</mat-header-cell>
+    <mat-cell *matCellDef="let row">
+        <!-- <mat-form-field appearance="outline" class="time-field"> -->
+        <input matInput type="time" [(ngModel)]="row.outTime" >
+        <!-- </mat-form-field> -->
+    </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="status">
+      <mat-header-cell *matHeaderCellDef>Status</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.status }}</mat-cell>
+    </ng-container>
+
+ <ng-container matColumnDef="action" stickyEnd>
+  <mat-header-cell *matHeaderCellDef mat-sort-header>Action</mat-header-cell>
+<mat-cell *matCellDef="let row">
+  <mat-slide-toggle
+  [checked]="row.present == 1"
+  (change)="onToggleAttendance(row, $event.checked)">
+</mat-slide-toggle>
+
+</mat-cell>
+
+</ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns" />
+    <mat-row *matRowDef="let row; columns: displayedColumns" />
+  </mat-table>
+</div>

@@ -1,0 +1,69 @@
+.mat-table-wrapper {
+  border: 1px solid #ccc;
+  overflow-x: auto;
+}
+
+.mat-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mat-header-cell,
+.mat-cell {
+  white-space: nowrap;
+  padding: 8px;
+}
+
+.mat-column-action {
+  min-width: 140px;
+  width: 140px;
+  position: sticky;
+  right: 0;
+  background: white; /* Prevents overlapping with content */
+  z-index: 10;
+  border-left: 1px solid #ddd;
+}
+
+
+.mat-header-row {
+  background-color: #f4f4f4;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.mat-row:hover {
+  background-color: #fafafa;
+}
+
+.btn-reset {
+  background-color: #f44336;
+  color: white;
+}
+
+.btn-search {
+  background-color: #1469c0;
+  color: white;
+}
+
+.dropdown-field {
+  width: 250px;
+  margin-right: 10px;
+}
+
+@media (max-width: 768px) {
+  .mat-header-cell,
+  .mat-cell {
+    font-size: 12px;
+  }
+
+  .dropdown-field {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .mat-table {
+    min-width: 600px;
+  }
+}

@@ -1,0 +1,38 @@
+<div class="dialog-container">
+  <div class="id-card">
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Profile Image & Name -->
+    <!-- <div class="profile-section">
+      <img [src]="getImageUrl(student.profilePic)" alt="Student Image" class="student-image">
+    </div> -->
+    <div class="customer-name"><strong>{{ student.firstName }} {{ student.middleName }} {{ student.lastName }}</strong></div>
+
+    <!-- Table for Receipt Details -->
+    <table class="receipt-table">
+      <thead>
+        <tr>
+          <th>Sr. No</th>
+          <th>Receipt No</th>
+          <th>Amount</th>
+          <th>Date</th>
+          <th>Print</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let receipt of student.receipts; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ receipt.receiptNo }}</td>
+          <td>{{ receipt.amount | currency: 'INR' }}</td>
+          <td>{{ receipt.date | date: 'dd/MM/yyyy' }}</td>
+          <td>
+            <button class="print-btn">
+              🖨 Print
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

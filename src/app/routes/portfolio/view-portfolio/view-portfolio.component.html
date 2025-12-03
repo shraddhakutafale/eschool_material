@@ -1,0 +1,35 @@
+<div class="dialog-container">
+  <div class="id-card">
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Profile Image -->
+    <div class="profile-section">
+      <img [src]="path + portfolio.profilePic || '/images/heros/img1.jpeg'"
+      alt="Portfolio Image" class="portfolio-photo">
+    </div>
+
+    <!-- Portfolio Details -->
+    <div class="portfolio-details">
+      <p class="portfolio-category">{{ portfolio.category }}</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Project Name -->
+    <div class="project-name">
+      <span>{{ portfolio.projectName }}</span>
+    </div>
+
+    <!-- Portfolio Description -->
+    <div class="portfolio-description">
+      <div *ngIf="!showFullDesc" [innerHTML]="portfolioShortDesc + '...'"></div>
+      <div *ngIf="showFullDesc" [innerHTML]="portfolio.description"></div>
+
+      <!-- Read More / Read Less Button -->
+      <a *ngIf="portfolio.description.length > 300" (click)="toggleDescription()" class="read-more">
+        {{ showFullDesc ? 'Read Less' : 'Read More' }}
+      </a>
+    </div>
+  </div>
+</div>

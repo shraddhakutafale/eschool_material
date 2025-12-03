@@ -1,0 +1,69 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Add Business
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="businessForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+
+      <!-- Business Name -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Business Name:</label>
+          <input class="form-control" matInput formControlName="businessName" placeholder="Enter Business Name">
+          <div *ngIf="businessForm.get('businessName')?.invalid && businessForm.get('businessName')?.touched" class="text-danger">
+            Please provide a valid Business Name.
+          </div>
+        </div>
+      </div>
+
+      <!-- Business Description -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Business Description:</label>
+          <textarea class="form-control" matInput formControlName="businessDesc" placeholder="Enter Business Description"></textarea>
+          <div *ngIf="businessForm.get('businessDesc')?.invalid && businessForm.get('businessDesc')?.touched" class="text-danger">
+            Please provide a valid Business Description.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Business Category:</label>
+          <mat-select formControlName="businessCategoryId" placeholder="Select Category" class="form-control" required>
+            <mat-option *ngFor="let category of businessCategories" [value]="category.categoryId">
+              {{category.categoryName}}
+            </mat-option>
+          </mat-select>
+          <div *ngIf="businessForm.get('businessCategory')?.invalid && businessForm.get('businessCategory')?.touched" class="text-danger">
+            Please provide a valid Business Category.
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Tenant:</label>
+          <mat-select formControlName="tenantName" placeholder="Select" class="form-control" required>
+            <mat-option *ngFor="let tenant of tenantNames" [value]="tenant.tenantName">
+              {{tenant.tenantName}}
+            </mat-option>
+          </mat-select>
+
+        </div>
+      </div>
+
+
+
+
+
+    </div>
+
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="businessForm.invalid" class="btn btn-primary btn-sm">Submit</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

@@ -1,0 +1,67 @@
+<div class="dialog-container">
+  <div class="service-card">
+
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Main Service Image -->
+    <div class="service-image-section">
+      <img [src]="path + service.coverImage || '/images/heros/img1.jpeg'"
+        alt="Service Image" class="service-photo">
+    </div>
+
+    <!-- Sub-Images (Thumbnails) -->
+    <!-- <div class="sub-images">
+      <img [src]="service.subImage1 || '/images/default-thumb1.jpeg'" alt="Sub Image 1" class="sub-image">
+      <img [src]="service.subImage2 || '/images/default-thumb2.jpeg'" alt="Sub Image 2" class="sub-image">
+      <img [src]="service.subImage3 || '/images/default-thumb3.jpeg'" alt="Sub Image 3" class="sub-image">
+    </div> -->
+    <div class="sub-images">
+      <img
+        *ngFor="let service of service.productImages?.split(',')"
+        [src]="getImageUrl(service) || '/images/default-thumb1.jpeg'"
+        alt="Sub Image"
+        class="sub-image"
+      />
+    </div>
+
+    <!-- Service Details -->
+    <div class="service-details">
+      <h2 class="service-name">{{ service.itemName }}</h2>
+
+      <div class="service-info">
+        <span class="service-label">HSN Code:</span>
+        <span class="service-value">{{ service.hsnCode }}</span>
+      </div>
+
+      <div class="service-info">
+        <span class="service-label">SKU:</span>
+        <span class="service-value">{{ service.sku }}</span>
+      </div>
+
+      <div class="service-info">
+        <span class="service-label">Category Name:</span>
+        <span class="service-value">
+          {{ getCategoryName(service.itemCategoryId) }}
+        </span>
+      </div>
+
+
+      <!-- <p class="service-description"><strong>Description:</strong> {{ service.description }}</p> -->
+
+      <!-- Pricing Section -->
+      <!-- <div class="pricing">
+        <div class="service-info">
+          <span class="service-label">Price:</span>
+          <span class="service-value">₹{{ service.price }}</span>
+        </div>
+
+        <div class="service-info">
+          <span class="service-label">Discount:</span>
+          <span class="service-value">{{ service.discount }}%</span>
+        </div>
+      </div> -->
+    </div>
+
+  </div>
+</div>

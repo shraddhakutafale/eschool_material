@@ -1,0 +1,48 @@
+<h2 mat-dialog-title class="bg-primary text-white p-3">Add Scrolling Item</h2>
+
+<form [formGroup]="scrollingForm" (ngSubmit)="onSubmit()">
+  <mat-dialog-content>
+    <div class="row">
+      <!-- Name -->
+      <div class="col-md-12 mb-3">
+        <label class="form-label">Name</label>
+        <input type="text" formControlName="name" class="form-control" placeholder="Enter name" />
+      </div>
+
+      <!-- Type -->
+      <div class="col-md-12 mb-3">
+        <label class="form-label">Type</label>
+        <select class="form-select" formControlName="type">
+          <option value="" disabled>Select Type</option>
+          <option value="URL">URL</option>
+          <option value="File">File</option>
+        </select>
+      </div>
+
+      <!-- Show input if type = URL -->
+      <div class="col-md-12 mb-3" *ngIf="scrollingForm.value.type === 'URL'">
+        <label class="form-label">URL Value</label>
+        <input type="text" formControlName="value" class="form-control" placeholder="Enter URL" />
+      </div>
+
+      <!-- Show file upload if type = File -->
+      <div class="col-md-12 mb-3" *ngIf="scrollingForm.value.type === 'File'">
+        <label class="form-label">Upload File</label>
+        <input type="file" class="form-control" (change)="onFileChange($event)" />
+        <small *ngIf="scrollingForm.value.originalName" class="text-muted">
+        </small>
+      </div>
+
+       <div class="col-md-12 mb-3">
+    <label class="form-label">Tag</label>
+    <input type="text" formControlName="tag" class="form-control" placeholder="Enter tag (e.g., New, Latest)" />
+  </div>
+    </div>
+  </mat-dialog-content>
+
+  <!-- Actions -->
+  <mat-dialog-actions align="end" class="mt-2">
+    <button mat-raised-button mat-dialog-close class="me-2">Cancel</button>
+    <button mat-raised-button color="primary" type="submit">Submit</button>
+  </mat-dialog-actions>
+</form>

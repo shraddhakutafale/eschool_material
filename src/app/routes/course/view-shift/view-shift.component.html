@@ -1,0 +1,34 @@
+<div class="dialog-container">
+  <div class="id-card">
+
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Shift Name (Full Width) -->
+    <div class="info-section shift-name">
+      <span class="info-label">Shift Name:</span>
+      <span class="info-value">{{ shift.shiftName }}</span>
+    </div>
+
+    <!-- Centered Start & End Times -->
+    <div class="centered-time">
+      <div>
+        <span class="info-label">Start Time:</span>
+        <span class="info-value">{{ shift.startTime }}</span>
+      </div>
+      <div>
+        <span class="info-label">End Time:</span>
+        <span class="info-value">{{ shift.endTime }}</span>
+      </div>
+    </div>
+
+
+    <!-- Centered Email Time -->
+    <div class="email-time">
+      <span class="info-label">Email Time:</span>
+      <span class="info-value">{{ shift.emailTime }}</span>
+    </div>
+
+
+  </div>
+</div>

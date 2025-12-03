@@ -1,0 +1,186 @@
+.receipt-table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  overflow-x: auto; /* Allows scrolling if needed */
+
+  margin-top: 15px;
+}
+
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.receipt-table th,
+.receipt-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.receipt-table th {
+  background-color: #f4f4f4;
+  font-weight: bold;
+}
+
+
+/* Background overlay */
+.dialog-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2); /* Light overlay */
+  z-index: 1000;
+}
+
+/* Student ID Card */
+.id-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Soft shadow */
+  width: 50vw; /* Makes the ID card take 90% of the viewport width */
+  max-width: 500px; /* Prevents it from being too wide on large screens */  width: 90%;
+  text-align: center;
+  position: relative;
+    width: 60vw; /* Increase width from 50vw */
+    max-width: 600px; /* Increase max-width from 500px */
+
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #d01515;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: #a00;
+}
+
+/* Profile Section */
+.profile-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.student-image {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #007bff; /* Blue border */
+}
+
+/* Student Name */
+.customer-name {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+/* Divider */
+.divider {
+  height: 1.5px;
+  background: #ddd;
+  margin: 12px 0;
+}
+
+/* Contact Info Section */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.contact-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  padding: 8px 10px;
+  background: #f9f9f9;
+  border-radius: 6px;
+}
+
+.contact-item strong {
+  color: #0d0d0d;
+}
+
+.contact-item span {
+  color: #333;
+  font-weight: 500;
+}
+.amount-split-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px; /* Adjust spacing between fields */
+  margin: 10px 0;
+}
+
+.amount-column, .split-column {
+  width: 48%; /* Ensures both columns take equal space */
+}
+
+.amount-column label, .split-column label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.amount-input, .split-input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.table-input {
+  width: 100%;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.input-row input {
+  text-align: center;
+}
+
+
+/* Size Buttons */
+.btn-outline-secondary,
+.btn-success {
+  background-color: #f5f5f5 !important;
+  border: 1px solid #d3d3d3 !important;
+  color: #333;
+}
+
+.btn-success {
+  background-color:#0056b3 !important;
+  color: white;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #d3d3d3 !important;
+}
+
+.btn-outline-success{
+  border: 1px solid #0056b3 !important;
+  color:black ;
+
+}
+

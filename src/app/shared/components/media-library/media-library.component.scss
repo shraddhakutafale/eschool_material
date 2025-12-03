@@ -1,0 +1,64 @@
+.media-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  .media-frame {
+    width: 100%;
+    height: 130px;   // 🔽 reduced height from 160px to 130px
+    overflow: hidden;
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &.selected {
+    border: 2px solid #c5c6c6;
+    box-shadow: 0 0 10px rgba(170, 171, 171, 0.5);
+  }
+}
+
+.media-checkbox {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #006c6b;
+  z-index: 2;
+}
+.media-side-panel {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  height: 100%;
+}
+
+.thumb-img {
+  max-width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.thumb-video {
+  max-width: 100%;
+  max-height: 150px;
+  border-radius: 6px;
+}
+.media-card .media-checkbox {
+  width: 16px;       /* smaller checkbox */
+  height: 16px;
+  top: 5px;          /* adjust position inside card */
+  right: 5px;
+}

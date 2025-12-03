@@ -1,0 +1,124 @@
+<!-- NGO Dashboard Cards Section -->
+<div class="dashboard">
+  <div class="card blue">
+    <h2>Total Donations</h2>
+    <h1>₹{{ totalDonations | number:'1.0-0' }}</h1>
+    <div class="progress-bar">
+      <div class="progress" [style.width.%]="(totalDonations / 2000000) * 100"></div>
+    </div>
+    <p>Yearly</p>
+  </div>
+
+
+  <div class="card purple">
+    <h2>Total Members</h2>
+    <h1>{{ totalMembers | number }}</h1>
+    <div class="progress-bar">
+      <div class="progress" [style.width.%]="memberProgress"></div>
+    </div>
+    <p>Active</p>
+  </div>
+
+
+  <div class="card green">
+    <h2>Total Revenue</h2>
+    <h1>₹{{ totalRevenue | number:'1.0-0' }}</h1>
+    <div class="progress-bar">
+      <div class="progress" [style.width.%]="revenueProgress"></div>
+    </div>
+    <p>Currently Running</p>
+  </div>
+
+
+  <div class="card orange">
+    <h2>Volunteers Active</h2>
+    <h1>45</h1>
+    <div class="progress-bar">
+      <div class="progress" style="width: 90%"></div>
+    </div>
+    <p>This Month</p>
+  </div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px;">
+
+  <!-- Left Column: Revenue Chart -->
+  <div style="flex: 1; min-width: 300px;">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Revenue</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div id="chart1"></div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div class="custom-card" style="flex: 1; min-width: 300px; max-height: 440px; display: flex; flex-direction: column;">
+    <div class="custom-card-header">
+      <h3>Today's Expired List</h3>
+    </div>
+    <div class="custom-card-content" style="overflow-y: auto; flex: 1;">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Mobile No</th>
+            <th>Last Joining Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let member of members">
+            <td>{{ member.name }}</td>
+            <td>{{ member.mobileNo }}</td>
+            <td>{{ member.lastJoiningDate }}</td>
+            <td>
+              <button class="btn btn-primary">Renew</button>
+              <button class="btn btn-secondary">Update Date</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="student-section" style="display: flex; gap: 20px; flex-wrap: wrap;">
+
+  <!-- Donation Card (Left Column) -->
+  <div class="student-card" style="flex: 1;">
+    <div class="card-header">
+      <h3>Donation List</h3>
+    </div>
+
+    <ul class="avatar-list">
+      <li class="avatar-item" *ngFor="let member of members">
+        <img src="/images/heros/img1.jpeg" [alt]="member.name" />
+        <div class="avatar-text">
+          <h4>{{ member.name }}</h4>
+          <span>₹{{ member.fees }} — {{ member.createdDate }}</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- DOB Card (Right Column) -->
+  <div class="student-card" style="flex: 1;">
+    <div class="card-header">
+      <h3>Member Birth Date List</h3>
+    </div>
+
+    <ul class="avatar-list">
+      <li class="avatar-item" *ngFor="let member of members">
+        <img src="/images/heros/img1.jpeg" [alt]="member.name" />
+        <div class="avatar-text">
+          <h4>{{ member.name }}</h4>
+          <span>{{ member.dob }}</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+</div>
+

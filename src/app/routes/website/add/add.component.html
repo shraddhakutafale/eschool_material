@@ -1,0 +1,102 @@
+<h2 mat-dialog-title class="bg-primary text-white p-3">Enter Link Details</h2>
+
+<mat-dialog-content class="p-3">
+
+  <!-- Text Block -->
+  <div *ngIf="isText">
+    <div class="patch-box">
+      <mat-icon color="primary">text_fields</mat-icon> <span>Text</span>
+    </div>
+
+  <!-- Enter Text -->
+<div class="mb-3">
+  <label for="enterText" class="form-label">Enter Text</label>
+  <textarea id="enterText" class="form-control" 
+            placeholder="Enter Text" 
+            [(ngModel)]="textValue" 
+            name="textValue"
+            rows="2"></textarea>
+</div>
+
+
+    <!-- Select Text Size -->
+    <div class="mb-3">
+      <label for="textSize" class="form-label">Select Text Size</label>
+      <select id="textSize" class="form-select"
+              [(ngModel)]="textSize" name="textSize">
+        <option value="big">Big Text</option>
+        <option value="medium">Medium Text</option>
+        <option value="small">Small Text</option>
+        <option value="xsmall">Extra Small Text</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Gallery Block -->
+  <div *ngIf="isGallery">
+    <div class="patch-box mb-3">
+      <mat-icon color="primary" class="me-2">collections</mat-icon>
+      <span>Gallery</span>
+    </div>
+
+    <div class="mb-3">
+      <label for="galleryLabel" class="form-label">Enter Label</label>
+      <input type="text" id="galleryLabel" class="form-control"
+             placeholder="Enter label" [(ngModel)]="galleryLabel" name="galleryLabel">
+    </div>
+
+    <!-- Show Selected Image Thumbnails -->
+    <div *ngIf="selectedGalleryFiles.length > 0" class="gallery-preview mt-2">
+      <p><strong>Selected Images:</strong></p>
+      <div class="preview-grid">
+        <div class="preview-item" *ngFor="let file of selectedGalleryFiles; let i = index">
+          <div class="img-wrapper">
+            <img [src]="file" alt="preview" />
+            <button mat-icon-button color="warn" class="remove-btn" (click)="removeImage(i)">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload Button -->
+    <div class="mb-3">
+      <input type="file" accept="image/*" multiple (change)="onGallerySelected($event)" hidden #galleryInput />
+      <div style="text-align: center; margin-top: 20px;">
+        <button mat-stroked-button color="primary" (click)="galleryInput.click()">
+          <mat-icon>image</mat-icon> Add Images
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF Block -->
+  <div *ngIf="isPdf">
+    <div class="patch-box">
+      <mat-icon color="warn">picture_as_pdf</mat-icon>
+      <span>PDF File</span>
+    </div>
+
+    <div class="mb-3">
+      <label for="pdfLabel" class="form-label">Enter Label</label>
+      <input type="text" id="pdfLabel" class="form-control"
+             placeholder="Enter label" [(ngModel)]="pdfLabel" name="pdfLabel">
+    </div>
+
+    <div class="col-md-12 mb-3">
+      <label class="form-label">Upload PDF File</label>
+      <input type="file" class="form-control"
+             accept="application/pdf" (change)="onPdfSelected($event)">
+    </div>
+  </div>
+
+</mat-dialog-content>
+
+<!-- Actions -->
+<mat-dialog-actions align="end" class="mt-2">
+  <button mat-raised-button mat-dialog-close class="me-2">Cancel</button>
+  <button mat-raised-button color="primary" type="submit" (click)="saveElement()">
+    Save Changes
+  </button>
+</mat-dialog-actions>

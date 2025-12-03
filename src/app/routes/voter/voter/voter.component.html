@@ -1,0 +1,203 @@
+<page-header class="bg-green-50" />
+
+<div class="row">
+  <div class="col-sm-12">
+    <button class="m-x-4" mat-flat-button color="success" style="float: right;" (click)="add()"><mat-icon>add</mat-icon>Add Voter</button>
+    <button class="m-x-4" mat-flat-button style="float: right;" (click)="filters()"><mat-icon>settings</mat-icon>Filter</button>
+    <!-- <button class="m-x-4" mat-flat-button style="float: right;" (click)="assign()"><mat-icon>assign</mat-icon>Assign</button> -->
+
+    <button mat-flat-button color="primary" style="float: right; margin-right: 10px;" (click)="addExcel()">
+  <mat-icon>file_download</mat-icon>
+  Import Excel
+</button>
+     <button mat-flat-button color="success" style="float: right; margin-right: 10px;" (click)="showInstructions = true">
+  <mat-icon>upload</mat-icon> Sample
+</button>
+
+<div *ngIf="showInstructions" class="popup-overlay">
+  <div class="popup-box">
+    <h3>Instructions</h3>
+    <p>Please review the instructions before downloading the sheet:</p>
+    <ul>
+      <li>Full Name (mandatory)</li>
+      <li>Gender (mandatory)</li>
+      <!-- <li>Mobile Number (mandatory)</li> -->
+    </ul>
+    <div class="popup-actions">
+      <button mat-button (click)="showInstructions = false">Cancel</button>
+      <button mat-flat-button color="primary" (click)="downloadTemplate()">Download</button>
+    </div>
+  </div>
+</div>
+
+  </div>
+</div>
+
+<div class="row" style="margin-top: 10px;" *ngIf="showFields">
+    <div class="col-sm-12">
+     <mat-card class="filter">
+  <mat-card-content>
+  <div class="row col-sm-12">
+  <!-- EPIC No -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">EPIC No:</label>
+    <input type="text" [(ngModel)]="filter.epic_no" placeholder="Enter EPIC No" class="form-control col-sm-7">
+  </div>
+
+  <!-- Full Name -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">Full Name:</label>
+    <input type="text" [(ngModel)]="filter.full_name" placeholder="Enter Full Name" class="form-control col-sm-7">
+  </div>
+
+  <!-- Husband/Father Name -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">Husband/Father Name:</label>
+    <input type="text" [(ngModel)]="filter.husband_father_name" placeholder="Enter Husband/Father Name" class="form-control col-sm-7">
+  </div>
+
+  <!-- Relation Type -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">Relation Type:</label>
+    <input type="text" [(ngModel)]="filter.relation_type" placeholder="Enter Relation Type" class="form-control col-sm-7">
+  </div>
+
+  <!-- First Name -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">First Name:</label>
+    <input type="text" [(ngModel)]="filter.first_name" placeholder="Enter First Name" class="form-control col-sm-7">
+  </div>
+
+  <!-- Last Name -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">Last Name:</label>
+    <input type="text" [(ngModel)]="filter.last_name" placeholder="Enter Last Name" class="form-control col-sm-7">
+  </div>
+
+  <!-- Father Name -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">Father Name:</label>
+    <input type="text" [(ngModel)]="filter.father_name" placeholder="Enter Father Name" class="form-control col-sm-7">
+  </div>
+
+  <!-- Age -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">Age:</label>
+    <input type="text" [(ngModel)]="filter.age" placeholder="Enter Age" class="form-control col-sm-7">
+  </div>
+
+  <!-- Gender -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">Gender:</label>
+    <input type="text" [(ngModel)]="filter.gender" placeholder="Enter Gender" class="form-control col-sm-7">
+  </div>
+
+  <!-- Address -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">Address:</label>
+    <input type="text" [(ngModel)]="filter.address" placeholder="Enter Address" class="form-control col-sm-7">
+  </div>
+
+  <!-- Booth No -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">Booth No:</label>
+    <input type="text" [(ngModel)]="filter.booth_no" placeholder="Enter Booth No" class="form-control col-sm-7">
+  </div>
+
+  <!-- Serial No -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">Serial No:</label>
+    <input type="text" [(ngModel)]="filter.serial_no" placeholder="Enter Serial No" class="form-control col-sm-7">
+  </div>
+
+  <!-- Part No -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">Part No:</label>
+    <input type="text" [(ngModel)]="filter.part_no" placeholder="Enter Part No" class="form-control col-sm-7">
+  </div>
+
+  <!-- Assembly Code -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">Assembly Code:</label>
+    <input type="text" [(ngModel)]="filter.assembly_code" placeholder="Enter Assembly Code" class="form-control col-sm-7">
+  </div>
+
+  <!-- Ward No -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">Ward No:</label>
+    <input type="text" [(ngModel)]="filter.ward_no" placeholder="Enter Ward No" class="form-control col-sm-7">
+  </div>
+
+  <!-- Source Page -->
+  <div class="col-sm-4 d-flex align-items-center">
+    <label class="col-sm-5 text-right">Source Page:</label>
+    <input type="text" [(ngModel)]="filter.source_page" placeholder="Enter Source Page" class="form-control col-sm-7">
+  </div>
+</div>
+
+
+ 
+  <!-- Buttons -->
+  <div class="row col-sm-12" style="margin-top: 20px;">
+    <div class="col-sm-12 d-flex justify-content-end">
+      <button mat-raised-button class="buttonClass me-3" (click)="clearFilter()">
+        <mat-icon>settings_backup_restore</mat-icon>
+        Clear
+      </button>
+      <button
+        mat-raised-button
+        style="background-color: #1469C0; color: white;"
+        (click)="filterSearch()"
+      >
+      
+        <mat-icon>youtube_searched_for</mat-icon>
+        Search
+      </button>
+    </div>
+  </div>
+</mat-card-content>
+
+</mat-card>
+
+    </div>
+  </div>
+<!-- Separate paginator to handle total count -->
+<mat-paginator
+  [length]="totalRecords"
+  [pageSize]="pageSize"
+  [pageIndex]="page"
+  [pageSizeOptions]="[5, 10, 50, 100]"
+  (page)="changePage($event)"
+  (perPageChange)="changePageSize($event)"
+  >
+</mat-paginator>
+
+<mtx-grid style="margin-top: 20px;"
+  [data]="list"
+  [columns]="columns"
+  [loading]="isLoading"
+  [columnResizable]="columnResizable"
+  [multiSelectable]="multiSelectable"
+  [rowSelectable]="rowSelectable"
+  [hideRowSelectionCheckbox]="hideRowSelectionCheckbox"
+  [rowHover]="rowHover"
+  [rowStriped]="rowStriped"
+  [showToolbar]="showToolbar"
+  [toolbarTitle]="'Voter Data Grid'"
+  [columnHideable]="columnHideable"
+  [columnSortable]="columnSortable"
+  [columnPinnable]="columnPinnable"
+  [expandable]="expandable"
+  [expansionTemplate]="expansionTpl"
+  [pageOnFront]="showPaginator"
+  [showPaginator]="showPaginator"
+  [pageSizeOptions]="[5, 10, 50, 100]"
+  [pageIndex]="0"
+  [pageSize]="5"
+  (sortChange)="changeSort($event)"
+  (selectionChange)="changeSelect($event)"
+>
+<ng-template #expansionTpl let-row>
+  <!-- You can customize what appears when a row is expanded -->
+  {{ row.orderDetails }}
+</ng-template>

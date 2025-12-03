@@ -1,0 +1,36 @@
+.bg-light {
+  margin-left: 0 !important; /* Ensure no margin is pushing it right */
+  padding-left: 0 !important; /* Remove any left padding */
+}
+
+h4.custom-black {
+  margin-left: 0 !important; /* Ensure heading is aligned to the left */
+}
+
+.mat-select-panel {
+  max-height: 300px !important; /* Ensures the dropdown is scrollable */
+  min-width: 250px !important; /* Ensures dropdown width */
+}
+
+.mat-option {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.mat-option-text {
+  flex-grow: 1 !important;
+}
+
+mat-checkbox {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+.mat-option-pseudo-checkbox {
+  display: none !important; /* Hides the default Angular Material checkbox */
+}
+
+.mat-option {
+  display: flex !important;
+  align-items: center !important;
+}

@@ -1,0 +1,202 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<mat-dialog-title>Business</mat-dialog-title>
+
+<mat-dialog-content>
+  <form [formGroup]="businessForm" class="form-horizontal">
+    <div class="row">
+      <!-- Business Name -->
+      <div class="col-sm-12">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">Business Name:&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="businessName" placeholder="Enter Business Name" required>
+            <div *ngIf="businessForm.get('businessName')?.touched && businessForm.get('businessName')?.invalid" class="error-text">
+              Please provide a valid Business Name.
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- Timings -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">Timings:&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="timings" placeholder="Enter Business Timings" required>
+            <div *ngIf="businessForm.get('timings')?.touched && businessForm.get('timings')?.invalid" class="error-text">
+              Please provide valid Business Timings.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">Tags:&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="tags" placeholder="Enter Tags" required>
+            <div *ngIf="businessForm.get('tags')?.touched && businessForm.get('tags')?.invalid" class="error-text">
+              Please provide valid Tags.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Business Category ID -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">Business Category ID:&nbsp;</label>
+          <div class="col-sm-12">
+            <mat-select class="form-control" formControlName="businessCategoryId" placeholder="Select Business Category" required>
+              <mat-option *ngFor="let category of businessCategories" [value]="category.categoryId">{{category.categoryName}}</mat-option>
+            </mat-select>
+            <div *ngIf="businessForm.get('businessCategoryId')?.touched && businessForm.get('businessCategoryId')?.invalid" class="error-text">
+              Please provide a valid Category ID.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Base64 URL -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">Photo Base64 URL:&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="photoBase64Url" placeholder="Enter Photo URL" required>
+            <div *ngIf="businessForm.get('photoBase64Url')?.touched && businessForm.get('photoBase64Url')?.invalid" class="error-text">
+              Please provide a valid Photo URL.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo URL -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">Logo URL:&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="logoUrl" placeholder="Enter Logo URL" required>
+            <div *ngIf="businessForm.get('logoUrl')?.touched && businessForm.get('logoUrl')?.invalid" class="error-text">
+              Please provide a valid Logo URL.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Theme Color -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">Theme Color:&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="themeColor" placeholder="Enter Theme Color" required>
+            <div *ngIf="businessForm.get('themeColor')?.touched && businessForm.get('themeColor')?.invalid" class="error-text">
+              Please provide a valid Theme Color.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Contact No -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">Primary Contact No:&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="primaryContactNo" placeholder="Enter Primary Contact No" required>
+            <div *ngIf="businessForm.get('primaryContactNo')?.touched && businessForm.get('primaryContactNo')?.invalid" class="error-text">
+              Please provide a valid Primary Contact No.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary Contact No -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">Secondary Contact No:&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="secondaryContactNo" placeholder="Enter Secondary Contact No" required>
+            <div *ngIf="businessForm.get('secondaryContactNo')?.touched && businessForm.get('secondaryContactNo')?.invalid" class="error-text">
+              Please provide a valid Secondary Contact No.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page URL -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">Page URL:&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="pageUrl" placeholder="Enter Page URL" required>
+            <div *ngIf="businessForm.get('pageUrl')?.touched && businessForm.get('pageUrl')?.invalid" class="error-text">
+              Please provide a valid Page URL.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- User ID -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">User ID:&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="userId" placeholder="Enter User ID" required>
+            <div *ngIf="businessForm.get('userId')?.touched && businessForm.get('userId')?.invalid" class="error-text">
+              Please provide a valid User ID.
+            </div>
+          </div>
+        </div>
+      </div>
+
+       <!-- Address -->
+       <div class="col-sm-12">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">Address:&nbsp;</label>
+          <div class="col-sm-12">
+            <textarea class="form-control" matInput formControlName="address" placeholder="Enter Address" required rows="4"></textarea>
+            <div *ngIf="businessForm.get('address')?.touched && businessForm.get('address')?.invalid" class="error-text">
+              Please enter a valid Description.
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+                <!-- About Us -->
+      <div class="col-sm-12">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">About Us:&nbsp;</label>
+          <div class="col-sm-12">
+            <textarea class="form-control" matInput formControlName="aboutUs" placeholder="Enter About Us Information" required rows="4"></textarea>
+            <div *ngIf="businessForm.get('aboutUs')?.touched && businessForm.get('aboutUs')?.invalid" class="error-text">
+              Please provide About Us information.
+            </div>
+          </div>
+        </div>
+      </div>
+
+          <!-- Business Description -->
+          <div class="col-sm-12">
+            <div class="form-group">
+              <label class="control-label col-sm-12 add-member-label">Business Description:&nbsp;</label>
+              <div class="col-sm-12">
+                <textarea class="form-control" matInput formControlName="businessDesc" placeholder="Enter Business Description" required rows="4"></textarea>
+                <div *ngIf="businessForm.get('businessDesc')?.touched && businessForm.get('businessDesc')?.invalid" class="error-text">
+                  Please enter a valid Description.
+                </div>
+              </div>
+            </div>
+          </div>
+
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button (click)="onClose()">Close</button> <!-- Close button triggers onClose() -->
+  <button mat-raised-button color="primary" (click)="onSubmit()">Submit</button>
+</mat-dialog-actions>

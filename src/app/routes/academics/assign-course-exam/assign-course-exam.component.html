@@ -1,0 +1,90 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Assign Subject
+</h2>
+
+<mat-dialog-content>
+
+  <mat-form-field appearance="outline" class="dropdown-field">
+            <mat-label>Select Course</mat-label>
+            <mat-select [(ngModel)]="selectedCourse" (ngModelChange)="onCourseChange()">
+              <mat-option *ngFor="let course of courses" [value]="course.itemId">{{ course.itemName }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+  <table *ngIf="selectedCourse" class="table table-striped table-bordered" style="width: 100%;">
+    <thead class="tbl-head">
+      <tr>
+        <th class="text-center">
+          <mat-checkbox type="checkbox" (change)="toggleAllRows($event.checked)"
+            [checked]="isAllSelected()" [indeterminate]="isSomeSelected()">
+          </mat-checkbox>
+        </th>
+        <th>Subject Name</th>
+        <th>Exam Date</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Total Marks</th>
+        <th>Passing Marks</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let subject of subjects">
+        <!-- Checkbox -->
+        <td class="text-center">
+          <mat-checkbox (change)="toggleRow(subject)" [checked]="selection.isSelected(subject)">
+          </mat-checkbox>
+        </td>
+
+        <!-- Subject Name & Description -->
+        <td>{{ subject.subjectName }}</td>
+
+        <!-- Exam Date -->
+        <td>
+          <mat-form-field appearance="outline" class="dropdown-field">
+            <mat-label>Exam Date</mat-label>
+            <input matInput [(ngModel)]="subject.examDate" [matDatepicker]="picker">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </td>
+
+        <!-- Start Time -->
+        <td>
+          <mat-form-field appearance="outline" class="dropdown-field"  class="w-100">
+            <mat-label>Start Time</mat-label>
+            <input matInput [(ngModel)]="subject.startTime" type="time">
+          </mat-form-field>
+        </td>
+
+        <!-- End Time -->
+        <td>
+          <mat-form-field appearance="outline" class="dropdown-field"  class="w-100">
+            <mat-label>End Time</mat-label>
+            <input matInput [(ngModel)]="subject.endTime" type="time" placeholder="End Time">
+          </mat-form-field>
+        </td>
+
+        <!-- Total Marks -->
+        <td>
+          <mat-form-field appearance="outline" class="dropdown-field" class="w-100">
+            <mat-label>Total Marks</mat-label>
+            <input matInput [(ngModel)]="subject.totalMarks" type="number" placeholder="Total Marks">
+          </mat-form-field>
+        </td>
+
+        <!-- Passing Marks -->
+        <td>
+          <mat-form-field appearance="outline" class="dropdown-field" class="w-100">
+            <mat-label>Passing Marks</mat-label>
+            <input matInput [(ngModel)]="subject.passingMarks" type="number" placeholder="Passing Marks">
+          </mat-form-field>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button mat-dialog-close>Close</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" class="btn btn-primary btn-sm">Submit</button>
+</mat-dialog-actions>

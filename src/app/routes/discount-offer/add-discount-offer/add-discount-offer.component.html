@@ -1,0 +1,152 @@
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-tag"></i>
+      Add New Offer
+    </h4>
+    <div>
+      <button class="btn btn-success rounded-pill" (click)="addOffer()">
+        <i class="bi bi-check2"></i>
+        Save Offer
+      </button>
+    </div>
+  </div>
+
+<form [formGroup]="offerForm">
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card shadow-sm mb-4 p-3">
+        <h5 class="mb-3">Offer Details</h5>
+
+        <!-- Offer Title & Offer Code -->
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Offer Title<span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="offerName"
+              placeholder="Enter offer title"
+            />
+            <div *ngIf="offerForm.get('offerName')?.invalid && offerForm.get('offerName')?.touched" class="text-danger">
+              Please enter an offer title.
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Offer Code<span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="offerCode"
+              placeholder="Enter offer code"
+            />
+            <div *ngIf="offerForm.get('offerCode')?.invalid && offerForm.get('offerCode')?.touched" class="text-danger">
+              Please enter an offer code.
+            </div>
+          </div>
+        </div>
+
+        <!-- Discount Type & Offer Value -->
+        <!-- Discount Type & Discount Value -->
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <label class="form-label">Discount Type</label>
+    <mat-select placeholder="Select Discount Type" class="form-control w-100" formControlName="discountType">
+      <mat-option value="Percentage">Percentage</mat-option>
+      <mat-option value="Fixed Amount">Flat</mat-option>
+    </mat-select>
+  </div>
+
+  <!-- Discount Value (moved here) -->
+  <div class="col-md-6 mb-3">
+    <label class="form-label">Discount Value<span class="text-danger">*</span></label>
+    <input
+      type="number"
+      class="form-control"
+      formControlName="discountValue"
+      placeholder="Enter discount value"
+    />
+  </div>
+</div>
+
+<!-- Select Offer & All Categories -->
+<div class="row">
+  <!-- Select Offer (moved here) -->
+  <div class="col-md-6 mb-3">
+    <label class="form-label">Select Offer</label>
+    <mat-select placeholder="Select Offer" class="form-control w-100" formControlName="offerValue" (selectionChange)="onOfferValueChange($event.value)">
+      <mat-option value="category">Category</mat-option>
+      <mat-option value="items">Items</mat-option>
+    </mat-select>
+  </div>
+
+  <!-- All Categories (moved here, styled like normal input) -->
+<div class="col-md-6 mb-3">
+  <label class="form-label">{{ allCategoryLabel }}</label>
+  <mat-select
+    placeholder="{{ allCategoryPlaceholder }}"
+    class="form-control w-100"
+    formControlName="allCategory"
+    multiple
+    panelClass="dropdown-down"
+    disableOptionCentering
+  >
+    <mat-option *ngFor="let option of allCategoryOptions" [value]="option.id">
+      {{ option.name }}
+    </mat-option>
+  </mat-select>
+</div>
+
+
+</div>
+
+        <!-- Start Date & End Date (1 row) -->
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Start Date<span class="text-danger">*</span></label>
+            <input
+              type="date"
+              class="form-control"
+              formControlName="startDate"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">End Date<span class="text-danger">*</span></label>
+            <input
+              type="date"
+              class="form-control"
+              formControlName="endDate"
+            />
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea
+            class="form-control"
+            formControlName="description"
+            placeholder="Enter offer description"
+            rows="3"
+          ></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload Picture -->
+    <div class="col-md-4">
+      <div class="card shadow-sm mb-4 p-3">
+        <h5 class="mb-3">Upload Offer Picture</h5>
+        <label for="upload-profile" class="upload-box d-flex justify-content-center align-items-center border border-secondary rounded bg-light text-muted" style="height: 200px; width: 90%; cursor: pointer; text-align: center">
+          <span id="upload-text">Click to Upload</span>
+          <input type="file" id="upload-profile" class="d-none" accept="image/*" (change)="onFileChange($event)" />
+        </label>
+      </div>
+    </div>
+  </div>
+</form>
+
+
+</div>

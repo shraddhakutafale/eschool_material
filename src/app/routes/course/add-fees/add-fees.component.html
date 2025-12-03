@@ -1,0 +1,43 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Fees
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="feesForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <!-- Particular Name -->
+      <div class="col-md-6 mb-4" style="margin-top: 10px;">
+        <div class="form-group">
+          <label class="control-label mb-2" for="perticularName">Particular Name:</label>
+          <input class="form-control" id="perticularName" matInput formControlName="perticularName" placeholder="Particular Name">
+        </div>
+      </div>
+
+      <!-- Amount -->
+      <div class="col-md-6 mb-4" style="margin-top: 10px;">
+        <div class="form-group">
+          <label class="control-label mb-2" for="amount">Amount:</label>
+          <input class="form-control" id="amount" matInput type="number" formControlName="amount" placeholder="Amount">
+        </div>
+      </div>
+
+
+      <div class="col-md-6 mb-4" style="margin-top: 10px;">
+        <div class="form-group">
+          <label class="control-label mb-2" for="feeType">Fee Type:</label>
+          <mat-select placeholder="Select Fee Type" class="form-control w-100" formControlName="feeType">
+            <mat-option value="Monthly">Monthly</mat-option>
+            <mat-option value="One Time">One Time</mat-option>
+          </mat-select>
+        </div>
+      </div>
+
+
+    </div>
+
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit" class="btn btn-primary btn-sm">Submit</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

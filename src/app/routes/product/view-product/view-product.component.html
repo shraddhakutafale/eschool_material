@@ -1,0 +1,69 @@
+<div class="dialog-container">
+  <div class="product-card">
+
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Main product Image -->
+    <div class="product-image-section">
+      <img [src]="path + product.coverImage || '/images/heros/img1.jpeg'"
+        alt="product Image" class="product-photo">
+    </div>
+
+    <!-- Sub-Images (Thumbnails) -->
+    <!-- <div class="sub-images">
+      <img  [src]="path + product.productImages || '/images/default-thumb1.jpeg'" alt="Sub Image 1" class="sub-image">
+
+    </div> -->
+    <div class="sub-images">
+      <img
+        *ngFor="let product of product.productImages?.split(',')"
+        [src]="getImageUrl(product) || '/images/default-thumb1.jpeg'"
+        alt="Sub Image"
+        class="sub-image"
+      />
+    </div>
+
+    <!-- product Details -->
+    <div class="product-details">
+      <h2 class="product-name">{{ product.itemName }}</h2>
+
+      <div class="product-info">
+        <span class="product-label">Barcode:</span>
+        <span class="product-value">{{ product.barcode }}</span>
+      </div>
+
+      <div class="product-info">
+        <span class="product-label">SKU:</span>
+        <span class="product-value">{{ product.sku }}</span>
+      </div>
+
+      <div class="product-info">
+        <span class="product-label">Category Name:</span>
+        <span class="product-value">
+          {{ getCategoryName(product.itemCategoryId) }}
+        </span>
+      </div>
+
+      <!-- <p class="product-description"><strong>Description:</strong> {{ product.description }}</p> -->
+
+      <!-- Pricing Section -->
+      <div class="pricing">
+        <div class="product-info">
+          <span class="product-label">Price:</span>
+          <span class="product-value">₹{{ product.mrp }}</span>
+        </div>
+
+        <div class="product-info">
+          <span class="product-label">Discount:</span>
+          <span class="product-value">{{ product.discount }}%</span>
+        </div>
+      </div>
+
+
+
+
+    </div>
+
+  </div>
+</div>

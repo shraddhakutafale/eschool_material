@@ -1,0 +1,107 @@
+/* Container Styling */
+.dialog-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+  }
+  
+  /* ID Card Styling */
+  .id-card {
+    position: relative; /* This is necessary to position the close button */
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 800px;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Close Button Styling */
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    font-size: 30px; /* Large font for the close button */
+    color: #d01515;/* Dark color for visibility */
+    cursor: pointer;
+    z-index: 1000; /* Ensure it's above other content */
+  }
+  
+  /* Customer Info Styling */
+//   .customer-info {
+//     margin-bottom: 20px;
+//   }
+  
+  .customer-name {
+    text-align: center;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+  
+//   .order-info div {
+//     font-size: 1em;
+//     margin: 5px 0;
+//   }
+
+/* Order Info Styling */
+.order-info {
+    display: flex; /* Use Flexbox to align items in a row */
+    justify-content: space-between; /* Space out the items evenly */
+    gap: 20px; /* Add some space between the items */
+    flex-wrap: wrap; /* Allow the items to wrap if needed (on smaller screens) */
+    margin-bottom: 15px;
+  }
+  
+  .order-info div {
+    font-size: 1em;
+  }
+  
+  
+  /* Table Styling */
+  .customer-details {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  
+  /* Table Header Styling */
+  .customer-details th {
+    background-color: #f4f4f4;
+    padding: 12px;
+    text-align: left;
+    font-weight: bold;
+    border-bottom: 2px solid #ddd;
+  }
+  
+  /* Table Data Styling */
+  .customer-details td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+  }
+  
+  /* Checkbox Column Styling */
+  .customer-details th:first-child,
+  .customer-details td:first-child {
+    text-align: center;
+    width: 50px;
+  }
+  
+  /* Checkbox Styling */
+  .customer-details input[type="checkbox"] {
+    transform: scale(1.2);
+    cursor: pointer;
+  }
+  
+
+  

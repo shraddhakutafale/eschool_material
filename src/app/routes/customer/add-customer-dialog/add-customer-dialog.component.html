@@ -1,0 +1,50 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+    Add Customer Details
+  </h2>
+  
+  <mat-dialog-content>
+    <form [formGroup]="customerForm" (ngSubmit)="onSubmit()">
+      <!-- Subject Name -->
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <label for="name" class="form-label">Customer Name:</label>
+          <input
+            id="name"
+            type="text"
+            class="form-control border rounded-3 p-2"
+            formControlName="name"
+            placeholder="Enter Customer Name"
+          />
+          <div *ngIf="customerForm.get('name')?.invalid && customerForm.get('name')?.touched" class="text-danger">
+            Please enter a valid Customer Name.
+          </div>
+        </div>
+      </div>
+  
+      <!-- Subject Description -->
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <label for="mobileNo" class="form-label">Mobile No:</label>
+          <input
+            id="mobileNo"
+            type="text"
+            class="form-control border rounded-3 p-2"
+            formControlName="mobileNo"
+            placeholder="Enter Mobile No"
+            />
+          <div *ngIf="customerForm.get('mobileNo')?.invalid && customerForm.get('mobileNo')?.touched" class="text-danger">
+            Please enter a valid Mobile No.
+          </div>
+        </div>
+      </div>
+  
+      <!-- Dialog Actions -->
+      <mat-dialog-actions align="end">
+        <button mat-raised-button mat-dialog-close>Close</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="customerForm.invalid" class="btn btn-primary btn-sm">
+          Submit
+        </button>
+      </mat-dialog-actions>
+    </form>
+  </mat-dialog-content>
+  

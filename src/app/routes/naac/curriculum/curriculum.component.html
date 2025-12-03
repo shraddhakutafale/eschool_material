@@ -1,0 +1,78 @@
+<page-header class="bg-green-50" />
+
+<div class="row">
+  <div class="col-sm-12">
+    <button class="m-x-4" mat-flat-button color="success" style="float: right;" (click)="add()"><mat-icon>add</mat-icon>Add Document</button>
+    <!-- <button class="m-x-4" mat-flat-button style="float: right;" (click)="filters()"><mat-icon>settings</mat-icon>Filter</button> -->
+  </div>
+</div>
+
+<!-- <div class="row" style="margin-top: 10px;" *ngIf="showFields">
+  <div class="col-sm-12">
+    <mat-card class="filter">
+      <mat-card-content>
+        <div class="row col-sm-12">
+          <div class="col-sm-6 d-flex align-items-center">
+            <label class="col-sm-4 text-right">Title:</label>
+            <input type="text" [(ngModel)]="filter.galleryTitle" placeholder="Enter Gallery Title" class="form-control col-sm-8">
+          </div>
+          <div class="col-sm-6 d-flex align-items-center">
+            <label class="col-sm-4 text-right">URL:</label>
+            <input type="text" [(ngModel)]="filter.galleryDescription" placeholder="Enter Description" class="form-control col-sm-8">
+          </div>
+        </div>
+
+        <div class="row col-sm-12" style="margin-top: 20px">
+          <div class="col-sm-12 d-flex justify-content-end">
+            <button mat-raised-button class="buttonClass me-3" (click)="clearFilter()">
+              <mat-icon>settings_backup_restore</mat-icon>
+              Clear
+            </button>
+            <button mat-raised-button style="background-color: #1469C0; color: white;" (click)="filterSearch()">
+              <mat-icon>youtube_searched_for</mat-icon>
+              Search
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div> -->
+
+<mat-paginator
+  [length]="totalRecords"
+  [pageSize]="pageSize"
+  [pageIndex]="page"
+  [pageSizeOptions]="[5, 10, 50, 100]"
+  (page)="changePage($event)"
+></mat-paginator>
+<div *ngIf="!isLoading && (!list || list.length === 0)">
+  <div class="text-center py-5 text-muted">
+    <h5>No Record Found</h5>
+  </div>
+</div>
+
+<mtx-grid
+  *ngIf="list && list.length > 0"
+  [data]="list"
+  [columns]="columns"
+  [loading]="isLoading"
+  [columnResizable]="columnResizable"
+  [multiSelectable]="multiSelectable"
+  [rowSelectable]="rowSelectable"
+  [hideRowSelectionCheckbox]="hideRowSelectionCheckbox"
+  [rowHover]="rowHover"
+  [rowStriped]="rowStriped"
+  [showToolbar]="showToolbar"
+  [toolbarTitle]="'Data Grid Toolbar'"
+  [columnHideable]="columnHideable"
+  [columnSortable]="columnSortable"
+  [columnPinnable]="columnPinnable"
+  [pageOnFront]="showPaginator"
+  [showPaginator]="showPaginator"
+  [pageSizeOptions]="[5, 10, 50, 100]"
+  [pageIndex]="0"
+  [pageSize]="5"
+  (sortChange)="changeSort($event)"
+  (selectionChange)="changeSelect($event)">
+</mtx-grid>

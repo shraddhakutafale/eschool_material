@@ -1,0 +1,37 @@
+<h2 mat-dialog-title class="bg-primary text-white p-3">Add Footer</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="footerForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <!-- Title (manual input) -->
+      <div class="col-md-12 mb-3 mt-2">
+        <label class="form-label">Title</label>
+        <input type="text" formControlName="title" class="form-control" placeholder="Enter Title" />
+      </div>
+
+      <div class="col-md-12 mb-4">
+        <label class="form-label">Select Menu:</label>
+        <mat-select placeholder="Select Menu" class="form-control w-100"
+          formControlName="parentFooterId" multiple (selectionChange)="onMenuChange()">
+          <mat-option *ngFor="let menu of menus" [value]="menu.menuId">
+            {{ menu.menuName }}
+          </mat-option>
+        </mat-select>
+      </div>
+
+      <!-- URL (auto-patched from menu) -->
+      <div class="col-md-12 mb-3">
+        <label class="form-label">URL</label>
+        <input type="text" formControlName="url" class="form-control" placeholder="Enter URL" />
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <mat-dialog-actions align="end" class="mt-2">
+      <button mat-raised-button mat-dialog-close class="me-2">Cancel</button>
+      <button mat-raised-button color="primary" type="submit">
+        Submit
+      </button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

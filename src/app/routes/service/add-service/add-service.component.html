@@ -1,0 +1,222 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<!-- eslint-disable @angular-eslint/template/alt-text -->
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <!-- Top Bar with Buttons -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-shop-window"></i>
+      Add New Service
+    </h4>
+    <div>
+      <!-- <button class="btn btn-outline-secondary me-2">
+        <i class="bi bi-stickies"></i>
+        Save Draft
+      </button> -->
+      <button class="btn btn-success rounded-pill" (click)="addService()">
+        <i class="bi bi-check2"></i>
+        Save Service
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="serviceForm">
+    <div class="row">
+      <!-- General Information -->
+      <div class="col-md-8">
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3">General Information</h5>
+
+          <div class="mb-3">
+            <label class="form-label">Type <span style="color: red">*</span></label>
+            <mat-select formControlName="itemTypeId" placeholder="Select type" class="w-100">
+              <mat-option value="">Select type</mat-option>
+              <mat-option value="1">Service</mat-option>
+              <mat-option value="4">Solutions</mat-option>
+            </mat-select>
+            <div class="text-danger" *ngIf="serviceForm.get('itemTypeId')?.invalid && serviceForm.get('itemTypeId')?.touched">
+              Type is required
+            </div>
+          </div>
+
+
+          <div class="mb-3">
+            <label class="form-label">Service Name<span style="color: red">*</span></label>
+            <input type="text" class="form-control" formControlName="itemName" placeholder="Enter service name" />
+            <p class="error" *ngIf="serviceForm.get('itemName')?.invalid && serviceForm.get('itemName')?.touched" class="text-danger">
+              Service Name is required
+            </p>
+          </div>
+
+
+          <div class="row">
+            <!-- HSN Code -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">HSN Code</label>
+              <input type="text" class="form-control" formControlName="hsnCode" placeholder="Enter HSN Code" />
+            </div>
+
+            <!-- SKU Code -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">SKU Code</label>
+              <input type="text" class="form-control" formControlName="sku" placeholder="Enter SKU Code" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing  -->
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3">Pricing & Stock</h5>
+          <div class="row">
+            <!-- Base Pricing -->
+            <div class="col-md-4 mb-4">
+              <label class="form-label">Base Pricing<span style="color: red">*</span></label>
+              <input type="text" class="form-control" formControlName="mrp" placeholder="Enter base price" />
+              <p class="error" *ngIf="serviceForm.get('mrp')?.invalid && serviceForm.get('mrp')?.touched" class="text-danger">
+                Base Pricing is required
+              </p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+              <label class="form-label">Unit</label>
+              <select class="form-select" formControlName="unitName">
+                <option *ngFor="let unit of units" [value]="unit.unitName">{{ unit.unitName }}</option>
+              </select>
+
+            </div>
+
+            <div class="col-md-4 mb-4">
+              <label class="form-label">Size</label>
+              <input type="text" class="form-control" formControlName="unitSize" placeholder="Enter Size" />
+            </div>
+
+
+
+          <div class="row ">
+            <!-- Discount Type -->
+            <div class="col-md-4 mb-4">
+              <label class="form-label">Discount Type</label>
+              <select class="form-select" formControlName="discountType">
+                <option value="Percentage">Percentage</option>
+                <option value="Flat">Flat</option>
+              </select>
+            </div>
+
+            <!-- Discount -->
+            <div class="col-md-4 mb-4">
+              <label class="form-label">Discount</label>
+              <input type="text" class="form-control" formControlName="discount" placeholder="Enter discount" />
+            </div>
+
+            <!-- Final Price -->
+            <div class="col-md-4 mb-4">
+              <label class="form-label">Final Price</label>
+              <input type="text" class="form-control" formControlName="finalPrice" placeholder="Enter Final Price" [value]="finalPrice" readonly />
+            </div>
+          </div>
+          </div>
+        </div>
+ <div class="mb-2 d-flex justify-content-start">
+            <button type="button" class="btn btn-sm btn-outline-primary"     (click)="openMediaPopup()">
+              <i class="bi bi-image"></i> Add Media
+            </button>
+          </div>
+
+        <div class="card shadow-sm mb-4 p-3">
+          <mat-tab-group dynamicHeight>
+            <mat-tab>
+              <br />
+              <ng-template mat-tab-label>Service Description</ng-template>
+              <app-quill-editor formControlName="description"></app-quill-editor>
+            </mat-tab>
+            <mat-tab>
+              <br />
+
+              <ng-template mat-tab-label>Service Feature</ng-template>
+              <app-quill-editor formControlName="feature"></app-quill-editor>
+
+            </mat-tab>
+
+
+            <mat-tab>
+              <br />
+              <ng-template mat-tab-label>Terms/Conditions</ng-template>
+              <app-quill-editor formControlName="termsCondition"></app-quill-editor>
+
+            </mat-tab>
+          </mat-tab-group>
+        </div>
+
+      </div>
+
+      <!-- Upload Image and Category -->
+      <div class="col-md-4">
+         <div class="card shadow-sm mb-4 p-3">
+          <div class="card shadow-sm mb-4 p-3">
+            <h5 class="mb-3">Upload Image</h5>
+            <app-loading-spinner [visible]="isUploading" message="Uploading..."></app-loading-spinner>
+  
+            <label
+              for="upload-input"
+              class="upload-box d-flex justify-content-center align-items-center border border-secondary rounded bg-light text-muted"
+              style="height: 312px; width: 90%; cursor: pointer; text-align: center"
+            >
+              <span id="upload-text">Click to Upload Image</span>
+              <input
+                type="file"
+                id="upload-input"
+                class="d-none"
+                accept="image/*"
+                (change)="onFileChange($event)"
+              />
+              <app-loading-spinner [visible]="isUploading" message="Uploading..."></app-loading-spinner>
+            </label>
+  
+            <div class="d-flex gap-2 mt-2 flex-wrap">
+  <!-- Display uploaded images with remove icon -->
+  <div *ngFor="let image of productImages; let i = index" class="position-relative">
+    <img [src]="image"
+         class="img-thumbnail"
+         width="100" height="100"
+         style="object-fit: cover;" />
+    <button (click)="removeImage(i)"
+            type="button"
+            class="btn btn-danger btn-sm position-absolute top-0 end-0 rounded-circle d-flex align-items-center justify-content-center"
+            style="width: 15px; height: 15px; padding: 0; line-height: 1; font-size: 0.8em; transform: translate(25%, -25%);">
+      &times;
+    </button>
+  </div>
+
+  <!-- Upload button -->
+  <button class="btn btn-outline-secondary" (click)="openFileChooser()" type="button">
+    <i class="bi bi-plus-lg"></i>
+  </button>
+
+  <!-- Hidden file input for selecting images -->
+  <input type="file" accept="image/*" name="images" #fileInput (change)="onFileSelected($event)" hidden />
+</div>
+
+            
+          </div>
+          </div>
+
+        <div class="card shadow-sm p-3">
+          <h5 class="mb-3">Category <span style="color: red">*</span></h5>
+          <mat-select formControlName="itemCategoryId" placeholder="Select Category" class="form-control" >
+            <mat-option *ngFor="let category of itemCategories" [value]="category.itemCategoryId">{{ category.itemCategoryName }}</mat-option>
+          </mat-select>
+          <p class="error" *ngIf="serviceForm.get('itemCategoryId')?.invalid && serviceForm.get('itemCategoryId')?.touched" class="text-danger">
+            Please Select Category
+          </p>
+        </div>
+
+        <!-- Buttons at the End -->
+        <div class="d-flex justify-content-end mt-4">
+          <button type="button" (click)="addCategory()" class="btn btn-success px-4 w-30">Add Category</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+
+

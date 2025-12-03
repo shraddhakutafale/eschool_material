@@ -1,0 +1,124 @@
+<page-header class="bg-green-50" />
+
+<div class="row">
+  <!-- Select Form -->
+  <div class="col-md-3 mb-3">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Select Form</mat-label>
+      <mat-select [(ngModel)]="selectedFormId" (ngModelChange)="selectForm($event)">
+        <mat-option [value]="null" disabled>Select a form</mat-option>
+        <mat-option *ngFor="let survey of surveyList" [value]="survey.formId">
+          {{ survey.formHeader }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="col-md-3 mb-3" *ngIf="assignedUsers.length > 0">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Select User</mat-label>
+      <mat-select [(ngModel)]="selectedUserId" (ngModelChange)="onUserSelect($event)">
+        <mat-option [value]="null" disabled>Select a user</mat-option>
+        <mat-option *ngFor="let user of assignedUsers" [value]="user.userId">
+          {{ user.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+</div>
+<div class="d-flex align-items-center gap-2 mb-3">
+  <label class="fw-semibold">Status:</label>
+  <button
+    *ngFor="let status of statusOptions"
+    class="btn btn-sm rounded-pill px-3"
+    [ngClass]="getStatusClass(status.value)"
+    (click)="filterByStatus(status.value)">
+    {{ status.label }}
+  </button>
+</div>
+
+
+<!-- Table -->
+<div class="my-special-table-wrapper">
+  <mat-table
+    *ngIf="selectedFormId && (selectedUserId || assignedUsers.length === 0)"
+    [dataSource]="dataSource"
+    matSort
+    class="mdc-data-table"
+    style="min-width: max-content;"
+  >
+
+  <!-- ✅ Select Checkbox Column -->
+  <ng-container matColumnDef="select">
+    <mat-header-cell *matHeaderCellDef>
+      <mat-checkbox
+        (change)="toggleAllRows()"
+        [checked]="isAllSelected()"
+        [indeterminate]="selection.hasValue() && !isAllSelected()">
+      </mat-checkbox>
+    </mat-header-cell>
+    <mat-cell *matCellDef="let row">
+      <mat-checkbox
+        (click)="$event.stopPropagation()"
+        (change)="toggleRow(row)"
+        [checked]="selection.isSelected(row)">
+      </mat-checkbox>
+    </mat-cell>
+  </ng-container>
+ 
+
+  <!-- ✅ Dynamic Columns -->
+  <ng-container *ngFor="let column of dynamicColumns" [matColumnDef]="column">
+    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ column }}</mat-header-cell>
+    <mat-cell *matCellDef="let element">{{ element[column] }}</mat-cell>
+    
+  </ng-container>
+<ng-container matColumnDef="status">
+  <mat-header-cell *matHeaderCellDef>Status</mat-header-cell>
+  <mat-cell *matCellDef="let row">
+    <!-- Always show clickable button -->
+    <button
+      class="btn btn-sm rounded-pill px-3"
+      [ngClass]="getStatusClass(row.status)"
+      (click)="openStatusPopover(row)">
+      {{ row.status }}
+    </button>
+
+    <!-- Popover shown when clicked -->
+    <div *ngIf="row === popoverRow"
+         class="popover-menu position-absolute bg-white border shadow rounded p-2 z-3 mt-2"
+         style="min-width: 120px;">
+      <div class="d-flex flex-column gap-2">
+        <!-- Don't allow selecting same status -->
+        <ng-container *ngFor="let s of ['Red', 'Yellow', 'Green', 'New']">
+
+          <button *ngIf="s !== row.status"
+                  class="btn btn-sm rounded-pill px-3"
+                  [ngClass]="getStatusClass(s)"
+                  (click)="changeStatus(row, s)">
+            {{ s }}
+          </button>
+        </ng-container>
+        <button class="btn btn-sm btn-outline-secondary rounded-pill px-3"
+                (click)="closePopover()">Cancel</button>
+      </div>
+    </div>
+  </mat-cell>
+</ng-container>
+
+
+
+
+  <!-- ✅ Header and Row Definitions -->
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+</mat-table>
+</div>
+
+<!-- ✅ Paginator -->
+<mat-paginator [length]="totalRecords" [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 20]"></mat-paginator>
+<div *ngIf="!isLoading && dataSource.data.length === 0">
+  <div class="text-center py-5 text-muted">
+    <h5>No Record Found</h5>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Add Role
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="assignBusinessForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+
+      <!-- Role Name -->
+      <div class="col-md-12 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Select Business:</label>
+          <mat-select formControlName="businessId" placeholder="Select Business" class="form-control" required>
+            <mat-option *ngFor="let business of businesses" [value]="business.businessId">{{business.businessName}}</mat-option>
+          </mat-select>
+          <div *ngIf="assignBusinessForm.get('businessId')?.invalid && assignBusinessForm.get('businessId')?.touched" class="text-danger">
+            Please select a valid Business.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="assignBusinessForm.get('businessId')?.invalid" class="btn btn-primary btn-sm">Submit</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

@@ -1,0 +1,35 @@
+<h2 mat-dialog-title class="bg-primary text-white p-3">
+  Import Excel File
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="excelForm" (ngSubmit)="import()">
+    <div class="mb-4 mt-2">
+      <label class="form-label">Choose Excel File</label>
+      <input 
+        type="file" 
+        name="file"
+        class="form-control"
+        (change)="onFileChange($event)"
+        accept=".xlsx,.xls" />
+    </div>
+
+    <mat-dialog-actions align="end" class="gap-2">
+      <!-- Close Button (outline, rounded) -->
+      <button 
+        type="button"
+        class="btn btn-outline-primary btn-sm rounded-pill px-3"
+        mat-dialog-close>
+        Close
+      </button>
+
+      <!-- Submit Button (solid, rounded) -->
+      <button 
+        type="submit" 
+        class="btn btn-primary btn-sm rounded-pill px-4"
+        [disabled]="excelForm.invalid">
+        Submit
+      </button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

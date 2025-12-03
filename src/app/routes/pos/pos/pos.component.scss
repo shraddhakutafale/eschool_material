@@ -1,0 +1,285 @@
+.full-width {
+  width: 100%;
+}
+
+.selected {
+  background-color: rgba(0, 123, 255, 0.2) !important;
+}
+
+.sidebar-section {
+  width: 140px;
+  max-height: 100vh;
+  background-color: #f8f9fa;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #f79e32 transparent;
+}
+
+/* Custom scrollbar for Webkit (Chrome, Edge, Safari) */
+.sidebar-section::-webkit-scrollbar {
+  width: 3px;
+
+}
+
+/* Sidebar Items */
+.sidebar-item {
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 5px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: #fff;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Images inside sidebar */
+.sidebar-item img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+
+/* Responsive: Adjust for smaller screens */
+@media (max-width: 768px) {
+  .sidebar-section {
+    width: 100px; /* Reduce width for tablets */
+    height: 90vh;
+  }
+
+  .sidebar-item img {
+    width: 35px;
+    height: 35px;
+  }
+
+  .sidebar-item {
+    padding: 8px;
+    font-size: 14px;
+  }
+}
+
+/* Mobile Screens */
+@media (max-width: 480px) {
+  .sidebar-section {
+    width: 80px;
+    height: 85vh;
+  }
+
+  .sidebar-item img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .sidebar-item {
+    padding: 5px;
+    font-size: 12px;
+  }
+}
+.product-container {
+  max-height: 500px;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  padding-right: 10px;
+
+  /* Hide scrollbar for Firefox */
+  scrollbar-width: none;
+
+  -ms-overflow-style: none;
+}
+
+.product-container::-webkit-scrollbar {
+  display: none;
+  width: 0px;
+}
+
+
+
+.product-card {
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+  width: 100%;
+  max-width: 250px;
+  height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Ensures even spacing */
+  align-items: center;
+  margin-top: 20px;
+}
+
+.product-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+.add-btn {
+  width: 70px; /* Adjust button width */
+  padding: 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quantity {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Make sure all columns are evenly spaced */
+.col-md-3 {
+  display: flex;
+  justify-content: center;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .product-card {
+    max-width: 200px;
+    height: 300px;
+  }
+
+  .product-img {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-card {
+    max-width: 180px;
+    height: 280px;
+  }
+
+  .product-img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+}
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  height: 90px;
+  transform: translateX(-50%);
+  width: 47%;
+  margin-top: 64px;
+  z-index: 1000;
+  padding: 10px 15px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+.main-content {
+  margin-top: 100px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .fixed-header {
+    width: 90%;
+    padding: 10px;
+  }
+}
+
+.fixed-order-list {
+  position: fixed;
+  top: 0;
+  margin-top: 60px;
+  right: 0;
+  height: 100vh;
+  width: 26%;
+  overflow-y: auto;
+  background-color: white;
+  padding: 20px;
+  box-shadow: -5px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.custom-mat-select .mat-select-arrow {
+  display: none !important;
+}
+
+.custom-footer {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%); /* Centers it */
+  width: 47%;
+  background-color: transparent;
+  backdrop-filter: blur(10px); /* Adds blur effect */
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 0px; /* Rounded edges */
+}
+
+
+
+@media (max-width: 767px) {
+  .sidebar-section {
+    display: none;
+  }
+
+  .fixed-order-list {
+    position: relative !important;
+    width: 100%;
+    margin: 20px auto !important;
+    display: flex;
+    justify-content: center;
+  }
+
+
+
+  .fixed-order-list .card {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .fixed-bottom {
+    position: relative !important;
+    bottom: unset !important;
+  }
+
+  .product-container {
+    order: 1;
+  }
+
+  .order-container {
+    order: 2;
+  }
+}
+
+
+

@@ -1,0 +1,214 @@
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <!-- Top Bar with Buttons -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-people"></i>
+      Add New Voter
+    </h4>
+    <div>
+      <button class="btn btn-success rounded-pill" (click)="addVoter()">
+        <i class="bi bi-check2"></i>
+        Save Voter
+      </button>
+    </div>
+  </div>
+
+<form [formGroup]="voterForm">
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      <div class="card shadow-sm mb-4 p-4">
+        <h5 class="mb-4 fw-bold text-primary">Voter Information</h5>
+
+        <div class="row g-3">
+
+          <!-- EPIC No -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">EPIC No</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="epic_no"
+              placeholder="Enter EPIC Number"
+            />
+          </div>
+
+          <!-- Full Name -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Full Name</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="full_name"
+              placeholder="Enter Full Name"
+            />
+          </div>
+
+          <!-- Husband / Father Name -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Husband / Father Name</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="husband_father_name"
+              placeholder="Enter Husband / Father Name"
+            />
+          </div>
+
+          <!-- Relation Type -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Relation Type</label>
+            <select class="form-select" formControlName="relation_type">
+              <option value="">Select Relation Type</option>
+              <option value="Father">Father</option>
+              <option value="Husband">Husband</option>
+              <option value="Mother">Mother</option>
+              <option value="Guardian">Guardian</option>
+            </select>
+          </div>
+
+          <!-- First Name -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">First Name</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="first_name"
+              placeholder="Enter First Name"
+            />
+          </div>
+
+          <!-- Last Name -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Last Name</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="last_name"
+              placeholder="Enter Last Name"
+            />
+          </div>
+
+          <!-- Father's Name -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Father Name</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="father_name"
+              placeholder="Enter Father Name"
+            />
+          </div>
+
+          <!-- Age -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Age</label>
+            <input
+              type="number"
+              class="form-control"
+              formControlName="age"
+              placeholder="Enter Age"
+            />
+          </div>
+
+          <!-- Gender -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Gender</label>
+            <select class="form-select" formControlName="gender">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Address -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Address</label>
+            <textarea
+              class="form-control"
+              formControlName="address"
+              placeholder="Enter Address"
+              rows="2"
+            ></textarea>
+          </div>
+
+          <!-- Booth No -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Booth No</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="booth_no"
+              placeholder="Enter Booth Number"
+            />
+          </div>
+
+          <!-- Serial No -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Serial No</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="serial_no"
+              placeholder="Enter Serial Number"
+            />
+          </div>
+
+          <!-- Part No -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Part No</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="part_no"
+              placeholder="Enter Part Number"
+            />
+          </div>
+
+          <!-- Assembly Code -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Assembly Code</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="assembly_code"
+              placeholder="Enter Assembly Code"
+            />
+          </div>
+
+          <!-- Ward No -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Ward No</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="ward_no"
+              placeholder="Enter Ward Number"
+            />
+          </div>
+
+          <!-- Source Page -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Source Page</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="source_page"
+              placeholder="Enter Source Page"
+            />
+          </div>
+
+       
+
+       
+
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+
+
+
+</div>

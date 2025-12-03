@@ -1,0 +1,211 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<page-header class="bg-green-50" />
+
+<div class="row">
+  <div class="col-sm-12">
+    <button class="m-x-4 search-btn" mat-flat-button style="float: right;">
+      <mat-icon>search</mat-icon>
+      Search
+    </button>
+    <button class="m-x-4" mat-flat-button style="float: right" (click)="filters()">
+      <mat-icon>settings</mat-icon>
+      Filter
+    </button>
+
+
+
+
+  </div>
+</div>
+<div class="row" style="margin-top: 10px" *ngIf="showFields">
+  <div class="col-sm-12">
+    <mat-card class="filter">
+      <mat-card-content>
+        <div class="row col-sm-12">
+          <div class="col-sm-6 d-flex align-items-center">
+            <label class="col-sm-5 text-end text-nowrap">First Name:</label>
+            <input
+              type="text"
+              [(ngModel)]="filter.firstName"
+              placeholder="Enter First Name"
+              class="form-control col-sm-7"
+            />
+          </div>
+
+          <div class="col-sm-6 d-flex align-items-center">
+            <label class="col-sm-5 text-end text-nowrap">Last Name:</label>
+            <input
+              type="text"
+              [(ngModel)]="filter.lastName"
+              placeholder="Enter Last Name"
+              class="form-control col-sm-7"
+            />
+          </div>
+        </div>
+
+        <div class="row col-sm-12" style="margin-top: 20px">
+          <div class="col-sm-12 d-flex justify-content-end">
+            <button mat-raised-button class="buttonClass me-3" (click)="clearFilter()">
+              <mat-icon>settings_backup_restore</mat-icon>
+              Clear
+            </button>
+            <button
+              mat-raised-button
+              style="background-color: #055fb9; color: white"
+              (click)="filterSearch()"
+            >
+              <mat-icon>youtube_searched_for</mat-icon>
+              Search
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<div class="row mt-3">
+  <div class="col-sm-12">
+    <div class="d-flex align-items-center flex-wrap justify-content-between">
+
+       <!-- Academic Year Dropdown -->
+       <mat-form-field appearance="outline" class="dropdown-field" style="width: 24%">
+        <mat-label>Academic Year</mat-label>
+        <mat-select [(ngModel)]="filter.academicYear" (ngModelChange)="filterSearch()">
+          <mat-option *ngFor="let year of academicYears" [value]="year">{{ year }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Course Dropdown -->
+      <mat-form-field appearance="outline" class="dropdown-field" style="width: 24%">
+        <mat-label>Select Course</mat-label>
+        <mat-select [(ngModel)]="filter.itemId" (ngModelChange)="filterSearch()">
+          <mat-option *ngFor="let course of courses" [value]="course.itemId">
+            {{ course.itemName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+       <!-- Exam Name Dropdown -->
+      <mat-form-field appearance="outline" class="dropdown-field" style="width: 24%">
+        <mat-label>Exam Name</mat-label>
+        <mat-select [(ngModel)]="filter.examName" (ngModelChange)="filterSearch()">
+          <mat-option *ngFor="let exam of exams" [value]="exam">{{ exam }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+
+      <!-- Subject Dropdown -->
+      <mat-form-field appearance="outline" style="width: 24%">
+        <mat-label>Select Subject</mat-label>
+        <mat-select [(ngModel)]="filter.subjectId" (ngModelChange)="filterSearch()">
+          <mat-option *ngFor="let subject of subjects" [value]="subject.subjectId">
+            {{ subject.subjectName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+
+      <!-- Rectangular Search Button with Icon -->
+
+    </div>
+
+
+    <!-- Pagination Below Dropdowns -->
+    <div class="d-flex justify-content-end mt-3">
+      <mat-paginator
+        [length]="totalRecords"
+        [pageSize]="pageSize"
+        [pageIndex]="page"
+        [pageSizeOptions]="[5, 10, 50, 100]"
+        (page)="changePage($event)"
+        (perPageChange)="changePageSize($event)"
+      ></mat-paginator>
+    </div>
+  </div>
+</div>
+
+<div  class="mat-table-scroll-wrapper">
+  <div *ngIf="isLoading" class="loader-container">
+    <mat-progress-bar mode="indeterminate" diameter="50"></mat-progress-bar>
+  </div>
+  <mat-table [dataSource]="dataSource" matSort class="mat-table" [trackBy]="trackByFn">
+
+    <!-- Select Checkbox -->
+    <ng-container matColumnDef="select">
+      <mat-header-cell *matHeaderCellDef>
+        <mat-checkbox (change)="toggleAllRows($event.checked)" [checked]="isAllSelected()" [indeterminate]="isSomeSelected()"></mat-checkbox>
+      </mat-header-cell>
+      <mat-cell *matCellDef="let row">
+        <mat-checkbox (change)="toggleRow(row)" [checked]="selection.isSelected(row)"></mat-checkbox>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Student Name -->
+    <ng-container matColumnDef="firstName">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Student Name</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.firstName }}</mat-cell>
+    </ng-container>
+
+    <!-- Total Marks -->
+    <ng-container matColumnDef="totalMarks">
+    <mat-header-cell *matHeaderCellDef>Total Marks</mat-header-cell>
+    <mat-cell *matCellDef="let row">
+    <div class="input-box">
+      <input type="text" [(ngModel)]="row.totalMarks" placeholder="total marks">
+    </div>
+    </mat-cell>
+    </ng-container>
+
+    <!-- Passing Marks -->
+    <ng-container matColumnDef="passingMarks">
+    <mat-header-cell *matHeaderCellDef>Passing Marks</mat-header-cell>
+    <mat-cell *matCellDef="let row">
+    <div class="input-box">
+      <input type="text" [(ngModel)]="row.passingMarks" placeholder="passing marks">
+    </div>
+    </mat-cell>
+    </ng-container>
+
+    <!-- Marks -->
+    <ng-container matColumnDef="marks">
+    <mat-header-cell *matHeaderCellDef>Marks</mat-header-cell>
+    <mat-cell *matCellDef="let row">
+    <div class="input-box">
+      <input type="text" [(ngModel)]="row.marks" placeholder="enter marks">
+    </div>
+    </mat-cell>
+    </ng-container>
+
+    <!-- Grade -->
+    <ng-container matColumnDef="grade" >
+    <mat-header-cell *matHeaderCellDef>Grade</mat-header-cell>
+    <mat-cell *matCellDef="let row">
+    <div class="input-box">
+      <input type="text" [(ngModel)]="row.grade" placeholder="enter grade">
+    </div>
+    </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="action" stickyEnd>
+    <mat-header-cell *matHeaderCellDef class="update-all-header">
+    <button mat-flat-button color="primary" class="update-all-btn">
+      <mat-icon>arrow_upward</mat-icon> Update All
+    </button>
+    </mat-header-cell>
+
+    <mat-cell *matCellDef="let row">
+    <button mat-flat-button color="primary">
+      <mat-icon>arrow_upward</mat-icon> Update
+    </button>
+    </mat-cell>
+    </ng-container>
+
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+  </mat-table>
+
+  <div *ngIf="!isLoading && dataSource.data.length === 0" class="d-flex flex-column align-items-center justify-content-center py-5" style="min-height: 200px;">
+  <h5 class="text-muted mb-2">Please add data to view results here</h5>
+</div>
+</div>

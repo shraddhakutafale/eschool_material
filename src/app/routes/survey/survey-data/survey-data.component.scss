@@ -1,0 +1,15 @@
+::ng-deep .mat-cell {
+  position: relative; // Allow absolute-positioned popover
+  overflow: visible !important; // Prevent clipping
+}
+.btn-light {
+  background-color: #f0f0f0;
+  color: #333;
+}
+.mat-table {
+  white-space: nowrap;
+}
+.my-special-table-wrapper .mdc-data-table__cell,
+.my-special-table-wrapper .mdc-data-table__header-cell {
+  padding: 0 50px;
+}

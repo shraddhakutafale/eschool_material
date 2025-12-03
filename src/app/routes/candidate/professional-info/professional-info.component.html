@@ -1,0 +1,232 @@
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+
+  <h4 class="mb-4">Professional Information</h4>
+
+  <form [formGroup]="professionalForm">
+
+    <div class="row g-3">
+
+      <!-- Highest Education -->
+      <div class="col-md-6">
+        <label class="form-label">Highest Education</label>
+        <select class="form-select" formControlName="highestEducation">
+          <option value="">Select Education</option>
+          <option>10th</option>
+          <option>12th</option>
+          <option>BE/B.Tech</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <!-- College / Institution -->
+      <div class="col-md-6">
+        <label class="form-label">College / Institution</label>
+        <input type="text" class="form-control" formControlName="college" placeholder="Enter College/Institution">
+      </div>
+
+      <!-- Employed In -->
+      <div class="col-md-6">
+        <label class="form-label">Employed In</label>
+        <select class="form-select" formControlName="employedIn">
+          <option value="">Select</option>
+          <option>Gov/PSU</option>
+          <option>Defence</option>
+          <option>Private</option>
+          <option>Business</option>
+          <option>Self-Employed</option>
+          <option>Not Working</option>
+        </select>
+      </div>
+
+      <!-- Occupation -->
+      <div class="col-md-6">
+        <label class="form-label">Occupation</label>
+        <input type="text" class="form-control" formControlName="occupation" placeholder="Enter Occupation">
+      </div>
+
+      <!-- Organization Name -->
+      <div class="col-md-6">
+        <label class="form-label">Organization Name</label>
+        <input type="text" class="form-control" formControlName="organizationName" placeholder="Enter Organization Name">
+      </div>
+
+      <!-- Currency Type -->
+      <div class="col-md-6">
+        <label class="form-label">Currency Type</label>
+        <select class="form-select" formControlName="currencyType">
+          <option value="">Select Currency</option>
+          <option>Rs</option>
+          <option>Dollar</option>
+        </select>
+      </div>
+
+      <!-- Annual Income -->
+      <div class="col-md-6">
+        <label class="form-label">Annual Income</label>
+        <select class="form-select" formControlName="annualIncome">
+          <option value="">Select Income</option>
+          <option>0-1 Lakh</option>
+          <option>1-5 Lakh</option>
+          <option>5 Lakh - 10 Lakh</option>
+          <option>10 Lakh - 50 Lakh</option>
+          <option>50 Lakh - 1 Crore</option>
+          <option>1 Crore & Above</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- LOCATION -->
+    <h5 class="fw-bold mt-4">Location Details</h5>
+
+    <div class="row mt-2">
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Country</label>
+        <select class="form-select" formControlName="country">
+          <option value="">Select Country</option>
+          <option>India</option>
+          <option>USA</option>
+          <option>Canada</option>
+          <option>UK</option>
+        </select>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Residing State</label>
+        <input type="text" class="form-control" formControlName="residingState" placeholder="Enter State">
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Residing City</label>
+        <input type="text" class="form-control" formControlName="residingCity" placeholder="Enter City">
+      </div>
+
+    </div>
+
+    <div class="row">
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Citizenship</label>
+        <select class="form-select" formControlName="citizenship">
+          <option value="">Select Citizenship</option>
+          <option>Indian</option>
+          <option>American</option>
+          <option>Canadian</option>
+          <option>British</option>
+        </select>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Current City</label>
+        <input type="text" class="form-control" formControlName="currentCity" placeholder="Your Current City">
+      </div>
+
+    </div>
+
+    <!-- HOBBIES -->
+    <h5 class="fw-bold mt-4">Hobbies & Interests</h5>
+
+    <div class="row mt-2">
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Hobbies & Interests</label>
+        <select class="form-select" formControlName="hobbies">
+          <option value="">Select</option>
+          <option>Acting</option>
+          <option>Baking</option>
+          <option>Cooking</option>
+          <option>Photography</option>
+          <option>Dancing</option>
+          <option>Gardening</option>
+          <option>Traveling</option>
+        </select>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Music Genre</label>
+        <select class="form-select" formControlName="musicGenre">
+          <option value="">Select</option>
+          <option>Classical</option>
+          <option>Blues</option>
+          <option>Rock</option>
+          <option>Jazz</option>
+          <option>Pop</option>
+          <option>Devotional</option>
+        </select>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Books You Read</label>
+        <select class="form-select" formControlName="booksType">
+          <option value="">Select</option>
+          <option>Biographies</option>
+          <option>Comics</option>
+          <option>Fiction</option>
+          <option>Mystery</option>
+          <option>Self-help</option>
+        </select>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Movie Type</label>
+        <select class="form-select" formControlName="movieType">
+          <option value="">Select</option>
+          <option>Action</option>
+          <option>Comedy</option>
+          <option>Drama</option>
+          <option>Romantic</option>
+          <option>Thriller</option>
+          <option>Horror</option>
+        </select>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Sports / Fitness</label>
+        <select class="form-select" formControlName="sports">
+          <option value="">Select</option>
+          <option>Badminton</option>
+          <option>Archery</option>
+          <option>Cricket</option>
+          <option>Football</option>
+          <option>Yoga</option>
+          <option>Gym Workout</option>
+        </select>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Favourite Cuisine</label>
+        <select class="form-select" formControlName="cuisine">
+          <option value="">Select</option>
+          <option>Chinese</option>
+          <option>Bengali</option>
+          <option>Punjabi</option>
+          <option>Mexican</option>
+          <option>Italian</option>
+        </select>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Languages Known</label>
+        <select class="form-select" formControlName="languagesKnown">
+          <option value="">Select</option>
+          <option>Arabic</option>
+          <option>English</option>
+          <option>Hindi</option>
+          <option>Gujarati</option>
+          <option>Marathi</option>
+          <option>Punjabi</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="text-end mt-4 d-flex justify-content-end gap-3">
+      <button class="btn btn-danger" (click)="goPrevious()">Previous</button>
+      <button class="btn btn-primary" (click)="saveAndNext()">Save & Next</button>
+    </div>
+
+  </form>
+
+</div>

@@ -1,0 +1,76 @@
+.business-card {
+  padding: 15px;
+  text-align: center;
+}
+
+/* Title and Toggle Button in One Row */
+.title-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* Title Styling */
+.business-title {
+  margin: 0;
+  font-size: 25px;
+  font-weight: bold;
+  text-align: left;
+}
+
+/* Toggle and Text Wrapper */
+.toggle-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Set Default Text Styling */
+.default-text {
+  font-size: 14px;
+  color: gray;
+  margin: 0;
+}
+
+/* Toggle Button on the Right */
+.toggle-button {
+  margin-left: auto;
+  margin-top: 10px;
+}
+
+/* Centered Content */
+.business-content {
+  text-align: left;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* Action Buttons */
+mat-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Toggle Button White */
+.toggle-button .mat-slide-toggle-bar {
+  background-color: white !important;
+}
+
+.toggle-button .mat-slide-toggle-thumb {
+  background-color: white !important;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center; /* Centers buttons */
+  gap: 10px; /* Adds spacing between buttons */
+  margin-top: 10px;
+}
+.business-image {
+  height: 200px; /* Adjust height as needed */
+  object-fit: cover; /* Ensures image fits without distortion */
+  width: 100%; /* Makes image responsive */
+}
+

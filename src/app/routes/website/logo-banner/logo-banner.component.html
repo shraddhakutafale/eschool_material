@@ -1,0 +1,26 @@
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <h4><i class="bi bi-image"></i> Upload Logo & Banner</h4>
+
+  <form [formGroup]="logoForm">
+
+    <div class="mb-3">
+      <label class="form-label">Upload Logo</label>
+      <input type="file" #logoInput (change)="onFileChange($event, 'logo')" hidden accept="image/*" />
+      <div class="input-group">
+        <button type="button" class="btn btn-outline-dark" (click)="logoInput.click()">Choose File</button>
+        <input type="text" class="form-control" [value]="logoFile?.name || ''" placeholder="No file chosen" readonly />
+      </div>
+      <div *ngIf="logoPreview" class="mt-2">
+        <img [src]="logoPreview" alt="Logo" style="width:100px;border:1px solid #ddd;border-radius:5px;" />
+      </div>
+    </div>
+
+
+  </form>
+
+  <div class="d-flex justify-content-end">
+    <button type="submit" class="btn btn-success rounded-pill" (click)="onUpload()">
+      <i class="bi bi-cloud-upload"></i> Upload
+    </button>
+  </div>
+</div>

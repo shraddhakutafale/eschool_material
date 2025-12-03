@@ -1,0 +1,25 @@
+<div class="container mt-4">
+  <h3>Update Order Status</h3>
+  <form (ngSubmit)="updateStatus()" #statusForm="ngForm">
+    <div class="form-group">
+      <label>Status</label>
+      <select [(ngModel)]="status" name="status" class="form-control" required>
+        <option value="Pending">Pending</option>
+        <option value="Processing">Processing</option>
+        <option value="Completed">Completed</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+    </div>
+
+    <div class="form-group mt-3">
+      <label>Message</label>
+      <textarea [(ngModel)]="message" name="message" class="form-control" placeholder="Enter note (optional)"></textarea>
+    </div>
+
+   <div class="mt-4 mb-3">
+  <button class="btn btn-primary me-2" type="submit" [disabled]="statusForm.invalid">Update</button>
+  <button class="btn btn-secondary" type="button" (click)="cancel()">Cancel</button>
+</div>
+
+  </form>
+</div>

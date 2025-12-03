@@ -1,0 +1,377 @@
+<!-- <h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Members
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="memberForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+
+          <div class="col-md-6 mb-4" style="margin-top: 10px;">
+            <div class="form-group">
+          <label class="control-label mb-2">Type Name:</label>
+          <mat-select formControlName="type" placeholder="Select Type" class="form-control" required>
+            <mat-option value="1">T-shirt with ID Card</mat-option>
+            <mat-option value="2">Only ID Card</mat-option>
+          </mat-select>
+          <div *ngIf="memberForm.get('type')?.invalid && memberForm.get('type')?.touched" class="text-danger">
+            Please select a valid Type.
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-6 mb-4" style="margin-top: 10px;">
+        <div class="form-group">
+          <label for="name" class="mb-2">Name:</label>
+          <input class="form-control" id="name" matInput formControlName="name" placeholder="Full Name">
+          <div *ngIf="memberForm.get('name')?.invalid && memberForm.get('name')?.touched" class="text-danger">
+            Please provide a valid Name.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="dob" class="mb-2">Date of Birth:</label>
+          <input class="form-control" id="dob" matInput type="date" formControlName="dob">
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="bloodGroup" class="mb-2">Blood Group:</label>
+          <input class="form-control" id="bloodGroup" matInput formControlName="bloodGroup" placeholder="Blood Group">
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="email" class="mb-2">Email:</label>
+          <input class="form-control" id="email" matInput type="email" formControlName="email" placeholder="Email">
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="mobileNo" class="mb-2">Mobile Number:</label>
+          <input class="form-control" id="mobileNo" matInput formControlName="mobileNo" placeholder="Mobile Number">
+          <div *ngIf="memberForm.get('mobileNo')?.invalid && memberForm.get('mobileNo')?.touched" class="text-danger">
+            Please provide a valid Mobile Number.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="aadharCard" class="mb-2">Aadhar Card:</label>
+          <input class="form-control" id="aadharCard" matInput formControlName="aadharCard" placeholder="Aadhar Card Number">
+          <div *ngIf="memberForm.get('aadharCard')?.invalid && memberForm.get('aadharCard')?.touched" class="text-danger">
+            Please provide a valid Aadhar Card Number.
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="state" class="mb-2">State:</label>
+          <input class="form-control" id="state" matInput formControlName="state" placeholder="State">
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="district" class="mb-2">District:</label>
+          <input class="form-control" id="district" matInput formControlName="district" placeholder="District">
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="taluka" class="mb-2">Taluka:</label>
+          <input class="form-control" id="taluka" matInput formControlName="taluka" placeholder="Taluka">
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="pincode" class="mb-2">Pincode:</label>
+          <input class="form-control" id="pincode" matInput formControlName="pincode" placeholder="Pincode">
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="fees" class="mb-2">Fees:</label>
+          <input class="form-control" id="fees" matInput formControlName="fees" placeholder="Fees">
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="transactionNo" class="mb-2">Transaction Number:</label>
+          <input class="form-control" id="transactionNo" matInput formControlName="transactionNo" placeholder="Transaction Number">
+          <div *ngIf="memberForm.get('transactionNo')?.invalid && memberForm.get('transactionNo')?.touched" class="text-danger">
+            Please provide a valid Transaction Number.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Payment Mode:</label>
+          <mat-select formControlName="paymentMode" placeholder="Select Payment Mode" class="form-control" required>
+            <mat-option value="razorpay">Razorpay</mat-option>
+          </mat-select>
+          <div *ngIf="memberForm.get('paymentMode')?.touched && memberForm.get('paymentMode')?.invalid" class="text-danger">
+            Please select a Payment Mode.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4" *ngIf="memberForm.get('paymentMode')?.value === 'razorpay'">
+        <div class="form-group">
+          <label class="control-label mb-2">Razorpay No:</label>
+          <input type="text" class="form-control" matInput formControlName="razorpayNo" placeholder="Enter Razorpay No" required />
+          <div *ngIf="memberForm.get('razorpayNo')?.touched && memberForm.get('razorpayNo')?.invalid" class="text-danger">
+            Please provide a valid Razorpay No.
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="transactionDate" class="mb-2">Transaction Date:</label>
+          <input class="form-control" id="transactionDate" matInput type="date" formControlName="transactionDate">
+          <div *ngIf="memberForm.get('transactionDate')?.invalid && memberForm.get('transactionDate')?.touched" class="text-danger">
+            Please provide a valid Transaction Date.
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-12 mb-4">
+        <div class="form-group">
+          <label for="address" class="mb-2">Address:</label>
+          <textarea class="form-control" id="address" matInput formControlName="address" placeholder="Full Address"></textarea>
+          <div *ngIf="memberForm.get('address')?.invalid && memberForm.get('address')?.touched" class="text-danger">
+            Please provide a valid Address.
+          </div>
+        </div>
+      </div>
+
+
+
+    </div>
+
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="memberForm.invalid" class="btn btn-primary btn-sm">Submit</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content> -->
+
+
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-person-plus"></i>
+      Add New Member
+    </h4>
+    <div>
+      <button class="btn btn-success rounded-pill"  (click)="addMember()">
+        <i class="bi bi-check2"></i>
+        Save Member
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="memberForm">
+    <div class="row">
+      <div class="col-md-8 mx-auto"> <!-- Full width -->
+        <div class="card shadow-sm mb-4 p-4 w-100"> <!-- Full width card -->
+          <h5 class="mb-3">Member Information</h5>
+
+
+
+          <div class="row">
+         <!-- Donar Name (Single Row) -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Type Name <span style="color: red;">*</span></label>
+            <mat-select formControlName="type" placeholder="Select Type" class="form-control" required>
+              <mat-option value="tshirtWithID">T-shirt with ID Card</mat-option>
+              <mat-option value="onlyID">Only ID Card</mat-option>
+            </mat-select>
+            <div *ngIf="memberForm.get('type')?.invalid && memberForm.get('type')?.touched" class="text-danger">
+              Please Select Type Name
+            </div>
+          </div>
+
+
+            <!-- Aadhar Number -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Name<span style="color: red;">*</span></label>
+              <input class="form-control" id="name" matInput formControlName="name" placeholder="Full Name">
+              <div *ngIf="memberForm.get('name')?.invalid && memberForm.get('name')?.touched" class="text-danger">
+                Please enter a valid Name
+              </div>
+            </div>
+
+
+            <div class="row">
+              <!-- PAN Number -->
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Date of Birth </label>
+                <input type="date" class="form-control" formControlName="dob" placeholder="Date of Birth" />
+
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Blood Group</label>
+                <input type="text" class="form-control" formControlName="bloodGroup" placeholder="Enter Blood Group" />
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Email</label>
+                <input type="text" class="form-control" formControlName="email" placeholder="Enter Email Id" />
+              </div>
+
+              <!-- Mobile Number -->
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Mobile Number<span style="color: red;">*</span></label>
+                <input type="text" class="form-control" formControlName="mobileNo" placeholder="Enter Mobile Number" />
+              </div>
+              <div *ngIf="memberForm.get('mobileNo')?.invalid && memberForm.get('mobileNo')?.touched" class="text-danger">
+                Please enter a valid Mobile Number
+              </div>
+
+            </div>
+
+                 <!-- Address -->
+                 <div class="col-md-6 mb-3">
+                  <label class="form-label"> Aadhar Card </label>
+                  <input type="text" class="form-control" formControlName="aadharCard" placeholder="Enter Aadhar Card No" />
+                </div>
+
+                <!-- Financial Year -->
+            <div class="col-md-6 mb-3">
+              <div class="form-group">
+                <label for="state" class="mb-2">State:</label>
+                <input class="form-control" id="state" matInput formControlName="state" placeholder="Enter State">
+
+              </div>
+            </div>
+
+            <!-- Amount -->
+      <div class="col-md-6 mb-3">
+        <div class="form-group">
+          <label for="district" class="mb-2">District:</label>
+          <input class="form-control" id="district" matInput formControlName="district" placeholder="District">
+
+        </div>
+      </div>
+
+       <!-- Transaction Number -->
+       <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="taluka" class="mb-2">Taluka:</label>
+          <input class="form-control" id="taluka" matInput formControlName="taluka" placeholder="Enter Taluka">
+
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="pincode" class="mb-2">Pincode:</label>
+          <input class="form-control" id="pincode" matInput formControlName="pincode" placeholder="Enter Pincode">
+
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="fees" class="mb-2">Fees:<span style="color: red;">*</span></label>
+          <input class="form-control" id="fees" matInput formControlName="fees" placeholder="Enter Fees" readonly>
+          <div *ngIf="memberForm.get('fees')?.invalid && memberForm.get('fees')?.touched" class="text-danger">
+            Please provide a Fees.
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="transactionNo" class="mb-2">Transaction Number:<span style="color: red;">*</span></label>
+          <input class="form-control" id="transactionNo" matInput formControlName="transactionNo" placeholder="Transaction Number">
+          <div *ngIf="memberForm.get('transactionNo')?.invalid && memberForm.get('transactionNo')?.touched" class="text-danger">
+            Please provide a valid Transaction Number.
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Mode -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Payment Mode:<span style="color: red;">*</span></label>
+          <mat-select formControlName="paymentMode" placeholder="Select Payment Mode" class="form-control" required>
+            <mat-option value="razorpay">Razorpay</mat-option>
+            <!-- <mat-option value="cash">Cash</mat-option> -->
+
+          </mat-select>
+          <div *ngIf="memberForm.get('paymentMode')?.invalid && memberForm.get('paymentMode')?.touched" class="text-danger">
+            Please select a Payment Mode.
+          </div>
+        </div>
+      </div>
+
+            <!-- Razorpay No (Conditional Field) -->
+            <div class="col-md-6 mb-4" *ngIf="memberForm.get('paymentMode')?.value === 'razorpay'">
+              <div class="form-group">
+                <label class="control-label mb-2">Razorpay No:<span style="color: red;">*</span></label>
+                <input type="text" class="form-control" matInput formControlName="razorpayNo" placeholder="Enter Razorpay No" required />
+                <div *ngIf="memberForm.get('razorpayNo')?.invalid && memberForm.get('razorpayNo')?.touched" class="text-danger">
+                  Please provide a valid Razorpay No.
+                </div>
+              </div>
+            </div>
+
+      <!-- Transaction Date -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="transactionDate" class="mb-2">Transaction Date:<span style="color: red;">*</span></label>
+          <input class="form-control" id="transactionDate" matInput type="date" formControlName="transactionDate">
+          <div *ngIf="memberForm.get('transactionDate')?.invalid && memberForm.get('transactionDate')?.touched" class="text-danger">
+            Please select a valid Transaction Date.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-12 mb-4">
+        <div class="form-group">
+          <label for="address" class="mb-2">Address:<span style="color: red;">*</span></label>
+          <textarea class="form-control" id="address" matInput formControlName="address" placeholder="Full Address"></textarea>
+          <div *ngIf="memberForm.get('address')?.invalid && memberForm.get('address')?.touched" class="text-danger">
+            Please provide a valid Address.
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm mb-4 p-3">
+         <h5 class="mb-3">Upload Profile Picture</h5>
+           <label for="upload-profile" class="upload-box d-flex justify-content-center align-items-center border border-secondary rounded bg-light text-muted" style="height: 200px; width: 280px; cursor: pointer; text-align: center">
+             <span id="upload-text">Click to Upload</span>
+             <input type="file" id="upload-profile" class="d-none" accept="image/*" (change)="onFileChange($event)" />
+           </label>
+         </div>
+     </div>
+    </div>
+  </form>
+</div>

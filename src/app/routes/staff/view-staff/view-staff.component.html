@@ -1,0 +1,51 @@
+<div class="dialog-container">
+  <div class="id-card">
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Profile Image -->
+    <div class="profile-section">
+      <img [src]="path + staff.profilePic || '/images/heros/img1.jpeg'"
+      alt="Staff Image" class="staff-photo">
+    </div>
+
+    <!-- Staff Details -->
+    <div class="staff-details">
+      <h2 class="staff-name">{{ staff.empName }}</h2>
+      <p class="staff-category">{{ staff.empCategory }}</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Important Employee Details -->
+    <div class="info-section">
+      <div class="info-item">
+        <label>Employee Code:</label>
+        <span>{{ staff.empCode }}</span>
+      </div>
+
+      <div class="info-item">
+        <label>Aadhar Number:</label>
+        <span>{{ staff.aadharNumber }}</span>
+      </div>
+
+      <div class="info-item">
+        <label>PAN Number:</label>
+        <span>{{ staff.panNumber }}</span>
+      </div>
+
+      <div class="info-item">
+        <label>Date of Joining:</label>
+        <span>{{ staff.empDoj | date: 'dd-MM-yyyy' }}</span>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- LinkedIn Profile -->
+    <div class="links-section">
+      <label>LinkedIn Profile:</label>
+      <a *ngIf="staff.linkedinUrl" [href]="staff.linkedinUrl" target="_blank">View Profile</a>
+    </div>
+  </div>
+</div>

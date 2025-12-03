@@ -1,0 +1,136 @@
+/* Background Overlay */
+.dialog-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+/* ID Card Styling */
+.id-card {
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+}
+
+.id-card:hover {
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Close Button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #ff4d4d;
+  font-size: 22px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+  color: #d40000;
+}
+
+/* Profile Section */
+.profile-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.staff-photo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #007bff;
+  transition: transform 0.3s ease;
+}
+
+.staff-image:hover {
+  transform: scale(1.05);
+}
+
+/* Name & Category */
+.staff-name {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 3px;
+}
+
+.staff-category {
+  font-size: 14px;
+  color: #777;
+}
+
+/* Divider */
+.divider {
+  height: 2px;
+  background: #007bff;
+  margin: 15px auto;
+  width: 60%;
+  border-radius: 5px;
+}
+
+/* Employee Info Section */
+.info-section {
+  text-align: left;
+  padding: 10px 15px;
+  background: #f4f6f9;
+  border-radius: 8px;
+  margin-top: 10px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.info-item label {
+  font-weight: bold;
+  color: #333;
+}
+
+.info-item span {
+  color: #555;
+}
+
+/* LinkedIn Section */
+.links-section {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.links-section label {
+  font-weight: bold;
+}
+
+.links-section a {
+  color: #007bff;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s ease-in-out;
+}
+
+.links-section a:hover {
+  color: #0056b3;
+}

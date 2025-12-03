@@ -1,0 +1,146 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-person-plus"></i>
+      Add New Lead
+    </h4>
+    <div>
+      <button class="btn btn-success rounded-pill" (click)="addLead()">
+        <i class="bi bi-check2"></i>
+        Save Lead
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="leadForm">
+    <div class="row">
+      <div class="col-md-12 mx-auto"> <!-- Full width -->
+        <div class="card shadow-sm mb-4 p-4 w-100"> <!-- Full width card -->
+          <h5 class="mb-3">Lead Information</h5>
+
+
+          <!-- Row 1: 3 Columns -->
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">First Name <span style="color:red">*</span></label>
+              <input type="text" class="form-control" formControlName="fName"
+                placeholder="Enter First Name" />
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Last Name <span style="color:red">*</span></label>
+              <input type="text" class="form-control" formControlName="lName"
+                placeholder="Enter Last Name" />
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" formControlName="email"
+                placeholder="Enter Email" />
+            </div>
+          </div>
+
+          <!-- Row 2: 3 Columns -->
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Primary Mobile No <span style="color:red">*</span></label>
+              <input type="text" class="form-control" formControlName="primaryMobileNo"
+                placeholder="Enter Primary Mobile Number" />
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Secondary Mobile No</label>
+              <input type="text" class="form-control" formControlName="secondaryMobileNo"
+                placeholder="Enter Secondary Mobile Number" />
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">WhatsApp No</label>
+              <input type="text" class="form-control" formControlName="whatsAppNo"
+                placeholder="Enter WhatsApp Number" />
+            </div>
+          </div>
+
+          <!-- Row 3: 3 Columns -->
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Project Type</label>
+              <input type="text" class="form-control" formControlName="projectType"
+                placeholder="Enter Project Type" />
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Company Name</label>
+              <input type="text" class="form-control" formControlName="companyName"
+                placeholder="Enter Company Name" />
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Location</label>
+              <input type="text" class="form-control" formControlName="location"
+                placeholder="Enter Location" />
+            </div>
+          </div>
+
+          <!-- Row 4: 2 Columns -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Address</label>
+              <textarea class="form-control" formControlName="address" rows="3"
+                placeholder="Enter Address"></textarea>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Requirement Details</label>
+              <textarea class="form-control" formControlName="requirementDetails" rows="3"
+                placeholder="Enter Requirement Details"></textarea>
+            </div>
+          </div>
+
+          <!-- Row 5: 2 Columns -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Interested Category</label>
+              <mat-select placeholder="Select Interested Category" class="form-control w-100"
+                formControlName="leadInterestedId" (selectionChange)="updateCategoryLabel($event)">
+                <mat-option *ngFor="let leadInterest of leadInterests"
+                  [value]="leadInterest.leadInterestedId">
+                  {{ leadInterest.leadInterestedName }}
+                </mat-option>
+              </mat-select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">{{ interestedCategoryLabel }} <span
+                  style="color:red">*</span></label>
+              <mat-select placeholder="Select {{ interestedCategoryLabel }}"
+                class="form-control w-100" formControlName="leadInterestedIdValue" multiple>
+                <mat-option *ngFor="let course of courses" [value]="course.itemId">
+                  {{ course.itemName }}
+                </mat-option>
+              </mat-select>
+            </div>
+            <!-- Select Source -->
+            <div class="col-md-6 mb-3"> <label class="form-label">Select Source</label> <mat-select
+                placeholder="Select Source" class="form-control w-100"
+                formControlName="leadSourceName"> <mat-option *ngFor="let leadSource of leadSources"
+                  [value]="leadSource.leadSourceName">{{ leadSource.leadSourceName }}</mat-option>
+              </mat-select> 
+            </div>
+
+               <!-- Source Value (Simple Input Field) -->
+            <div class="col-md-6 mb-3"> <label class="form-label">Source Value</label> <mat-select
+                placeholder="Select Source Value" class="form-control w-100"
+                formControlName="leadSourceValue"> <mat-option
+                  *ngFor="let leadSourceValue of leadSourceValue"
+                  [value]="leadSourceValue.leadSourceValue">{{ leadSourceValue.leadSourceValue}}</mat-option> 
+              </mat-select> 
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

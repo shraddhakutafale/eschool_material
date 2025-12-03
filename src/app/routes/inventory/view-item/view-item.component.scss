@@ -1,0 +1,96 @@
+/* === CSS Reset === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Centered Dialog Container */
+.dialog-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+/* ID Card */
+.id-card {
+  background: white;
+  width: 450px;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  min-height: 250px;
+}
+
+/* Close Button */
+.close-btn {
+  background: none;
+  border: none;
+  color: #d01515;
+  cursor: pointer;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+/* Item Name - Centered & Bold */
+.lead-name {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* Divider */
+.divider {
+  width: 100%;
+  height: 2px;
+  background: #ccc;
+  margin: 10px 0;
+}
+
+/* Contact Info Section - Two Column Layout */
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 equal columns */
+  gap: 10px;
+  padding: 15px 0;
+  text-align: left;
+}
+
+/* Contact Item */
+.contact-item {
+  font-size: 1rem;
+  padding: 5px;
+}
+
+/* Make Description Full Width */
+.full-width {
+  grid-column: span 2;
+}
+
+/* Responsive: Stack on Small Screens */
+@media (max-width: 600px) {
+  .id-card {
+    width: 90%;
+  }
+
+  .contact-info {
+    grid-template-columns: 1fr; /* Single column on small screens */
+  }
+
+  .lead-name {
+    font-size: 1.4rem;
+  }
+}

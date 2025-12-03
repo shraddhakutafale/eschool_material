@@ -1,0 +1,119 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Student Admission Form
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="admissionForm" (ngSubmit)="onSubmit()">
+
+    <!-- Student Details Section -->
+    <div class="bg-light p-3 mb-4 rounded">
+      <h4 class="custom-black text-start">Student Details</h4> <!-- Ensured left alignment -->
+      <div class="row">
+        <!-- First Name -->
+        <div class="col-md-6 mb-4">
+          <div class="form-group">
+            <label class="control-label mb-2">First Name:</label>
+            <input class="form-control" matInput formControlName="firstName" placeholder="First Name">
+
+          </div>
+        </div>
+
+        <!-- Last Name -->
+        <div class="col-md-6 mb-4">
+          <div class="form-group">
+            <label class="control-label mb-2">Last Name:</label>
+            <input class="form-control" matInput formControlName="lastName" placeholder="Last Name">
+
+          </div>
+        </div>
+
+        <!-- Mobile Number -->
+        <div class="col-md-6 mb-4">
+          <div class="form-group">
+            <label class="control-label mb-2">Mobile Number:</label>
+            <input class="form-control" matInput type="tel" formControlName="mobile" placeholder="Mobile Number">
+
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6 mb-4">
+          <div class="form-group">
+            <label class="control-label mb-2">Email:</label>
+            <input class="form-control" matInput type="email" formControlName="email" placeholder="Email Address">
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Separate Div for Admission Details -->
+    <div class="admission-container">
+      <div class="bg-light p-3 mb-4 rounded">
+        <h4 class="custom-black text-start">Admission Details</h4>
+        <div class="row">
+
+
+          <!-- Admission Year -->
+          <div class="col-md-6 mb-4">
+              <label class="form-label">Academic Year:</label>
+              <mat-select placeholder="Select" class="form-control w-100" formControlName="academicYear">
+                <mat-option value="2023-2024">2023-2024</mat-option>
+                <mat-option value="2024-2025">2024-2025</mat-option>
+                <mat-option value="2025-2026">2025-2026</mat-option>
+              </mat-select>
+            </div>
+
+           <!-- Admission Date -->
+           <div class="col-md-6 mb-4">
+            <div class="form-group">
+              <label class="control-label mb-2">
+                Admission Date: <span class="text-danger">*</span>
+              </label>
+              <input class="form-control" matInput type="date" formControlName="admissionDate">
+              <div *ngIf="admissionDate?.invalid && admissionDate?.touched" class="text-danger">
+                Please select an Admission Date.
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+
+          <!-- Course Selection Field -->
+          <mat-form-field appearance="outline" style="flex: 1;">
+            <mat-label>Select Course</mat-label>
+            <mat-select [(value)]="selectedCourses" multiple>
+                <input
+                  matInput
+                  placeholder="Search courses..."
+                  [(ngModel)]="searchQuery"
+                  (input)="filterCourses()"
+                  style="width: 100%; padding: 8px; border: none; outline: none;"
+                />
+
+
+              <mat-option *ngFor="let course of filteredCourses" [value]="course" disableRipple>
+                <mat-checkbox [checked]="selectedCourses.includes(course)">
+                  {{ course }}
+                </mat-checkbox>
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- Fees Field -->
+          <div style="flex: 1;">
+            <label class="control-label mb-2">Fees:</label>
+            <input type="text" class="form-control" [(ngModel)]="fees" placeholder="Enter fees">
+          </div>
+        </div>
+      </div>
+    </div>
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="admissionForm.invalid" class="btn btn-primary btn-sm">Submit</button>
+    </mat-dialog-actions>
+
+  </form>
+</mat-dialog-content>

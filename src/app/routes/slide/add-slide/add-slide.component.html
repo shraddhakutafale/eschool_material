@@ -1,0 +1,101 @@
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <h4 class="mb-2 mb-md-0"><i class="bi bi-shop-window"></i> Add New Slide</h4>
+    <div>
+      <button class="btn btn-success rounded-pill" (click)="addSlide()">
+        <i class="bi bi-check2"></i> Save Slide
+      </button>
+      <app-loading-spinner [visible]="isLoading" message="Saving slide..."></app-loading-spinner>
+    </div>
+  </div>
+
+  <form [formGroup]="slideForm">
+    <div class="row g-4">
+
+      <!-- Left Column -->
+      <div class="col-12 col-lg-8">
+        <div class="card shadow-sm p-3 h-100">
+
+          <!-- Title -->
+          <div class="mb-3">
+            <label class="form-label">Title <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="title"
+              placeholder="Enter slide title"
+            />
+            <div
+              *ngIf="slideForm.get('title')?.invalid && slideForm.get('title')?.touched"
+              class="text-danger"
+            >
+              Please enter a valid Title.
+            </div>
+          </div>
+
+          <!-- Slide Content -->
+          <div class="mb-4">
+            <label class="form-label">Slide Content</label>
+            <textarea
+              class="form-control border rounded-3 p-2"
+              rows="6"
+              formControlName="content"
+              placeholder="Enter slide content"
+            ></textarea>
+          </div>
+
+          <!-- Button Fields (Always Visible) -->
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label">Button Text</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="buttonText"
+                placeholder="Enter button text"
+              />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Button URL</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="buttonUrl"
+                placeholder="Enter button URL"
+              />
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Column: Upload -->
+      <div class="col-12 col-lg-4">
+        <div class="card shadow-sm p-3 h-100">
+          <h5 class="mb-3">Upload Slide Picture <span class="text-danger">*</span></h5>
+          <label
+            for="upload-profile"
+            class="upload-box d-flex justify-content-center align-items-center border border-secondary rounded bg-light text-muted w-100"
+          >
+            <span class="text-center px-2">Click to Upload</span>
+            <input
+              type="file"
+              id="upload-profile"
+              class="d-none"
+              accept="image/*"
+              (change)="onFileChange($event)"
+              formControlName="profilePic"
+            />
+          </label>
+          <div
+            *ngIf="slideForm.get('profilePic')?.invalid && slideForm.get('profilePic')?.touched"
+            class="text-danger mt-2"
+          >
+            Please upload a valid Slide picture.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>

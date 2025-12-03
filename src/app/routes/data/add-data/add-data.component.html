@@ -1,0 +1,161 @@
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <!-- Top Bar with Buttons -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-people"></i>
+      Add New Data
+    </h4>
+    <div>
+      <button class="btn btn-success rounded-pill" (click)="addData()">
+        <i class="bi bi-check2"></i>
+        Save Data
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="dataForm">
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card shadow-sm mb-4 p-3">
+        <h5 class="mb-3">General Information</h5>
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Full Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" formControlName="fullName" placeholder="Enter Full Name" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Gender <span class="text-danger">*</span></label>
+            <select class="form-control" formControlName="gender">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="col-md-6 mb-3">
+          <label class="form-label">Date of Birth</label>
+          <input type="date" class="form-control" formControlName="dob" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Age (Years and Months)</label>
+          <input type="text" class="form-control" formControlName="age" placeholder="e.g. 30 Yr 4 Months" readonly />
+        </div>
+
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Mobile Number <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" formControlName="mobileNo" placeholder="Enter Mobile Number" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" formControlName="email" placeholder="Enter Email Address" />
+          </div>
+
+          <div class="col-md-12 mb-3">
+            <label class="form-label">Address</label>
+            <textarea class="form-control" formControlName="address" rows="2" placeholder="Enter Address"></textarea>
+          </div>
+
+           <div class="col-md-6 mb-3">
+            <label class="form-label">State</label>
+            <input type="text" class="form-control" formControlName="state" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">District</label>
+            <input type="text" class="form-control" formControlName="district" />
+          </div>
+
+           <div class="col-md-6 mb-3">
+            <label class="form-label">Taluka / Block</label>
+            <input type="text" class="form-control" formControlName="talukaBlock" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Village / Town</label>
+            <input type="text" class="form-control" formControlName="villageTown" />
+          </div>
+
+        
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Pincode</label>
+            <input type="text" class="form-control" formControlName="pincode" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Voter ID Number</label>
+            <input type="text" class="form-control" formControlName="voterIdNo" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Ward / Booth Number / Part No</label>
+            <input type="text" class="form-control" formControlName="wardBoothNo" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Serial No</label>
+            <input type="text" class="form-control" formControlName="serialNo" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Assembly No</label>
+            <input type="text" class="form-control" formControlName="assemblyNo" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Aadhar Number</label>
+            <input type="text" class="form-control" formControlName="aadharNo" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Voter Category</label>
+            <input type="text" class="form-control" formControlName="voterCategory" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Voter Sub Category</label>
+            <input type="text" class="form-control" formControlName="voterSubCategory" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+          <label class="form-label">Location Coordinates</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="locationCoord"
+            placeholder="Enter Coordinates (e.g., 18.5204, 73.8567)"
+          />
+        </div>
+
+
+          
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Photo Upload -->
+    <div class="col-md-4">
+      <div class="card shadow-sm mb-4 p-3">
+        <h5 class="mb-3">Upload Photo</h5>
+        <label
+          for="upload-photo"
+          class="upload-box d-flex justify-content-center align-items-center border border-secondary rounded bg-light text-muted"
+          style="height: 200px; width: 100%; cursor: pointer; text-align: center"
+        >
+          <span id="upload-text">Click to Upload</span>
+          <input type="file" id="upload-photo" class="d-none" accept="image/*" (change)="onFileChange($event)" />
+          <app-loading-spinner [visible]="isUploading" message="Uploading..."></app-loading-spinner>
+        </label>
+      </div>
+    </div>
+  </div>
+</form>
+
+</div>

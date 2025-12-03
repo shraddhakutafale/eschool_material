@@ -1,0 +1,72 @@
+<!-- eslint-disable @angular-eslint/template/prefer-self-closing-tags -->
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-person-plus"></i>
+      Add New Portfolio
+    </h4>
+    <div>
+      <button class="btn btn-success rounded-pill" (click)="addPortfolio()">
+        <i class="bi bi-check2"></i>
+        Save Portfolio
+      </button>
+    </div>
+  </div>
+
+ <form [formGroup]="portfolioForm">
+  <div class="row">
+    <!-- LEFT SIDE: Portfolio Information -->
+    <div class="col-12 col-md-8">
+      <div class="card shadow-sm mb-4 p-3">
+        <h5 class="mb-3">Portfolio Information</h5>
+
+        <!-- Category -->
+        <div class="mb-3">
+          <label class="form-label">Category <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" formControlName="category" placeholder="Enter Category" />
+          <div *ngIf="portfolioForm.get('category')?.invalid && portfolioForm.get('category')?.touched" class="text-danger">
+            Please enter a category.
+          </div>
+        </div>
+
+        <!-- Project Name -->
+        <div class="mb-3">
+          <label class="form-label">Project Name <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" formControlName="projectName" placeholder="Enter Project Name" />
+          <div *ngIf="portfolioForm.get('projectName')?.invalid && portfolioForm.get('projectName')?.touched" class="text-danger">
+            Please enter a valid Project Name.
+          </div>
+        </div>
+
+        <!-- Project Description -->
+        <div class="card shadow-sm mb-4 p-3">
+          <mat-tab-group dynamicHeight>
+            <mat-tab>
+              <ng-template mat-tab-label>Project Description</ng-template>
+              <app-quill-editor formControlName="description"></app-quill-editor>
+            </mat-tab>
+          </mat-tab-group>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: Upload Profile Picture -->
+    <div class="col-12 col-md-4">
+      <div class="card shadow-sm mb-4 p-3">
+        <h5 class="mb-3">Upload Profile Picture</h5>
+        <label
+          for="upload-profile"
+          class="upload-box d-flex justify-content-center align-items-center border border-secondary rounded bg-light text-muted w-100"
+          style="height: 200px; cursor: pointer; text-align: center"
+        >
+          <span id="upload-text">Click to Upload</span>
+          <input type="file" id="upload-profile" class="d-none" accept="image/*" (change)="onFileChange($event)" />
+          <app-loading-spinner [visible]="isUploading" message="Uploading..."></app-loading-spinner>
+        </label>
+      </div>
+    </div>
+  </div>
+</form>
+
+</div>

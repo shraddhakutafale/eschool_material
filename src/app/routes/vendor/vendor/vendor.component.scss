@@ -1,0 +1,18 @@
+.form-group,
+.card {
+  background-color: #f5f5f5 !important;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #d3d3d3 !important;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.08);
+}
+.custom-width {
+  width: 100% !important; /* Makes it full width */
+  max-width: 300px; /* Adjust this value as needed */
+}
+
+.upload-box {
+  background-size: cover; /* Ensure the image covers the area */
+  background-position: center; /* Center the image */
+  background-repeat: no-repeat; /* Prevent repeating */
+}

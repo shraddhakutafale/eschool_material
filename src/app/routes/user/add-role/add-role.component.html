@@ -1,0 +1,38 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Add Role
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="roleForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+
+      <!-- Role Name -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Role Name:</label>
+          <input class="form-control" matInput formControlName="roleName" placeholder="Enter Role Name">
+          <div *ngIf="roleName?.invalid && roleName?.touched" class="text-danger">
+            Please provide a valid Role Name.
+          </div>
+        </div>
+      </div>
+
+      <!-- Note -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Note:</label>
+          <input class="form-control" matInput formControlName="note" placeholder="Enter Note">
+          <div *ngIf="note?.invalid && note?.touched" class="text-danger">
+            Please provide a valid Note.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="roleForm.invalid" class="btn btn-primary btn-sm">Submit</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

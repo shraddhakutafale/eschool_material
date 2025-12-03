@@ -1,0 +1,127 @@
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <!-- Top Header Row -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4>
+    <i class="bi bi-pencil-square"></i>
+    Edit Content
+  </h4>
+  
+<div class="d-flex align-items-center">
+    <!-- Dropdown placed left of Save button -->
+    <div class="me-2" style="min-width: 150px;">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Select</mat-label>
+        <mat-select formControlName="elementType" (selectionChange)="onElementSelect($event)">
+          <mat-option *ngFor="let icon of icons" [value]="icon.iconName">
+            <!-- <img [src]="'/images/' + icon.iconImageUrl" width="24" height="24" class="me-2" /> -->
+            {{ icon.iconName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- Save Button -->
+    <button type="submit" class="btn btn-success rounded-pill" (click)="onSubmit()">
+      <i class="bi bi-check2"></i> Save
+    </button>
+  </div>
+</div>
+
+  <!-- Form -->
+  <form [formGroup]="contentForm">
+    
+    <!-- Title Input -->
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input type="text" formControlName="title" class="form-control" placeholder="Enter title" />
+    </div>
+
+    <!-- Tabbed Quill Editor -->
+    <div class="card shadow-sm mb-4 p-3">
+      <mat-tab-group dynamicHeight>
+        <mat-tab>
+          <ng-template mat-tab-label>Content</ng-template>
+          <app-quill-editor formControlName="content"></app-quill-editor>
+        </mat-tab>
+      </mat-tab-group>
+    </div>
+  </form>
+  
+<div *ngIf="contentItems.length > 0" class="card shadow-sm p-3 mt-4" cdkDropList (cdkDropListDropped)="drop($event)">
+  <div *ngFor="let item of contentItems"
+       cdkDrag
+       class="d-flex align-items-center justify-content-between border rounded p-2 mb-2 bg-white shadow-sm"
+       style="cursor: default;">
+
+    <!-- Left side: icon + content info -->
+    <div class="d-flex align-items-start">
+
+      <!-- Drag handle -->
+      <div cdkDragHandle class="me-3" style="cursor: move;">
+        <i class="bi bi-list fs-4"></i>
+      </div>
+
+      <!-- Icon (click to toggle preview) -->
+      <img *ngIf="item.iconImageUrl"
+           [src]="'/images/' + item.iconImageUrl"
+           class="me-2 rounded"
+           width="28" height="28"
+           style="cursor: pointer;"
+           (click)="togglePreview(item)" />
+           
+
+      <!-- Content Info -->
+      <div>
+        <h6>{{ item.label }}</h6>
+        <!-- Show the raw value always -->
+
+        <!-- Show preview only if toggled -->
+        <div *ngIf="item.showPreview && item.value">
+          <ng-container *ngIf="extractValue(item.value) as filePath">
+            
+            <!-- Multiple Images -->
+          <div *ngIf="item.showPreview">
+            <div class="d-flex flex-wrap">
+              <img *ngFor="let img of getImages(item)"
+                  [src]="path + img"
+                  width="80"
+                  class="rounded shadow-sm mt-1 me-1"
+                  style="object-fit: cover;" />
+            </div>
+          </div>
+
+
+            <!-- Single PDF -->
+            <div *ngIf="isPdf(filePath)" class="mt-1">
+              <a [href]="path + filePath" target="_blank" class="text-decoration-none d-flex align-items-center">
+                <img src="/images/pdf.jpg" alt="PDF" width="32" class="me-2" />
+                <span class="text-muted">Click to open PDF</span>
+              </a>
+            </div>
+
+            <!-- Text fallback -->
+            <div *ngIf="!isPdf(filePath) && getImages(item).length === 0" class="text-muted mt-1">
+              {{ getFileName(filePath) }}
+            </div>
+
+          </ng-container>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Right side: toggle + delete -->
+    <div class="d-flex align-items-center">
+      <!-- <mat-slide-toggle [(ngModel)]="item.isVisibled"></mat-slide-toggle> -->
+      <button class="btn btn-sm btn-danger ms-2" (click)="onDelete(item)">
+        <i class="bi bi-trash"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+

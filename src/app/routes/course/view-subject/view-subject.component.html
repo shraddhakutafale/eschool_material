@@ -1,0 +1,21 @@
+<div class="dialog-container">
+  <div class="subject-card">
+
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Subject Name (Full Width) -->
+    <div class="info-section subject-title">
+      <span class="info-label">Subject Name:</span>
+      <span class="info-value">{{ subject.subjectName }}</span>
+    </div>
+
+    <!-- Subject Description (Centered) -->
+    <div class="subject-details">
+      <div class="subject-description">
+        <span class="info-value">{{ subject.subjectDesc }}</span>
+      </div>
+    </div>
+
+  </div>
+</div>

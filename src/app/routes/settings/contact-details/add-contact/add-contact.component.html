@@ -1,0 +1,60 @@
+<h2 mat-dialog-title>Add Contact</h2>
+<mat-dialog-content>
+
+<div class="col-md-12 mb-3">
+  <label class="form-label">Select Fields:</label>
+  <mat-select
+    placeholder="Select Fields"
+    class="form-control w-100"
+    [(ngModel)]="selectedFields"
+    multiple>
+    <mat-option *ngFor="let field of fieldOptions" [value]="field.value">
+      {{ field.label }}
+    </mat-option>
+  </mat-select>
+</div>
+
+
+<div *ngIf="selectedFields.includes('title')" class="col-md-12 mb-3">
+   <mat-label>Title</mat-label>
+    <input matInput class="form-control w-100" [(ngModel)]="formData.title"  placeholder="Enter Title">
+</div>
+
+
+<div *ngIf="selectedFields.includes('email')" class="col-md-12 mb-3">
+
+    <mat-label>Email</mat-label>
+    <input matInput class="form-control" type="email" [(ngModel)]="formData.email" placeholder="Enter Email">
+</div>
+
+<div *ngIf="selectedFields.includes('telephone')" class="col-md-12 mb-3">
+    <mat-label>Telephone</mat-label>
+    <input matInput class="form-control" type="tel" [(ngModel)]="formData.telephone" placeholder="Enter Telephone">
+</div>
+
+<div *ngIf="selectedFields.includes('fax')" class="col-md-12 mb-3">
+    <mat-label>Fax</mat-label>
+    <input matInput class="form-control" [(ngModel)]="formData.fax" placeholder="Enter Fax">
+</div>
+
+<div *ngIf="selectedFields.includes('mapUrl')" class="col-md-12 mb-3">
+    <mat-label>Map URL</mat-label>
+    <input matInput class="form-control" type="text" [(ngModel)]="formData.mapUrl" placeholder="Enter Map URL">
+</div>
+
+<div *ngIf="selectedFields.includes('extraUrl')" class="col-md-12 mb-3">
+    <mat-label>Extra URL</mat-label>
+    <input matInput class="form-control" type="url" [(ngModel)]="formData.extraUrl" placeholder="Enter Extra URL">
+</div>
+
+<div *ngIf="selectedFields.includes('address')" class="col-md-12 mb-3">
+    <mat-label>Address</mat-label>
+    <textarea matInput class="form-control" rows="3" [(ngModel)]="formData.address" placeholder="Enter Address"></textarea>
+</div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-flat-button color="primary" (click)="save()">Save</button>
+</mat-dialog-actions>

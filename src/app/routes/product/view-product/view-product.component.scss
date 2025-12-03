@@ -1,0 +1,274 @@
+// /* Centered Dialog Container */
+// .dialog-container {
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   width: 100vw;
+//   height: 100vh;
+//   background: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+//   position: fixed;
+//   top: 0;
+//   left: 0;
+//   overflow: hidden; /* No scrolling */
+// }
+
+// /* product Card Styling */
+// .product-card {
+//   background: linear-gradient(135deg, white, white);
+//   color: #0e0d0d;
+//   width: 400px;
+//   padding: 25px;
+//   border-radius: 15px;
+//   text-align: center;
+//   box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+//   font-family: 'Poppins', sans-serif;
+//   position: relative;
+// }
+
+// /* Close Button */
+// .close-btn {
+//   background: none;
+//   border: none;
+//   color: #d01515;
+//   cursor: pointer;
+//   position: absolute;
+//   top: 10px;
+//   right: 10px;
+//   font-size: 30px;
+//   font-weight: bold;
+// }
+
+// /* Main product Image */
+// .product-image-section {
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   width: 100%;
+//   max-width: 200px;
+//   margin: 0 auto;
+//   padding: 10px;
+// }
+
+// .product-photo {
+//   width: 100%;
+//   height: auto;
+//   max-height: 230px;
+//   object-fit: cover;
+//   border-radius: 8px;
+//   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+// }
+
+// /* Sub-Images (Thumbnails) */
+// .sub-images {
+//   display: flex;
+//   justify-content: center;
+//   gap: 12px;
+//   margin-bottom: 15px;
+// }
+
+// .sub-image {
+//   width: 75px;
+//   height: 75px;
+//   object-fit: cover;
+//   border-radius: 5px;
+//   border: 2px solid #ddd;
+//   transition: transform 0.3s ease;
+// }
+
+// .sub-image:hover {
+//   transform: scale(1.1);
+// }
+
+// /* product Details */
+// .product-details {
+//   text-align: left;
+//   margin-top: 15px;
+// }
+
+// /* product Name */
+// .product-name {
+//   font-size: 1.6rem;
+//   font-weight: bold;
+//   text-align: center;
+//   margin-bottom: 10px;
+//   color: #222;
+// }
+
+// /* product Information Labels and Values */
+// .product-info {
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   font-size: 1rem;
+//   color: #555;
+//   margin-bottom: 8px;
+// }
+
+// .product-label {
+//   font-weight: bold;
+//   color: #333;
+//   min-width: 120px;
+// }
+
+// .product-value {
+//   flex: 1;
+//   text-align: right;
+//   color: #444;
+// }
+
+// /* product Description */
+// .product-description {
+//   font-size: 1rem;
+//   color: #333;
+//   margin-top: 15px;
+// }
+
+// /* Divider */
+// .divider {
+//   border: none;
+//   height: 2px;
+//   background: #030303;
+//   margin: 10px 0;
+// }
+
+
+/* Centered Dialog Container */
+.dialog-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: hidden; /* No scrolling for the container */
+}
+
+/* product Card Styling */
+.product-card {
+  background: linear-gradient(135deg, white, white);
+  color: #0e0d0d;
+  width: 400px;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  overflow-y: auto; /* Allow vertical scrolling within the card */
+}
+
+/* Close Button */
+.close-btn {
+  background: none;
+  border: none;
+  color: #d01515;
+  cursor: pointer;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 30px;
+  font-weight: bold;
+  z-index: 1; /* Ensure the close button is above other content */
+}
+
+/* Main product Image */
+.product-image-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 200px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.product-photo {
+  width: 100%;
+  height: auto;
+  max-height: 230px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Sub-Images (Thumbnails) */
+.sub-images {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.sub-image {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 2px solid #ddd;
+  transition: transform 0.3s ease;
+}
+
+.sub-image:hover {
+  transform: scale(1.1);
+}
+
+/* product Details */
+.product-details {
+  text-align: left;
+  margin-top: 15px;
+}
+
+/* product Name */
+.product-name {
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+/* product Information Labels and Values */
+.product-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.product-label {
+  font-weight: bold;
+  color: #333;
+  min-width: 120px;
+}
+
+.product-value {
+  flex: 1;
+  text-align: right;
+  color: #444;
+}
+
+/* product Description */
+.product-description {
+  font-size: 1rem;
+  color: #333;
+  margin-top: 15px;
+}
+
+/* Divider */
+.divider {
+  border: none;
+  height: 2px;
+  background: #030303;
+  margin: 10px 0;
+}
+
+/* Ensure content inside the product card can scroll */
+.tabs {
+  margin-top: 20px;
+}
+
+

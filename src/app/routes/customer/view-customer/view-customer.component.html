@@ -1,0 +1,49 @@
+<div class="dialog-container">
+  <div class="id-card">
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <div class="profile-section">
+      <img [src]="path + customer.profilePic || '/images/heros/img1.jpeg'"
+      alt="customer Image" class="customer-image">
+    </div>
+
+    <!-- Customer Name Centered -->
+    <div class="customer-name"><strong>{{ customer.name }}</strong></div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+    <!-- Two-Column Layout for Details -->
+    <div class="contact-info">
+      <!-- Mobile Number -->
+      <div class="contact-item">
+        <strong>Mobile No:</strong>
+        <span>{{ customer.mobileNo }}</span>
+      </div>
+
+      <!-- Alternate Mobile Number -->
+      <div class="contact-item">
+        <strong>Alt Mobile No:</strong>
+        <span>{{ customer.alternateMobileNo || 'N/A' }}</span>
+      </div>
+
+      <!-- Date of Birth -->
+      <div class="contact-item">
+        <strong>Date of Birth:</strong>
+        <span>{{ customer.dateOfBirth | date: 'dd/MM/yyyy' }}</span>
+      </div>
+
+      <!-- Email ID -->
+      <div class="contact-item">
+        <strong>Email Id:</strong>
+        <span>{{ customer.emailId }}</span>
+      </div>
+
+      <!-- Gender -->
+      <div class="contact-item">
+        <strong>Gender:</strong>
+        <span>{{ customer.gender }}</span>
+      </div>
+    </div>
+  </div>
+</div>

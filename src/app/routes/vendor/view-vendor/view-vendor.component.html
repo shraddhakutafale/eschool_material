@@ -1,0 +1,56 @@
+<div class="dialog-container">
+  <div class="id-card">
+
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <div class="profile-section">
+      <img [src]="path + vendor.profilePic || '/images/heros/img1.jpeg'"
+        alt="Vendor Image" class="vendor-photo">
+    </div>
+
+    <!-- Vendor Name Centered -->
+    <div class="vendor-name"><strong>{{ vendor.name }}</strong></div>
+
+    <!-- Vendor Type Below Vendor Name -->
+    <div class="vendor-type"><em>{{ vendor.vendorType || 'N/A' }}</em></div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <div class="contact-info">
+      <!-- First Row: Mobile Number & Date of Birth -->
+      <div class="contact-row">
+        <div class="contact-item left">
+          <label>MobileNo:</label>
+          <span>{{ vendor.mobileNo }}</span>
+        </div>
+        <div class="contact-item right">
+          <label>DOB:</label>
+          <span>{{ vendor.dateOfBirth | date: 'dd/MM/yyyy' }}</span>
+        </div>
+      </div>
+
+      <!-- Second Row: Email ID & Gender -->
+      <div class="contact-row">
+        <div class="contact-item left">
+          <label>Email:</label>
+          <span>{{ vendor.emailId }}</span>
+        </div>
+        <div class="contact-item right">
+          <label>Gender:</label>
+          <span>{{ vendor.gender }}</span>
+        </div>
+      </div>
+
+      <!-- Address Full Row -->
+      <!-- <div class="contact-row full-width">
+        <div class="contact-item">
+          <label>Address:</label>
+          <span>{{ vendor.address || 'N/A' }}</span>
+        </div>
+      </div> -->
+    </div>
+
+  </div>
+</div>

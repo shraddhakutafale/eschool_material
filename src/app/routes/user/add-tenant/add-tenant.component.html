@@ -1,0 +1,70 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Add Tenant
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="tenantForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+
+      <!-- Tenant Name -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Tenant Name:</label>
+          <input class="form-control" matInput formControlName="tenantName" placeholder="Enter Tenant Name">
+          <div *ngIf="tenantName?.invalid && tenantName?.touched" class="text-danger">
+            Please provide a valid Tenant Name.
+          </div>
+        </div>
+      </div>
+
+      <!-- Database Name -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Database Name:</label>
+          <input class="form-control" matInput formControlName="databaseName" placeholder="Enter Database Name">
+          <div *ngIf="databaseName?.invalid && databaseName?.touched" class="text-danger">
+            Please provide a valid Database Name.
+          </div>
+        </div>
+      </div>
+
+      <!-- Username -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Username:</label>
+          <input class="form-control" matInput formControlName="username" placeholder="Enter Username">
+          <div *ngIf="username?.invalid && username?.touched" class="text-danger">
+            Please provide a valid Username.
+          </div>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Password:</label>
+          <input class="form-control" matInput type="password" formControlName="password" placeholder="Enter Password">
+        </div>
+      </div>
+
+      <!-- Host URL -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Host URL:</label>
+          <input class="form-control" matInput formControlName="hostUrl" placeholder="Enter Host URL">
+          <div *ngIf="hostUrl?.invalid && hostUrl?.touched" class="text-danger">
+            Please provide a valid Host URL.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="tenantForm.invalid" class="btn btn-primary btn-sm">
+        Submit
+      </button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

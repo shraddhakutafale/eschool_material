@@ -1,0 +1,60 @@
+
+  <div class="dialog-container">
+    <div class="id-card">
+      <!-- Close Button -->
+      <button class="close-btn" (click)="close()">&times;</button>
+
+      <!-- Profile Image -->
+      <div class="profile-section">
+        <img [src]="getImageUrl(student.profilePic)" alt="Student Image" class="student-image">
+      </div>
+
+      <!-- Student Name Centered -->
+      <div class="customer-name"><strong>{{ student.firstName }} {{ student.middleName }} {{ student.lastName }}</strong></div>
+
+ 
+
+      <!-- Two-Column Layout for Details -->
+      <div class="contact-info">
+        <!-- Student Code -->
+        <div class="contact-item">
+          <strong>Student Code:</strong>
+          <span>{{ student.studentCode }}</span>
+        </div>
+
+        <!-- Gender -->
+        <div class="contact-item">
+          <strong>Gender:</strong>
+          <span>{{ student.gender }}</span>
+        </div>
+
+        <!-- Mother's Name -->
+        <div class="contact-item">
+          <strong>Mother's Name:</strong>
+          <span>{{ student.motherName }}</span>
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="contact-item">
+          <strong>Birth Date:</strong>
+          <span>{{ student.birthDate | date: 'dd/MM/yyyy' }}</span>
+        </div>
+
+        <!-- Blood Group -->
+        <div class="contact-item">
+          <strong>Blood Group:</strong>
+          <span>{{ student.bloodGroup }}</span>
+        </div>
+
+        <!-- Medium -->
+        <div class="contact-item">
+          <strong>Medium:</strong>
+          <span>{{ student.medium }}</span>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+

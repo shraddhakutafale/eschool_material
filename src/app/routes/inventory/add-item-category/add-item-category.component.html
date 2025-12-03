@@ -1,0 +1,58 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<mat-dialog-title>Item Category Form</mat-dialog-title>
+
+<mat-dialog-content>
+  <form [formGroup]="itemCategoryForm" class="form-horizontal">
+    <div class="row">
+      <!-- Item Name -->
+      <div class="col-sm-12">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">Item Name:&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="itemCategoryName" placeholder="Enter Item Category" required>
+            <div *ngIf="itemCategoryForm.get('itemCategoryName')?.touched && itemCategoryForm.get('itemCategoryName')?.invalid" class="error-text">
+              Please provide a valid Item Name.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Fields-->
+      <div class="col-sm-12">
+        <div class="form-group">
+          <!-- <label class="control-label col-sm-12 add-member-label">Input Fields:&nbsp;<button type="button" class="btn btn-outline-primary btn-sm"
+            data-bs-toggle="modal">
+            + Add field
+          </button></label> -->
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="inputFields" placeholder="Enter Input Fields" required>
+            <div *ngIf="itemCategoryForm.get('inputFields')?.touched && itemCategoryForm.get('inputFields')?.invalid" class="error-text">
+              Please provide a valid Input Fields.
+            </div>
+          </div>
+        </div>
+      </div>
+
+     <!-- Description -->
+      <div class="col-sm-12">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label">Description:&nbsp;</label>
+          <div class="col-sm-12">
+            <textarea class="form-control" matInput formControlName="description" placeholder="Enter Item Description" required rows="4"></textarea>
+            <div *ngIf="itemCategoryForm.get('description')?.touched && itemCategoryForm.get('description')?.invalid" class="error-text">
+              Please enter a valid Description
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button (click)="onClose()">Close</button> <!-- Close button triggers onClose() -->
+  <button mat-raised-button color="primary" (click)="onSubmit()">Submit</button>
+</mat-dialog-actions>
+

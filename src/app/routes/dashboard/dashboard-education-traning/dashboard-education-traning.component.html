@@ -1,0 +1,275 @@
+<div class="row g-3 mt-3">
+  <!-- Filter By -->
+  <div class="col-12 col-md-3">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Filter By</mat-label>
+      <mat-select [(ngModel)]="filter.filterBy" (selectionChange)="applyFilter()">
+        <mat-option *ngFor="let opt of filterOptions" [value]="opt.value">{{ opt.label }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <!-- Financial Year -->
+  <div class="col-12 col-md-3" *ngIf="filter.filterBy === 'financialYear'">
+   <mat-form-field *ngIf="filter.filterBy === 'financialYear'" appearance="outline">
+  <mat-label>Financial Year</mat-label>
+  <mat-select [(ngModel)]="filter.financialYear" (selectionChange)="applyFilter()">
+    <mat-option *ngFor="let year of financialYears" [value]="year">{{ year }}</mat-option>
+  </mat-select>
+</mat-form-field>
+  </div>
+
+  <!-- Month -->
+  <div class="col-12 col-md-3" *ngIf="filter.filterBy === 'monthly'">
+    <mat-form-field *ngIf="filter.filterBy === 'monthly'" appearance="outline">
+  <mat-label>Month</mat-label>
+  <mat-select [(ngModel)]="filter.month" (selectionChange)="applyFilter()">
+    <mat-option *ngFor="let month of monthYears" [value]="month">{{ month }}</mat-option>
+  </mat-select>
+</mat-form-field>
+  </div>
+
+  <!-- Date Range From -->
+  <div class="col-12 col-md-3" *ngIf="filter.filterBy === 'dateRange'">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>From Date</mat-label>
+      <input *ngIf="filter.filterBy === 'dateRange'" [(ngModel)]="filter.fromDate" (dateChange)="applyFilter()">
+      <mat-datepicker-toggle matSuffix [for]="pickerFrom"></mat-datepicker-toggle>
+      <mat-datepicker #pickerFrom></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <!-- Date Range To -->
+  <div class="col-12 col-md-3" *ngIf="filter.filterBy === 'dateRange'">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>To Date</mat-label>
+      <input *ngIf="filter.filterBy === 'dateRange'" [(ngModel)]="filter.toDate" (dateChange)="applyFilter()">
+
+      <mat-datepicker-toggle matSuffix [for]="pickerTo"></mat-datepicker-toggle>
+      <mat-datepicker #pickerTo></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <!-- Specific Date -->
+  <div class="col-12 col-md-3" *ngIf="filter.filterBy === 'specificDate'">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Select Date</mat-label>
+      <input matInput [matDatepicker]="pickerSpecific" [(ngModel)]="filter.specificDate" (dateChange)="applyFilter()">
+      <mat-datepicker-toggle matSuffix [for]="pickerSpecific"></mat-datepicker-toggle>
+      <mat-datepicker #pickerSpecific></mat-datepicker>
+    </mat-form-field>
+  </div>
+  <div *ngIf="!isLoading && dataSource.data.length === 0" class="alert alert-warning mt-2">
+  No students found
+</div>
+</div>
+
+  <!-- Specific Date -->
+  <div class="col-12 col-md-3" *ngIf="filter.filterBy === 'specificDate'">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Select Date</mat-label>
+      <input matInput [matDatepicker]="pickerSpecific" [(ngModel)]="filter.specificDate" placeholder="Choose a date" (ngModelChange)="applyFilter()">
+      <mat-datepicker-toggle matSuffix [for]="pickerSpecific"></mat-datepicker-toggle>
+      <mat-datepicker #pickerSpecific></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+
+
+<div class="dash d-flex flex-row flex-nowrap overflow-auto mb-3">
+  <!-- Total Students -->
+  <div class="card blue flex-shrink-0 me-3 " [class.loading]="isLoading" style="min-width: 250px;">
+    <h2>Total Students</h2>
+    <h1>{{ totalStudents || 0 }}</h1>
+    <div class="progress-bar">
+      <div class="progress" [style.width]="studentProgress + '%'"></div>
+    </div>
+  </div>
+
+  <!-- Present Students -->
+ <!-- Total Fees -->
+<div class="card purple flex-shrink-0 me-3" style="min-width: 250px;">
+  <h2>Total Fees</h2>
+  <h1>{{ totalFees | number:'1.0-2' }}</h1>
+  <div class="progress-bar">
+    <div class="progress" [style.width]="'100%'"></div>
+  </div>
+</div>
+
+<!-- Balance Fees -->
+<div class="card orange flex-shrink-0 me-3" style="min-width: 250px;">
+  <h2>Balance Fees</h2>
+  <h1>{{ balanceFees | number:'1.0-2' }}</h1>
+  <div class="progress-bar">
+    <div class="progress" [style.width]="totalFees ? (balanceFees / totalFees) * 100 + '%' : '0%'"></div>
+  </div>
+</div>
+
+<!-- Paid Revenue -->
+<div class="card green flex-shrink-0" style="min-width: 250px;">
+  <h2>Paid Revenue</h2>
+  <h1>{{ paidRevenue | number:'1.0-2' }}</h1>
+  <div class="progress-bar">
+    <div class="progress" [style.width]="totalFees ? (paidRevenue / totalFees) * 100 + '%' : '0%'"></div>
+  </div>
+</div>
+
+  <div *ngIf="errorMessage" class="alert alert-warning mt-2">
+  {{ errorMessage }}
+</div>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-warning mt-2">
+  {{ errorMessage }}
+</div>
+
+
+
+
+<div class="row">
+<div class="row">
+  <div class="col-12 col-md-7 mb-3">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Monthly Attendance</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <apx-chart 
+          [series]="chart1Options.series" 
+          [chart]="chart1Options.chart" 
+          [xaxis]="chart1Options.xaxis"
+          [title]="chart1Options.title" 
+          [dataLabels]="chart1Options.dataLabels">
+        </apx-chart>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="col-12 col-md-5 mb-3">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Status</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <apx-chart 
+          [series]="chart2Options.series" 
+          [chart]="chart2Options.chart" 
+          [labels]="chart2Options.labels"
+          [title]="chart2Options.title" 
+          [dataLabels]="chart2Options.dataLabels">
+        </apx-chart>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+
+
+  @for (stat of stats; track stat) {
+    <div class="col-sm-6 col-md-3">
+      <mat-card
+          class="stat-card text-white p-2 h-[90px] flex flex-col justify-between"
+          [ngClass]="stat.color">
+        <mat-card-header>
+          <mat-card-subtitle class="text-white">{{ stat.title }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <h2 class="m-t-0 m-b-8">{{ stat.amount }}</h2>
+          <mtx-progress
+            [value]="stat.progress.value"
+            height="2px"
+            foreground="rgba(255,255,255,1)"
+            background="rgba(0,0,0,.4)"
+          />
+          <small class="text-muted">Monthly</small>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+
+  <div class="col-md-7">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Collection</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div id="chart1"></div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div class="col-md-5">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Revenue </mat-card-title>
+      </mat-card-header>
+      <div class="chart-container">
+<apx-chart [series]="chartRevenueOptions.series" [chart]="chartRevenueOptions.chart" [xaxis]="chartRevenueOptions.xaxis"
+             [title]="chartRevenueOptions.title" [dataLabels]="chartRevenueOptions.dataLabels"
+             [plotOptions]="chartRevenueOptions.plotOptions" [fill]="chartRevenueOptions.fill"
+             [legend]="chartRevenueOptions.legend"></apx-chart>
+
+
+</div>
+
+    </mat-card>
+  </div>
+
+ <div class="table-responsive mt-4">
+  <table class="table table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th scope="col">
+          <input type="checkbox" />
+        </th>
+        <th scope="col">#</th>
+        <th scope="col">Name</th>
+        <th scope="col">Mobile</th>
+        <th scope="col">Courses</th>
+        <th scope="col">Status</th>
+        <th scope="col">Attendance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of dataSource.data; let i = index">
+        <td>
+          <input type="checkbox" />
+        </td>
+        <td>{{ i + 1 }}</td>
+        <td>
+          {{ student.firstName }} {{ student.middleName }} {{ student.lastName }}
+        </td>
+        <td>{{ student.mobileNo || '-' }}</td>
+        <td>{{ student.selectedCourseNames || '-' }}</td>
+        <td>
+  <span 
+    class="badge" 
+    [ngClass]="{
+      'bg-success': student.isActive == '1',
+      'bg-danger': student.isActive == '0'
+    }"
+  >
+    {{ student.isActive == '1' ? 'Active' : 'Inactive' }}
+  </span>
+</td>
+
+        <td>
+  <span 
+    class="badge" 
+    [ngClass]="{
+      'bg-success': student.status === 'Present',
+      'bg-danger': student.status === 'Absent'
+    }"
+  >
+    {{ student.status }}
+  </span>
+</td>
+
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!isLoading && dataSource.data.length === 0" class="alert alert-warning mt-2">
+  No students found
+</div>
+</div>
+
+</div>

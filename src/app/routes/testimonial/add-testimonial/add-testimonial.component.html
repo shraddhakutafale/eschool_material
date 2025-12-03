@@ -1,0 +1,97 @@
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <h4 class="mb-2 mb-md-0">
+      <i class="bi bi-chat-square-quote"></i>
+      Add Testimonial
+    </h4>
+    <div>
+      <button class="btn btn-success rounded-pill" (click)="addTestimonial()">
+        <i class="bi bi-check2"></i>
+        Save Testimonial
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="testimonialForm">
+    <div class="row">
+      <!-- LEFT SIDE: Form Fields -->
+      <div class="col-12 col-md-8">
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3">Testimonial Information</h5>
+
+          <div class="mb-3">
+            <label class="form-label">Name<span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="name"
+              placeholder="Enter full name"
+            />
+            <div *ngIf="testimonialForm.get('name')?.invalid && testimonialForm.get('name')?.touched" class="text-danger">
+              Please enter a name.
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-12 col-md-6 mb-3">
+              <label class="form-label">Designation</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="designation"
+                placeholder="Enter designation"
+              />
+            </div>
+
+            <div class="col-12 col-md-6 mb-3">
+              <label class="form-label">Enter No of stars for option (1 to 5)</label>
+              <input
+                type="number"
+                class="form-control"
+                formControlName="rating"
+                placeholder="Enter rating"
+                min="1"
+                max="5"
+              />
+            </div>
+
+            <div class="col-12 mb-3">
+              <label class="form-label">Message<span class="text-danger">*</span></label>
+              <textarea
+                class="form-control"
+                formControlName="message"
+                placeholder="Enter message"
+                rows="3"
+              ></textarea>
+              <div *ngIf="testimonialForm.get('message')?.invalid && testimonialForm.get('message')?.touched" class="text-danger">
+                Please enter a message.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: Image Upload -->
+      <div class="col-12 col-md-4">
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3">Upload Image</h5>
+          <label
+            for="upload-image"
+            class="upload-box d-flex justify-content-center align-items-center border border-secondary rounded bg-light text-muted w-100"
+            style="height: 200px; cursor: pointer; text-align: center"
+          >
+            <span id="upload-text">Click to Upload</span>
+            <input
+              type="file"
+              id="upload-image"
+              class="d-none"
+              accept="image/*"
+              (change)="onFileChange($event)"
+            />
+            <app-loading-spinner [visible]="isUploading" message="Uploading..."></app-loading-spinner>
+          </label>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

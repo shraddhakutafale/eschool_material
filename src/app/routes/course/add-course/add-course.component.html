@@ -1,0 +1,155 @@
+<!-- eslint-disable @angular-eslint/template/alt-text -->
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <!-- Top Bar with Buttons -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-shop-window"></i>
+      Add New Course
+    </h4>
+    <div>
+      <!-- <button class="btn btn-outline-secondary me-2">
+        <i class="bi bi-stickies"></i>
+        Save Draft
+      </button> -->
+      <button class="btn btn-success rounded-pill" (click)="addProduct()">
+        <i class="bi bi-check2"></i>
+        Save Course
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="productForm">
+    <div class="row">
+      <!-- General Information -->
+      <div class="col-md-9">
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3">General Information</h5>
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Course Code</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="itemCode"
+                placeholder="Enter Course Code"
+              />
+            </div>
+
+            <div class="col-md-8 mb-3">
+              <label class="form-label">
+                Course Name
+                <span style="color: red">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="itemName"
+                placeholder="Enter course name"
+              />
+              <p
+                class="error"
+                *ngIf="productForm.get('itemName')?.invalid && productForm.get('itemName')?.touched"
+                class="text-danger"
+              >
+                Course Name is required.
+              </p>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Duration</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="duration"
+                placeholder="Enter Duration"
+              />
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">HSN</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="hsnCode"
+                placeholder="Enter HSN Code"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing and Stock -->
+        <div class="card shadow-sm mb-4 p-3">
+          <mat-tab-group dynamicHeight>
+            <mat-tab>
+              <br />
+              <ng-template mat-tab-label>Course Description</ng-template>
+              <!-- Include Font Awesome for Icons (if not already included) -->
+              <app-quill-editor formControlName="description"></app-quill-editor>
+            </mat-tab>
+         
+          </mat-tab-group>
+        </div>
+      </div>
+
+      <!-- Upload Image and Category -->
+      <div class="col-md-3">
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3">Upload Image</h5>
+            <app-loading-spinner [visible]="isUploading" message="Uploading..."></app-loading-spinner>
+
+
+          <label
+            for="upload-input"
+            class="upload-box d-flex justify-content-center align-items-center border border-secondary rounded bg-light text-muted"
+            style="height: 212px; width: 100%; cursor: pointer; text-align: center"
+          >
+            <span id="upload-text">Click to Upload Image</span>
+            <input
+              type="file"
+              id="upload-input"
+              class="d-none"
+              accept="image/*"
+              (change)="onFileChange($event)"
+            />
+            <app-loading-spinner [visible]="isUploading" message="Uploading..."></app-loading-spinner>
+
+            <div *ngIf="productForm.get('coverImage')?.value">
+              <img [src]="productForm.get('coverImage')?.value" alt="Cover Image" width="200px" />
+            </div>
+          </label>
+
+          <!-- <div class="d-flex gap-2 mt-2">
+            <img *ngFor="let productImage of productImages" [src]="productImage" class="img-thumbnail" />
+            <button class="btn btn-outline-secondary" (click)="openFileChooser()">
+              <i class="bi bi-plus-lg"></i>
+            </button>
+            <input type="file" accept="image/*"  #fileInput (change)="onFileSelected($event)" hidden multiple/>
+            <div *ngIf="productForm.get('productImages')?.value">
+              <div *ngFor="let imageUrl of productForm.get('productImages')?.value.split(',')">
+                <img [src]="imageUrl" alt="Product Image" width="100px" />
+              </div>
+            </div>
+          </div> -->
+        </div>
+
+        <div class="card shadow-sm p-3">
+          <h5 class="mb-3">Select Group</h5>
+          <mat-select
+            formControlName="itemCategoryId"
+            placeholder="Select Category"
+            class="form-control"
+          >
+            <mat-option *ngFor="let category of itemCategories" [value]="category.itemCategoryId">
+              {{ category.itemCategoryName }}
+            </mat-option>
+          </mat-select>
+        </div>
+
+        <!-- Buttons at the End -->
+        <div class="d-flex justify-content-end mt-4">
+          <button type="button" class="btn btn-success" (click)="addCategory()">Add Group</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

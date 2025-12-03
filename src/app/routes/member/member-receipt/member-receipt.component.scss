@@ -1,0 +1,67 @@
+
+.receipt-container {
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  max-height: 500px; /* Set a fixed height */
+  overflow-y: auto; /* Enables vertical scrolling */
+  overflow-x: hidden; /* Prevents horizontal scrolling */
+}
+
+  .text-center{
+    text-align: center;
+  }
+  h2, h4 {
+    text-align: center;
+    font-weight: bold;
+  }
+  .section-title {
+    font-weight: bold;
+    text-decoration: underline;
+  }
+  .terms {
+    font-style: italic;
+  }
+  .note {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #777;
+    text-align: center;
+
+    .highlight-text {
+      color: #d9534f;
+      font-weight: bold;
+      text-align: center;
+
+    }
+
+    .alert-text {
+      color: #d9534f;
+      font-size: 12px;
+    }
+  }
+
+  .button-group {
+    display: flex;
+    justify-content: center; /* Centers the button horizontally */
+    margin-top: 20px;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .view-btn {
+    background: #d9534f;
+    color: #fff;
+  }
+
+  .view-btn:hover {
+    background: #c9302c;
+  }

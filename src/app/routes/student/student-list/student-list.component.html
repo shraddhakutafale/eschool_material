@@ -1,0 +1,238 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<page-header class="bg-green-50" />
+
+<div class="row">
+  <div class="col-sm-12">
+    <button class="m-x-4" mat-flat-button color="success" style="float: right" (click)="add()">
+      <mat-icon>add</mat-icon>
+      Add Student
+    </button>
+    <button class="m-x-4" mat-flat-button style="float: right" (click)="filters()">
+      <mat-icon>settings</mat-icon>
+      Filter
+    </button>
+  </div>
+</div>
+<div class="row mt-2" *ngIf="showFields">
+  <div class="col-12">
+    <mat-card class="filter">
+      <mat-card-content>
+        <!-- First Row -->
+        <div class="row g-3">
+          <div class="col-12 col-md-4 d-flex flex-column flex-md-row align-items-md-center">
+            <label class="me-md-2 text-md-end flex-shrink-0" style="width: 150px;">Student Code:</label>
+            <input
+              type="text"
+              [(ngModel)]="filter.studentCode"
+              placeholder="Enter Student Code"
+              class="form-control"
+            />
+          </div>
+
+          <div class="col-12 col-md-4 d-flex flex-column flex-md-row align-items-md-center">
+            <label class="me-md-2 text-md-end flex-shrink-0" style="width: 150px;">General Register No:</label>
+            <input
+              type="text"
+              [(ngModel)]="filter.generalRegisterNo"
+              placeholder="Enter General Register No"
+              class="form-control"
+            />
+          </div>
+
+          <div class="col-12 col-md-4 d-flex flex-column flex-md-row align-items-md-center">
+            <label class="me-md-2 text-md-end flex-shrink-0" style="width: 150px;">First Name:</label>
+            <input
+              type="text"
+              [(ngModel)]="filter.firstName"
+              placeholder="Enter First Name"
+              class="form-control"
+            />
+          </div>
+        </div>
+
+        <!-- Second Row -->
+        <div class="row g-3 mt-3">
+          <div class="col-12 col-md-4 d-flex flex-column flex-md-row align-items-md-center">
+            <label class="me-md-2 text-md-end flex-shrink-0" style="width: 150px;">Last Name:</label>
+            <input
+              type="text"
+              [(ngModel)]="filter.lastName"
+              placeholder="Enter Last Name"
+              class="form-control"
+            />
+          </div>
+
+          <div class="col-12 col-md-4 d-flex flex-column flex-md-row align-items-md-center">
+            <label class="me-md-2 text-md-end flex-shrink-0" style="width: 150px;">Medium:</label>
+            <input
+              type="text"
+              [(ngModel)]="filter.medium"
+              placeholder="Enter Medium"
+              class="form-control"
+            />
+          </div>
+
+          <div class="col-12 col-md-4 d-flex flex-column flex-md-row align-items-md-center">
+            <label class="me-md-2 text-md-end flex-shrink-0" style="width: 150px;">Registered Date:</label>
+            <input
+              [(ngModel)]="filter.registeredDate"
+              type="date"
+              placeholder="MM/DD/YYYY"
+              class="form-control"
+              (keypress)="(false)"
+              name="dt6"
+            />
+          </div>
+        </div>
+
+        <!-- Third Row: Date Range -->
+        <div class="row g-3 mt-3">
+          <div class="col-12 col-md-4 d-flex flex-column flex-md-row align-items-md-center">
+            <label class="me-md-2 text-md-end flex-shrink-0" style="width: 150px;">Select Range:</label>
+            <mat-select
+              placeholder="Select Range"
+              class="w-100"
+              [(ngModel)]="filter.dateRange"
+              (selectionChange)="onDateRangeChange()"
+            >
+              <mat-option value="today">Current Date</mat-option>
+              <mat-option value="last7days">Last 7 Days</mat-option>
+              <mat-option value="last30days">Last 30 Days</mat-option>
+            </mat-select>
+          </div>
+
+          <div class="col-12 col-md-4 d-flex flex-column flex-md-row align-items-md-center">
+            <label class="me-md-2 text-md-end flex-shrink-0" style="width: 150px;">Start Date:</label>
+            <input type="date" [(ngModel)]="filter.startDate" class="form-control" />
+          </div>
+
+          <div class="col-12 col-md-4 d-flex flex-column flex-md-row align-items-md-center">
+            <label class="me-md-2 text-md-end flex-shrink-0" style="width: 150px;">End Date:</label>
+            <input type="date" [(ngModel)]="filter.endDate" class="form-control" />
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="row mt-3">
+          <div class="col-12 d-flex justify-content-end gap-2 flex-wrap">
+            <button mat-raised-button class="buttonClass" (click)="clearFilter()">
+              <mat-icon>settings_backup_restore</mat-icon> Clear
+            </button>
+            <button mat-raised-button style="background-color: #055fb9; color: white" (click)="filterSearch()">
+              <mat-icon>youtube_searched_for</mat-icon> Search
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+
+
+<div class="row"  style="margin-top: 10px"  >
+  <div class="col-sm-4">
+    <mat-form-field appearance="outline" style="height: 30px; font-size: 13px;"  class="w-100">
+      <mat-label>Academic Year</mat-label>
+      <mat-select [(ngModel)]="filter.academicYear" (ngModelChange)="filterSearch()">
+        <mat-option *ngFor="let year of academicYears" [value]="year">{{ year }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+   <div class="col-md-3">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Select Course</mat-label>
+      <mat-select [(ngModel)]="filter.itemId" (ngModelChange)="filterSearch()">
+        <mat-option *ngFor="let course of courses" [value]="course.itemId">
+          {{ course.itemName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="d-flex justify-content-end mt-3">
+    <mat-paginator
+      [length]="totalRecords"
+      [pageSize]="pageSize"
+      [pageIndex]="page"
+      [pageSizeOptions]="[5, 10, 50, 100]"
+      (page)="changePage($event)"
+      (perPageChange)="changePageSize($event)"
+    />
+  </div>
+</div>
+
+<div class="mat-table-scroll-wrapper">
+  <!-- Loader Spinner displayed while loading data -->
+  <div *ngIf="isLoading" class="loader-container">
+    <mat-progress-bar mode="indeterminate" diameter="50" />
+  </div>
+  <mat-table [dataSource]="dataSource" matSort class="mat-table">
+    <!-- Select All Checkbox in Header -->
+    <ng-container matColumnDef="select">
+      <mat-header-cell *matHeaderCellDef>
+        <mat-checkbox type="checkbox" (change)="toggleAllRows($event.checked)" [checked]="isAllSelected()" [indeterminate]="isSomeSelected()" />
+      </mat-header-cell>
+      <mat-cell *matCellDef="let row">
+        <mat-checkbox type="checkbox" (change)="toggleRow(row)" [checked]="selection.isSelected(row)" />
+      </mat-cell>
+    </ng-container>
+    <!-- Checkbox Column for Row Selection -->
+
+    <ng-container matColumnDef="generalRegisterNo">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>General Register No</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.generalRegisterNo }}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="studentCode">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Student Code</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.studentCode }}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="firstName">
+      <mat-header-cell *matHeaderCellDef>First Name</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.firstName }}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="lastName">
+      <mat-header-cell *matHeaderCellDef>Last Name</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.lastName }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="mobileNo">
+      <mat-header-cell *matHeaderCellDef>Mobile No</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.mobileNo }}</mat-cell>
+    </ng-container>
+
+
+    <ng-container matColumnDef="registeredDate">
+      <mat-header-cell *matHeaderCellDef>Admission Date</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.registeredDate }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="courses">
+      <mat-header-cell *matHeaderCellDef>Courses</mat-header-cell>
+      <mat-cell *matCellDef="let row">{{ row.selectedCourseNames || 'None' }}</mat-cell>
+    </ng-container>
+
+
+    <ng-container matColumnDef="action" stickyEnd>
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Action</mat-header-cell>
+      <mat-cell *matCellDef="let row">
+        <button mat-icon-button color="primary" (click)="edit(row)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="delete(row)">
+          <mat-icon>delete</mat-icon>
+        </button>
+        <button mat-icon-button color="accent" (click)="view(row)">
+          <mat-icon>visibility</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
+    <mat-header-row *matHeaderRowDef="displayedColumns" />
+    <mat-row *matRowDef="let row; columns: displayedColumns" />
+  </mat-table>
+  <div *ngIf="!isLoading && dataSource.data.length === 0" class="d-flex flex-column align-items-center justify-content-center py-5" style="min-height: 200px;">
+    <h5 class="text-muted mb-2">No students available</h5>
+    <p class="text-muted mb-0">Please add student details to view them here.</p>
+  </div>
+</div>

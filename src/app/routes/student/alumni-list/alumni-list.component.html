@@ -1,0 +1,52 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<page-header class="bg-green-50" />
+
+<div class="row">
+  <div class="col-sm-12" style="margin-bottom: 10px;">
+    <button class="m-x-4" mat-flat-button color="success" style="float: right;" (click)="add()"><mat-icon>add</mat-icon>Add Alumni</button>
+    <button class="m-x-4" mat-flat-button style="float: right;" (click)="filters()"><mat-icon>settings</mat-icon>Filter</button>
+  </div>
+</div>
+
+<!-- Separate paginator to handle total count -->
+<mat-paginator
+  [length]="totalRecords"
+  [pageSize]="pageSize"
+  [pageIndex]="page"
+  [pageSizeOptions]="[5, 10, 50, 100]"
+  (page)="changePage($event)"
+  (perPageChange)="changePageSize($event)"
+  >
+</mat-paginator>
+
+<div *ngIf="!isLoading && (!list || list.length === 0)" class="text-center py-5 text-muted">
+  <h5>No alumni found</h5>
+</div>
+
+
+<mtx-grid
+  *ngIf="list && list.length > 0"
+  [data]="list"
+  [columns]="columns"
+  [loading]="isLoading"
+  [columnResizable]="columnResizable"
+  [multiSelectable]="multiSelectable"
+  [rowSelectable]="rowSelectable"
+  [hideRowSelectionCheckbox]="hideRowSelectionCheckbox"
+  [rowHover]="rowHover"
+  [rowStriped]="rowStriped"
+  [showToolbar]="showToolbar"
+  [toolbarTitle]="'Data Grid Toolbar'"
+  [columnHideable]="columnHideable"
+  [columnSortable]="columnSortable"
+  [columnPinnable]="columnPinnable"
+  [pageOnFront]="showPaginator"
+  [showPaginator]="showPaginator"
+  [pageSizeOptions]="[5, 10, 50, 100]"
+  [pageIndex]="0"
+  [pageSize]="5"
+  (sortChange)="changeSort($event)"
+  (selectionChange)="changeSelect($event)"
+  
+/>
+

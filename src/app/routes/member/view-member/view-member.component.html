@@ -1,0 +1,41 @@
+
+<div class="dialog-container">
+  <div class="id-card">
+
+  <!-- Close & Back Buttons -->
+  <button class="close-btn" (click)="Close()">&times;</button>
+
+    <!-- Profile Image -->
+    <div class="profile-section">
+      <img [src]="path + member.profileImage || '/images/heros/img1.jpeg'"
+           alt="member Image" class="member-photo">
+    </div>
+
+    <div class="member-details">
+      <h2 class="member-name">{{ member.name }}</h2>
+      <span class="info-value">{{ member.mobileNo }}</span>
+    </div>
+
+    <hr class="divider">
+      <div class="info-item">
+        <span class="info-label">Blood Group:</span>
+        <span class="info-value">{{ member.bloodGroup }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Birth Date:</span>
+        <span class="info-value">{{ member.dob | date: 'dd-MM-yyyy' }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Email:</span>
+        <span class="info-value">{{ member.email }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">AadharCard:</span>
+        <span class="info-value">{{ member.aadharCard }}</span>
+      </div>
+    </div>
+  </div>
+

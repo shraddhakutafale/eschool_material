@@ -1,0 +1,425 @@
+.dashboard-container {
+  margin: 30px 30px 30px 0;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.dashboard-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.dropdown-wrapper {
+  width: 250px;
+}
+.dashboard {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.card {
+  flex: 1 1 23%; /* Fits 4 cards per row */
+  padding: 13px;
+  border-radius: 12px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 250px;
+}
+
+.card h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.card h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  background-color: rgba(255, 255, 255, 0.2);
+  height: 5px;
+  border-radius: 5px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background-color: #fff;
+  border-radius: 5px;
+}
+
+/* Card colors */
+.card.blue {
+  background-color: #0074E9;
+}
+
+.card.purple {
+  background-color: #5A64FF;
+}
+
+.card.green {
+  background-color: #049c27;
+}
+
+.card.orange {
+  background-color: #008585;
+
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .card {
+    flex: 1 1 45%; /* 2 cards per row on tablets */
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    flex: 1 1 100%; /* Stack cards on small devices */
+  }
+}
+.student-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  box-sizing: border-box;
+}
+
+.student-card h3 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.avatar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: calc(5 * 72px);
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.avatar-list::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+
+.avatar-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.avatar-item:last-child {
+  border-bottom: none;
+}
+
+.avatar-item img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 16px;
+}
+
+.avatar-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.avatar-text h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.avatar-text span {
+  font-size: 14px;
+  color: #555;
+}
+
+.student-section.responsive-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 20px;
+}
+
+:host ::ng-deep .student-section {
+  max-width: 100%;
+}
+
+/* New - For header layout with dropdown on right */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card-header h3 {
+  font-size: 25px;
+  margin: 0;
+}
+
+.card-header .dropdown-field {
+  width: 200px;
+}
+
+/* Responsive fix */
+@media (max-width: 768px) {
+  .student-section.responsive-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .card-header .dropdown-field {
+    width: 100%;
+  }
+}
+
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background: #f4f4f4;
+  font-weight: bold;
+}
+
+/* Shared responsive layout for 2-column section */
+.responsive-layout {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Mobile responsive behavior */
+@media (max-width: 768px) {
+  .responsive-layout {
+    flex-direction: column;
+  }
+
+  .dashboard-header {
+    gap: 12px;
+  }
+
+  .dropdown-wrapper {
+    width: auto;
+  }
+
+  .dashboard-title {
+    font-size: 18px;
+  }
+}
+
+.tables-container {
+  display: flex;
+  gap: 1rem; /* space between the tables */
+  margin-top: 1rem;
+}
+
+.follow-up-list,
+.due-date-table {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0.5rem;
+  background: #fafafa;
+}
+
+.follow-up-list .table-container,
+.due-date-table .table-container {
+  max-height: 400px;
+  overflow-y: scroll;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.follow-up-list .table-container::-webkit-scrollbar,
+.due-date-table .table-container::-webkit-scrollbar {
+  display: none;
+}
+
+.follow-up-list table,
+.due-date-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.follow-up-list th,
+.follow-up-list td,
+.due-date-table th,
+.due-date-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.follow-up-list th,
+.due-date-table th {
+  background-color: #f2f2f2;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+
+.fees-table {
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  max-width: 600px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+
+}
+
+.fees-table h4 {
+  margin-bottom: 12px;
+  color: #333;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.fees-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fees-table th,
+.fees-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  color: #555;
+}
+
+.fees-table thead th {
+  background-color: #fbfbfb81;
+  color: rgb(6, 6, 6);
+  font-weight: 600;
+}
+
+.fees-table tbody tr:hover {
+  background-color: #e9f2ff;
+  cursor: default;
+}
+
+
+mat-icon {
+  font-size: 20px;
+  vertical-align: middle;
+}
+.dash {
+  display: flex;
+  gap: 30px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.card {
+  flex: 1 1 22%; 
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 250px;
+}
+
+.card h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.card h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  background-color: rgba(255, 255, 255, 0.2);
+  height: 5px;
+  border-radius: 5px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background-color: #fff;
+  border-radius: 5px;
+}
+
+/* Card colors */
+.card.blue {
+  background-color: #007bff;
+}
+
+.card.purple {
+  background-color: #6a5acd;
+}
+
+.card.green {
+  background-color: #28a745;
+}
+
+.card.orange {
+  background-color: #1d8ce0;
+}
+.chart-height {
+  height: 412px;
+}
+.dash {
+  -ms-overflow-style: none;  
+  scrollbar-width: none;   
+}
+
+.dash::-webkit-scrollbar {
+  display: none;          
+}
+@media (max-width: 768px) {
+  .dash .card {
+    min-height: 126px; /* reduced height on mobile */
+    padding: 1rem;     /* optional: adjust padding */
+  }
+
+  .dash .card h2 {
+    font-size: 1rem;   /* smaller title */
+  }
+
+  .dash .card h1 {
+    font-size: 1.5rem; /* smaller main number */
+  }
+}

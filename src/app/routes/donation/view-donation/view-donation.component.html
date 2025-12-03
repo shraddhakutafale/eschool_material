@@ -1,0 +1,46 @@
+
+<div class="dialog-container">
+  <div class="id-card">
+
+  <!-- Close & Back Buttons -->
+  <button class="close-btn" (click)="Close()">&times;</button>
+
+
+    <!-- Dialog Title -->
+
+
+    <div class="member-details">
+      <h2 class="donation-name">{{ donation.name }}</h2>
+    </div>
+
+    <hr class="divider">
+
+    <div class="info-section">
+      <div class="info-item">
+        <span class="info-label">MobileNo:</span>
+        <span class="info-value">{{ donation.mobileNo }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Blood Group:</span>
+        <span class="info-value">{{ donation.panNo }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Amount:</span>
+        <span class="info-value">{{ donation.amount }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Email:</span>
+        <span class="info-value">{{ donation.email }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">AadharCard:</span>
+        <span class="info-value">{{ donation.aadharCard }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+

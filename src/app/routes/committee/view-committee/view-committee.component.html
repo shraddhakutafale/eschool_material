@@ -1,0 +1,34 @@
+<div class="dialog-container" (click)="close()">
+  <div class="id-card" (click)="$event.stopPropagation()">
+
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Committee Member Photo -->
+    <div class="event-image-container">
+      <img [src]="path + committee.profilePic || '/images/heros/img1.jpeg'"
+           alt="Committee Photo" class="event-photo">
+    </div>
+
+    
+
+    <!-- Designation / Member Info -->
+    <div class="date-row">
+      <div class="event-row" *ngIf="committee.committeeMember">
+        <label class="event-label">Member:</label>
+        <span class="event-value">{{ committee.committeeMember }}</span>
+      </div>
+      <div class="event-row" *ngIf="committee.email">
+        <label class="event-label">Email:</label>
+        <span class="event-value">{{ committee.email }}</span>
+      </div>
+      <div class="event-row" *ngIf="committee.phoneNo">
+        <label class="event-label">Phone:</label>
+        <span class="event-value">{{ committee.phoneNo }}</span>
+      </div>
+    </div>
+
+   
+
+  </div>
+</div>

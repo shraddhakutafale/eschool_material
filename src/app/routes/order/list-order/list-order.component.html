@@ -1,0 +1,111 @@
+<page-header class="bg-green-50" />
+
+<div class="row">
+  <div class="col-sm-12">
+    <button class="m-x-4" mat-flat-button color="success" style="float: right;" (click)="add()"><mat-icon>add</mat-icon>Add Order</button>
+    <button class="m-x-4" mat-flat-button style="float: right;" (click)="filters()"><mat-icon>settings</mat-icon>Filter</button>
+    <!-- <button class="m-x-4" mat-flat-button style="float: right;" (click)="assign()"><mat-icon>assign</mat-icon>Assign</button> -->
+
+  </div>
+</div>
+
+<div class="row" style="margin-top: 10px;" *ngIf="showFields">
+    <div class="col-sm-12">
+      <mat-card class="filter">
+        <mat-card-content>
+          <div class="row col-sm-12">
+            <div class="col-sm-4 d-flex align-items-center">
+              <label class="col-sm-5 text-right">Order No:</label>
+              <input type="text" [(ngModel)]="filter.orderNo" placeholder="Enter Order No" class="form-control">
+            </div>
+
+            <div class="col-sm-4 d-flex align-items-center">
+              <label class="col-sm-5 text-right"> Order Date:</label>
+              <input  type="date" [(ngModel)]="filter.orderDate" type="date" class="form-control" placeholder="MM/DD/YYYY" (keypress)="false" name="dt6">
+            </div>
+
+            <div class="col-sm-4 d-flex align-items-center">
+                <label class="col-sm-5 text-right">Customer Name:</label>
+                <input type="text" [(ngModel)]="filter.businessNameFor" placeholder="Enter Customer Name" class="form-control col-sm-7">
+              </div>
+          </div>
+  
+          <div class="row col-sm-12" style="margin-top: 20px;">
+            <div class="col-sm-4 d-flex align-items-center">
+              <label class="col-sm-5 text-right">Mobile No:</label>
+              <input type="text" [(ngModel)]="filter.mobileNo" placeholder="Enter Customer Name" class="form-control col-sm-7">
+            </div>
+            <div class="col-sm-4 d-flex align-items-center">
+  <label class="col-sm-5 text-right">Status:</label>
+ 
+</div>
+
+
+            <div class="col-sm-4 d-flex align-items-center">
+                <label class="col-sm-5 text-right">Email Id:</label>
+                <input type="text" [(ngModel)]="filter.emailId" placeholder="Enter Customer Name" class="form-control col-sm-7">
+              </div>
+  
+            <div class="col-sm-4 d-flex align-items-center">
+              <label class="col-sm-5 text-right">Created Date:</label>
+              <input [(ngModel)]="filter.createdDate" type="date" placeholder="MM/DD/YYYY" class="form-control col-sm-7" (keypress)="false" name="dt6">
+            </div>
+          </div>
+  
+          <div class="row col-sm-12" style="margin-top: 20px">
+            <div class="col-sm-12 d-flex justify-content-end">
+              <button mat-raised-button class="buttonClass me-3" (click)="clearFilter()">
+                <mat-icon>settings_backup_restore</mat-icon>
+                Clear
+              </button>
+              <button mat-raised-button style="background-color: #1469C0; color: white;" (click)="filterSearch()">
+                <mat-icon>youtube_searched_for</mat-icon>
+                Search
+              </button>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+<!-- Separate paginator to handle total count -->
+<mat-paginator
+  [length]="totalRecords"
+  [pageSize]="pageSize"
+  [pageIndex]="page"
+  [pageSizeOptions]="[5, 10, 50, 100]"
+  (page)="changePage($event)"
+  (perPageChange)="changePageSize($event)"
+  >
+</mat-paginator>
+
+<mtx-grid style="margin-top: 20px;"
+  [data]="list"
+  [columns]="columns"
+  [loading]="isLoading"
+  [columnResizable]="columnResizable"
+  [multiSelectable]="multiSelectable"
+  (rowClick)="onRowClick($event)"
+  [rowSelectable]="rowSelectable"
+  [hideRowSelectionCheckbox]="hideRowSelectionCheckbox"
+  [rowHover]="rowHover"
+  [rowStriped]="rowStriped"
+  [showToolbar]="showToolbar"
+  [toolbarTitle]="'Order Data Grid'"
+  [columnHideable]="columnHideable"
+  [columnSortable]="columnSortable"
+  [columnPinnable]="columnPinnable"
+  [expandable]="expandable"
+  [expansionTemplate]="expansionTpl"
+  [pageOnFront]="showPaginator"
+  [showPaginator]="showPaginator"
+  [pageSizeOptions]="[5, 10, 50, 100]"
+  [pageIndex]="0"
+  [pageSize]="5"
+  (sortChange)="changeSort($event)"
+  (selectionChange)="changeSelect($event)"
+>
+<ng-template #expansionTpl let-row>
+  <!-- You can customize what appears when a row is expanded -->
+  {{ row.orderDetails }}
+</ng-template>

@@ -1,0 +1,58 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+Shifts
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="shiftForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <!-- Shift Name -->
+        <div class="col-md-6 mb-4" style="margin-top: 10px;">
+          <div class="form-group">
+            <label class="control-label mb-2" for="shiftName">Shift Name: <span style="color: red;">*</span></label>
+            <input class="form-control" id="shiftName" matInput formControlName="shiftName" placeholder="Shift Name">
+            <div *ngIf="shiftForm.get('shiftName')?.invalid && shiftForm.get('shiftName')?.touched" class="text-danger">
+              Please provide a valid Shift Name.
+            </div>
+          </div>
+        </div>
+
+        <!-- Start Time 1 -->
+        <div class="col-md-6 mb-4" style="margin-top: 10px;">
+          <div class="form-group">
+            <label class="control-label mb-2" for="startTime">Start Time: <span style="color: red;">*</span></label>
+            <input class="form-control" id="startTime" matInput type="time" formControlName="startTime">
+            <div *ngIf="shiftForm.get('startTime')?.invalid && shiftForm.get('startTime')?.touched" class="text-danger">
+              Please provide a valid Start Time.
+            </div>
+          </div>
+        </div>
+
+        <!-- Start Time 2 -->
+        <div class="col-md-6 mb-4">
+          <div class="form-group">
+            <label class="control-label mb-2" for="endTime">End Time: <span style="color: red;">*</span></label>
+            <input class="form-control" id="endTime" matInput type="time" formControlName="endTime">
+            <div *ngIf="shiftForm.get('endTime')?.invalid && shiftForm.get('endTime')?.touched" class="text-danger">
+              Please provide a valid Start Time.
+            </div>
+          </div>
+        </div>
+
+
+
+        <!-- Email Time -->
+        <div class="col-md-6 mb-4">
+          <div class="form-group">
+            <label class="control-label mb-2" for="emailTime">Email Time:</label>
+            <input class="form-control" id="emailTime" matInput type="time" formControlName="emailTime">
+           
+          </div>
+        </div>
+
+    </div>
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="shiftForm.invalid" class="btn btn-primary btn-sm">Submit</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

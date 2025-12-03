@@ -1,0 +1,148 @@
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <!-- Top Bar with Buttons -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-people"></i>
+      Add Constituency Information
+    </h4>
+    <div>
+      <button class="btn btn-success rounded-pill" (click)="addConstituency()">
+        <i class="bi bi-check2"></i>
+        Save Constituency
+      </button>
+    </div>
+  </div>
+
+<form [formGroup]="constituencyForm">
+  <div class="row justify-content-start">
+    <div class="col-md-12">
+      <div class="card shadow-sm mb-4 p-4">
+        <h5 class="mb-4 fw-bold text-primary">Constituency Information</h5>
+
+        <div class="row">
+
+          <!-- Constituency Code -->
+          <div class="col-md-4 mb-3">
+            <label class="form-label fw-semibold">Constituency Code</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="constituencyCode"
+              placeholder="Enter Constituency Code"
+            />
+          </div>
+
+          <!-- Constituency Name -->
+          <div class="col-md-4 mb-3">
+            <label class="form-label fw-semibold">Constituency Name</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="constituencyName"
+              placeholder="Enter Constituency Name"
+            />
+          </div>
+
+          <!-- District Name -->
+          <div class="col-md-4 mb-3">
+  <label class="form-label fw-semibold">State Name</label>
+  <select class="form-select" formControlName="stateName" 
+        (change)="onStateChange($event)">
+
+    <option value="">Select State</option>
+    <option *ngFor="let state of stateList" [value]="state.state_name">
+      {{ state.state_name }}
+    </option>
+  </select>
+</div>
+
+
+
+        </div>
+
+        <div class="row">
+
+          <!-- State Name -->
+         <!-- District Name -->
+<div class="col-md-4 mb-3" *ngIf="districtList && districtList.length">
+  <label class="form-label fw-semibold">District Name <span class="text-danger">*</span></label>
+  <select class="form-select" formControlName="districtName">
+    <option value="">Select District</option>
+    <option *ngFor="let district of districtList" [value]="district.dist_name">
+      {{ district.dist_name }}
+    </option>
+  </select>
+</div>
+
+
+
+          <!-- Constituency Number -->
+          <div class="col-md-4 mb-3">
+            <label class="form-label fw-semibold">Constituency Number</label>
+            <input
+              type="number"
+              class="form-control"
+              formControlName="constituencyNumber"
+              placeholder="Enter Constituency Number"
+            />
+          </div>
+
+          <!-- Total Voters -->
+          <div class="col-md-4 mb-3">
+            <label class="form-label fw-semibold">Total Voters</label>
+            <input
+              type="number"
+              class="form-control"
+              formControlName="totalVoters"
+              placeholder="Enter Total Voters"
+            />
+          </div>
+
+        </div>
+
+        <div class="row">
+
+          <!-- Reservation Type -->
+          <div class="col-md-4 mb-3">
+            <label class="form-label fw-semibold">Reservation Type</label>
+            <select class="form-select" formControlName="reservationType">
+              <option value="">Select Reservation Type</option>
+              <option value="General">General</option>
+              <option value="SC">SC</option>
+              <option value="ST">ST</option>
+              <option value="OBC">OBC</option>
+              <option value="MIN">MIN</option>
+            </select>
+          </div>
+
+          <!-- Lok Sabha Constituency -->
+        <div class="col-md-4 mb-3">
+  <label class="form-label fw-semibold">Lok Sabha Constituency</label>
+  <select
+    class="form-select"
+    formControlName="parliamentConstituencyId"
+  >
+    <option value="">Select Lok Sabha Constituency</option>
+    <option
+      *ngFor="let parliament of parliamentList"
+      [value]="parliament.constituencyId"
+    >
+      {{ parliament.constituencyName }} ({{ parliament.stateName }})
+    </option>
+  </select>
+</div>
+
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</form>
+
+
+
+
+
+
+</div>

@@ -1,0 +1,50 @@
+<div class="dialog-container">
+  <div class="id-card">
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Profile Name -->
+    <div class="student-name">
+      <h2>{{ student.firstName }} {{ student.middleName }} {{ student.lastName }}</h2>
+      <strong>Total Amount:{{ student.fees | sumAmount | currency: 'INR'}}</strong>
+      <br>
+      <strong for="studentName">How Many Installments Required <span class="text-danger">*</span></strong>
+      <input type="text" class="form-control" [(ngModel)]="installments" (input)="calculateInstallments()" placeholder="Enter Installments">
+
+    </div>
+
+    <!-- Table for Receipt Details -->
+    <table class="receipt-table" *ngIf="installments > 0">
+      <thead>
+        <tr>
+          <th>Sr. No</th>
+          <th>Label</th>
+          <th>Amount</th>
+          <th>Due Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Input Row for New Entries -->
+        <tr class="input-row" *ngFor="let payment of payments; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td><input type="text" [(ngModel)]="payment.label" class="table-input" placeholder="Enter label"></td>
+          <td><input type="text" [(ngModel)]="payment.paidAmount" class="table-input" placeholder="Enter amount"></td>
+          <td><input type="date" [(ngModel)]="payment.dueDate" class="table-input"></td>
+        </tr>
+
+        <!-- Dynamic Data Rows -->
+        <tr *ngFor="let receipt of student.receipts; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ receipt.label }}</td>
+          <td>{{ receipt.amount | currency: 'INR' }}</td>
+          <td>{{ receipt.duedate | date: 'dd/MM/yyyy' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Submit Button -->
+    <div class="row d-flex justify-content-end">
+      <button class="btn btn-success btn-sm rounded-pill" style="width: 80px;margin-top: 10px;padding:10px;" (click)="submit()">Submit</button>
+    </div>
+  </div>
+</div>

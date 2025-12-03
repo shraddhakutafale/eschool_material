@@ -1,0 +1,53 @@
+/* Wrapper to make the table scrollable */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.mat-table-wrapper {
+  border: 1px solid #ccc;
+  overflow-x: auto;  /* Enables horizontal scrolling */
+  display: block;
+  max-height: 400px; /* Adjust as needed */
+}
+
+/* Mat-table styles */
+.mat-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px; /* Ensures proper layout */
+}
+
+.mat-header-cell,
+.mat-cell {
+  white-space: nowrap;
+}
+
+.mat-header-cell[stickyEnd],
+.mat-cell[stickyEnd] {
+  position: sticky;
+  right: 0;
+  background: white;
+  z-index: 10;
+}
+
+/* Sticky Header */
+.mat-header-row {
+  background-color: #f4f4f4;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .mat-header-cell, .mat-cell {
+    font-size: 12px;
+    padding: 5px;
+  }
+
+  .mat-table {
+    min-width: 600px;
+  }
+}

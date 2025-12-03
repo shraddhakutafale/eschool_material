@@ -1,0 +1,48 @@
+<div class="dialog-container" (click)="close()">
+  <div class="id-card" (click)="$event.stopPropagation()">
+
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Profile Photo -->
+      <div class="event-image-container">
+      <img [src]="path + data.profilePic || '/images/heros/img1.jpeg'"
+           alt="data Photo" class="event-photo">
+    </div>
+
+    <!-- Member / Committee Info -->
+    <div class="date-row">
+      <div class="event-row" *ngIf="data.fullName">
+        <label class="event-label">FullName:</label>
+        <span class="event-value">{{ data.fullName }}</span>
+      </div>
+      <div class="event-row" *ngIf="data.email">
+        <label class="event-label">Email:</label>
+        <span class="event-value">{{ data.email }}</span>
+      </div>
+      <div class="event-row" *ngIf="data.mobileNo">
+        <label class="event-label">Phone:</label>
+        <span class="event-value">{{ data.mobileNo }}</span>
+      </div>
+      <div class="event-row" *ngIf="data.age">
+        <label class="event-label">Age:</label>
+        <span class="event-value">{{ data.age }}</span>
+      </div>
+      <div class="event-row" *ngIf="data.address">
+        <label class="event-label">Address:</label>
+        <span class="event-value">{{ data.address }}</span>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="description" *ngIf="data.description">
+      <p>
+        {{ showFullDesc ? data.description : dataShortDesc + '...' }}
+        <a href="#" (click)="toggleDescription(); $event.preventDefault()">
+          {{ showFullDesc ? 'Show Less' : 'Read More' }}
+        </a>
+      </p>
+    </div>
+
+  </div>
+</div>

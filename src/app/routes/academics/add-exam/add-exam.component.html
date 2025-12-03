@@ -1,0 +1,41 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Exam
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="examForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <!-- Exam Name -->
+      <div class="col-md-6 mb-4" style="margin-top: 10px;">
+        <div class="form-group">
+          <label class="control-label mb-2" for="examName">Exam Name:</label>
+          <input class="form-control" id="examName" matInput formControlName="examName" placeholder="Exam Name">
+
+        </div>
+      </div>
+
+      <!-- Exam Code -->
+      <div class="col-md-6 mb-4" style="margin-top: 10px;">
+        <div class="form-group">
+          <label class="control-label mb-2" for="examCode">Exam Code:</label>
+          <input class="form-control" id="examCode" matInput type="number" formControlName="examCode" placeholder="Exam Code">
+
+        </div>
+      </div>
+
+      <!-- Description Field -->
+      <div class="col-md-12 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2" for="description">Description:</label>
+          <textarea class="form-control" id="description" matInput formControlName="description" rows="3" placeholder="Enter Description"></textarea>
+
+        </div>
+      </div>
+    </div>
+
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit"  class="btn btn-primary btn-sm">Submit</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

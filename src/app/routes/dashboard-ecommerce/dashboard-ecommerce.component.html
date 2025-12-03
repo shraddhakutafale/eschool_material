@@ -1,0 +1,182 @@
+<div class="row g-3 mt-3">
+  <!-- Filter By Dropdown -->
+  <div class="col-12 col-sm-6 col-md-3">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Filter By</mat-label>
+      <mat-select [(ngModel)]="filter.filterBy">
+        <mat-option *ngFor="let filterOption of filterOptions" [value]="filterOption.value">
+          {{ filterOption.label }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <!-- Financial Year -->
+  <div class="col-12 col-sm-6 col-md-3" *ngIf="filter.filterBy === 'financialYear'">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Financial Year</mat-label>
+      <mat-select [(ngModel)]="filter.financialYear" (selectionChange)="applyOrderFilter()">
+        <mat-option *ngFor="let year of financialYears" [value]="year">{{ year }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <!-- Monthly -->
+  <div class="col-12 col-sm-6 col-md-3" *ngIf="filter.filterBy === 'monthly'">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Month</mat-label>
+      <mat-select [(ngModel)]="filter.month" (selectionChange)="applyOrderFilter()">
+        <mat-option *ngFor="let monthYear of monthYears" [value]="monthYear">{{ monthYear }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <!-- Date Range From -->
+  <div class="col-12 col-sm-6 col-md-3" *ngIf="filter.filterBy === 'dateRange'">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>From Date</mat-label>
+      <input matInput [matDatepicker]="pickerFrom" [(ngModel)]="filter.fromDate" placeholder="Choose a date">
+      <mat-datepicker-toggle matSuffix [for]="pickerFrom"></mat-datepicker-toggle>
+      <mat-datepicker #pickerFrom></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <!-- Date Range To -->
+  <div class="col-12 col-sm-6 col-md-3" *ngIf="filter.filterBy === 'dateRange'">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>To Date</mat-label>
+      <input matInput [matDatepicker]="pickerTo" [(ngModel)]="filter.toDate" placeholder="Choose a date" (ngModelChange)="applyOrderFilter()">
+      <mat-datepicker-toggle matSuffix [for]="pickerTo"></mat-datepicker-toggle>
+      <mat-datepicker #pickerTo></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <!-- Specific Date -->
+  <div class="col-12 col-sm-6 col-md-3" *ngIf="filter.filterBy === 'specificDate'">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Select Date</mat-label>
+      <input matInput [matDatepicker]="pickerSpecific" [(ngModel)]="filter.specificDate" placeholder="Choose a date" (ngModelChange)="applyOrderFilter()">
+      <mat-datepicker-toggle matSuffix [for]="pickerSpecific"></mat-datepicker-toggle>
+      <mat-datepicker #pickerSpecific></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <!-- Error Message -->
+  <div class="col-12" *ngIf="errorMessage">
+    <div class="alert alert-warning text-center">
+      {{ errorMessage }}
+    </div>
+  </div>
+</div>
+
+<div class="dash d-flex flex-row flex-nowrap overflow-auto">
+  <div class="card blue flex-shrink-0 me-3" style="min-width: 250px;">
+    <h2>Total Orders</h2>
+    <h1>{{ totalOrders | number }}</h1>
+    <div class="progress-bar">
+      <div class="progress" [ngStyle]="{ width: orderProgress + '%' }"></div>
+    </div>
+  </div>
+
+  <!-- Revenue (Paid - Cancelled) -->
+<div class="card purple flex-shrink-0 me-3" style="min-width: 250px;">
+  <h2>Total Revenue</h2>
+  <h1>₹{{ totalRevenue | number: '1.0-0' }}</h1>
+  <div class="progress-bar">
+    <div class="progress" [style.width]="revenueProgress + '%'"></div>
+  </div>
+</div>
+
+<!-- Total (All Orders) -->
+<div class="card green flex-shrink-0 me-3" style="min-width: 250px;">
+  <h2>Total</h2>
+  <h1>₹{{ totalAmount | number: '1.0-0' }}</h1>
+  <div class="progress-bar">
+    <div class="progress" [style.width]="totalProgress + '%'"></div>
+  </div>
+</div>
+
+
+  <div class="card orange flex-shrink-0" style="min-width: 250px;">
+    <h2>Total Customers</h2>
+    <h1>{{ totalCustomers }}</h1>
+    <div class="progress-bar">
+      <div class="progress" style="width: 75%"></div>
+    </div>
+  </div>
+</div>
+
+
+<div class="row" style="margin-top: 20px">
+  <!-- Left Column: Traffic (7/12 width) -->
+  <div class="col-md-7">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Profit</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div id="chart1" class="chart-height"></div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="col-md-5">
+    <mat-card>
+      <mat-card-header class="d-flex justify-content-between align-items-center">
+        <mat-card-title>Revenue</mat-card-title>
+        <!-- Year Dropdown -->
+        <mat-form-field class="plain-dropdown" appearance="outline">
+          <mat-select>
+            <!-- <mat-option *ngFor="let year of years" [value]="year">
+              {{ year }}
+            </mat-option> -->
+          </mat-select>
+        </mat-form-field>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div id="chart2"></div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<div class="table-responsive mt-4">
+  <table class="table table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th scope="col">
+          <input type="checkbox" />
+        </th>
+        <th scope="col">Order</th>
+        <th scope="col">Date</th>
+        <th scope="col">Customer</th>
+        <th scope="col">Payment</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of orders">
+        <td>
+          <input type="checkbox" />
+        </td>
+        <td>#{{ order.orderNo }}</td>
+        <td>{{ order.orderDate }}</td>
+        <td>
+          <div class="d-flex align-items-center">
+            <div>
+              <div class="">{{ order.businessNameFor}}</div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <span class="badge bg-success">Paid</span>
+        </td>
+        <td>
+          <span class="badge bg-primary">Delivered</span>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+</div>

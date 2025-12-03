@@ -1,0 +1,36 @@
+<div class="dialog-container" (click)="close()">
+  <div class="id-card" (click)="$event.stopPropagation()">
+
+    <!-- Close Button (Top Right Corner) -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Blog Image -->
+    <div class="blog-image-container">
+      <img [src]="path + blog.profilePic || '/images/default-blog.jpeg'"
+           alt="Blog Image" class="blog-photo">
+    </div>
+
+    <!-- Blog Title -->
+    <h2 class="blog-title">{{ blog.title }}</h2>
+
+    <!-- Author & Description (without labels) -->
+    <div class="blog-content">
+      <div class="blog-meta">
+        <span class="blog-author">{{ blog.authorName }}</span>
+      </div>
+    </div>
+
+
+   <!-- Event Description -->
+<div class="blog-description">
+  <div *ngIf="!showFullDesc" [innerHTML]="blogShortDesc + '...'"></div>
+  <div *ngIf="showFullDesc" [innerHTML]="blog.description"></div>
+
+  <!-- Read More / Read Less Button -->
+  <a *ngIf="blog.description.length > 300" (click)="toggleDescription()" class="read-more">
+    {{ showFullDesc ? 'Read Less' : 'Read More' }}
+  </a>
+</div>
+
+  </div>
+</div>

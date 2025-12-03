@@ -1,0 +1,31 @@
+.mobile-frame {
+  width: 375px; /* iPhone-like width */
+  min-height: 667px; /* proportional height */
+  background: white;
+  border-radius: 36px; /* rounded like a phone */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  padding: 20px 15px;
+  position: relative;
+}
+
+.mobile-frame::before {
+  /* top speaker slot */
+  content: '';
+  display: block;
+  width: 60px;
+  height: 6px;
+  background: #ccc;
+  border-radius: 3px;
+  margin: 0 auto 15px auto;
+}
+
+.mobile-frame::after {
+  /* home button circle at bottom */
+  content: '';
+  display: block;
+  width: 40px;
+  height: 40px;
+  background: #f1f1f1;
+  border-radius: 50%;
+  margin: 15px auto 0 auto;
+}

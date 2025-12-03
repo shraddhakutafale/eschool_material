@@ -1,0 +1,404 @@
+<div class="row">
+  <div class="col-lg-12">
+    <div class="quotation-container">
+      <!-- Centered Heading -->
+      <div class="quotation-header">
+        <h1>Quotation From</h1>
+      </div>
+      
+
+      <form [formGroup]="quotationForm">
+        <div>
+          <div class="quotation-form">
+            <div class="row g-3">
+              <!-- Left Card: Quotation Info -->
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <strong>Quotation Info</strong>
+                  </div>
+                  <div class="card-body">
+                    <!-- Quotation No -->
+                    <div class="form-group">
+                      <label for="quoteNo">
+                        Quotation No:
+                        <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="quoteNo"
+                        class="form-control"
+                        placeholder="A00001"
+                        formControlName="quoteNo"
+                        [readonly]="true"
+                      />
+                      <!-- Error message below the input field -->
+                      <p
+                        *ngIf="quotationForm.get('quoteNo')?.invalid && quotationForm.get('quoteNo')?.touched"
+                        class="text-danger mt-1"
+                      >
+                        Quotation No is required
+                      </p>
+                    </div>
+
+                    <!-- Quotation Date -->
+                    <div class="form-group">
+                      <label for="quoteDate">
+                        Quotation Date:
+                        <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="date"
+                        id="quoteDate"
+                        class="form-control"
+                        formControlName="quoteDate"
+                      />
+                      <!-- Error message below the input field -->
+                      <p
+                        *ngIf="quotationForm.get('quoteDate')?.invalid && quotationForm.get('quoteDate')?.touched"
+                        class="text-danger mt-1"
+                      >
+                        Quotation Date is required
+                      </p>
+                    </div>
+
+                    <!-- Valid Till Date -->
+                    <div class="form-group">
+                      <label for="validDate">
+                        Valid Till Date:
+                        <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="date"
+                        id="validDate"
+                        class="form-control"
+                        formControlName="validDate"
+                      />
+                      <!-- Error message below the input field -->
+                      <p
+                        *ngIf="quotationForm.get('validDate')?.invalid && quotationForm.get('validDate')?.touched"
+                        class="text-danger mt-1"
+                      >
+                        Valid Till Date is required
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Card: Client Info -->
+              <div class="col-md-6">
+  <div class="card">
+    <div class="card-header">
+      <strong>Client Info</strong>
+    </div>
+    <div class="card-body">
+      <div class="quotation-box-right">
+        <div class="quotation-form-right">
+          <div class="row g-3">
+
+            <!-- Client Business Name -->
+            <div class="col-12">
+              <div class="row">
+                <div class="col-md-4">
+                  <label class="form-label" for="clientBusinessName">
+                    Client Business Name:
+                  </label>
+                </div>
+                <div class="col-md-8">
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Enter Customer"
+                    formControlName="businessNameFor"
+                    [matAutocomplete]="auto"
+                    (keyup)="searchCustomer($event)" />
+
+                  <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onCustomerSelect($event)">
+                    
+                    <!-- Add Customer Link -->
+                    <mat-option>
+                      <a style="cursor: pointer; text-decoration: underline; color: blue"
+                         (click)="addCustomer()">
+                        Add Customer
+                      </a>
+                    </mat-option>
+
+                    <!-- Customer List -->
+                    <mat-option *ngFor="let business of customer" [value]="business.name">
+                      {{ business.name }}
+                    </mat-option>
+                  </mat-autocomplete>
+                </div>
+              </div>
+            </div>
+
+            <!-- Client Phone -->
+            <div class="col-12">
+              <div class="row">
+                <div class="col-md-4">
+                  <label class="form-label" for="clientPhone">Phone (+91):</label>
+                </div>
+                <div class="col-md-8">
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="clientPhone"
+                    placeholder="Enter Client's Mobile"
+                    formControlName="phoneFor" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+            </div>
+          </div>
+
+
+        </div>
+
+
+
+          <div class="wide-container mt-4">
+            <!-- FormArray for items -->
+            <ng-container formArrayName="items">
+              <!-- Loop through each item in the FormArray -->
+              <div class="table-responsive mt-3 border p-3">
+                <table class="table table-borderless">
+                  <thead class="table-primary">
+                    <tr>
+                      <th class="text-center">Item</th>
+                      <th class="text-center">Item Code</th>
+                      <th class="text-center">Unit</th>
+                      <th class="text-center">Size</th>
+                      <th class="text-center">Quantity</th>
+                      <th class="text-center">Rate</th>
+                      <th class="text-center">Amount</th>
+                      <th class="text-center"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
+                      <!-- Item Name -->
+                      <td>
+                        <input
+                          type="text"
+                          class="editable text-center form-control"
+                          placeholder="Enter Item Name"
+                          formControlName="itemName"
+                          [matAutocomplete]="auto"
+                          (keyup)="searchItem($event)"
+                        />
+                        <mat-autocomplete #auto="matAutocomplete">
+                          <mat-option>
+                            <a
+                              style="cursor: pointer; text-decoration: underline; color: blue"
+                              (click)="addItem()"
+                            >
+                              Add Item
+                            </a>
+                          </mat-option>
+                          <mat-option
+                            *ngFor="let item of list"
+                            (onSelectionChange)="getDetailsOfItem(item, i)"
+                            [value]="item.itemName"
+                          >
+                            {{ item.itemName }}
+                          </mat-option>
+                        </mat-autocomplete>
+                      </td>
+                      <!-- Item Code -->
+                      <td>
+                        <input
+                          type="text"
+                          class="editable text-center form-control"
+                          placeholder="Enter Item Code"
+                          formControlName="itemCode"
+                          [readonly]="true"
+                        />
+                      </td>
+                        <!-- Unit -->
+                        <td>
+                          <input
+                            type="text"
+                            class="editable text-center form-control"
+                            placeholder="Enter Unit Name"
+                            formControlName="unitName"
+                            [readonly]="true"
+                          />
+                        </td>
+                        <!-- size -->
+
+                        <td>
+                          <input
+                            type="text"
+                            class="editable text-center form-control"
+                            placeholder="Enter Unit Size"
+                            formControlName="unitSize"
+                            [readonly]="true"
+                          />
+                        </td>
+
+                      <!-- Quantity -->
+                      <td>
+                        <input
+                          type="number"
+                          class="editable text-center form-control"
+                          placeholder="Enter Quantity"
+                          formControlName="quantity"
+                          (change)="calculateAmount(i)"
+                        />
+                      </td>
+                      <!-- Rate -->
+                      <td>
+                        <input
+                          type="number"
+                          class="editable text-center form-control"
+                          placeholder="Enter Rate"
+                          formControlName="rate"
+                          (change)="calculateAmount(i)"
+                        />
+                      </td>
+                      <!-- Amount -->
+                      <td>
+                        <input
+                          type="text"
+                          class="editable text-center form-control"
+                          placeholder="Enter Amount"
+                          formControlName="amount"
+                          [readonly]="true"
+                          (change)="calculateAmount(i)"
+                        />
+                      </td>
+                      <!-- Remove Button -->
+                      <td class="text-center">
+                        <button class="btn btn-danger btn-sm" (click)="removeItem(i)">
+                          <i class="bi bi-x-lg"></i>
+                        </button>
+                      </td>
+                    </tr>
+
+                    <!-- Action Buttons Row (Optional for duplication or other actions) -->
+                    <tr>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </ng-container>
+
+            <!-- Button to add a new item (new section) -->
+            <div class="text-center mt-3">
+              <button
+                class="btn btn-outline-primary border-primary text-primary"
+                (click)="addNewItem()"
+              >
+                + Add New Item
+              </button>
+            </div>
+          </div>
+
+
+        <div class="container mt-4">
+          <div class="row">
+            <!-- Left Side: Existing Container -->
+            <div class="col-12 col-md-7 p-3">
+              <div class="wide-container">
+                <!-- Your existing table or section -->
+              </div>
+            </div>
+
+            <!-- Right Side: Pricing Details -->
+            <div class="col-12 col-md-5 p-3 text-md-end text-center">
+              <p class="mb-2">
+                <strong>Total Items</strong>
+                <span formControlName="totalItem">{{ quotationForm?.get('totalItem')?.value }}</span>
+              </p>
+              <p class="mb-2">
+                <strong>Actual Total Price</strong>
+                <span formControlName="totalPrice">₹{{ quotationForm?.get('totalPrice')?.value | number: '1.2-2' }}</span>
+              </p>
+              <p class="mb-2">
+                <strong>Discount Amount</strong>
+                <span formControlName="discount"> - {{ quotationForm?.get('discount')?.value | number: '1.2-2' }}</span>
+              </p>
+              <p class="mb-2">
+                <strong>GST ({{ gstPercentage | number:'1.0-2' }}%) :</strong>
+                <span formControlName="gstTax">{{ quotationForm?.get('gstTax')?.value | number: '1.2-2' }}</span>
+              </p>
+              <hr class="my-2" />
+              <p class="mt-2">
+                <strong>Total</strong>
+                <span formControlName="totalPayableAmount">₹{{totalPayableAmount | number: '1.2-2' }}</span>
+              </p>
+
+              <button class="btn btn-primary w-100 w-md-75 mt-3" >
+                <i class="bi bi-pencil"></i> Add Signature
+              </button>
+            </div>
+
+            <!-- <div class="col-12 col-md-5 p-3 text-md-end text-center">
+
+              <p class="mb-2">
+                <strong>Total Items</strong>
+                <input type="text" class="form-control-plaintext text-end" formControlName="totalItem" [disabled]="true">
+              </p>
+
+              <p class="mb-2">
+                <strong>Actual Total Price</strong>
+                <input type="text" class="form-control-plaintext text-end" 
+                      [value]="'₹' + (quotationForm?.get('totalPrice')?.value | number:'1.2-2')" disabled>
+              </p>
+
+              <p class="mb-2">
+                <strong>Discount Amount</strong>
+                <input type="text" class="form-control-plaintext text-end" 
+                      [value]="'- ' + (quotationForm?.get('discount')?.value | number:'1.2-2')" disabled>
+              </p>
+
+              <p class="mb-2">
+                <strong>GST ({{ gstPercentage | number:'1.0-2' }}%) :</strong>
+                <input type="text" class="form-control-plaintext text-end" 
+                      [value]="quotationForm?.get('gstTax')?.value | number:'1.2-2'" disabled>
+              </p>
+
+              <hr class="my-2" />
+
+              <p class="mt-2">
+                <strong>Total</strong>
+                <input type="text" class="form-control-plaintext text-end" 
+                      [value]="'₹' + (totalPayableAmount | number:'1.2-2')" disabled>
+              </p>
+
+              <button class="btn btn-primary w-100 w-md-75 mt-3">
+                <i class="bi bi-pencil"></i> Add Signature
+              </button>
+
+            </div> -->
+
+
+          </div>
+        </div>
+      </form>
+
+      <div class="text-center mt-4">
+        <button
+          class="btn btn-primary text-primary"
+          style="width: 300px; font-size: 20px"
+          (click)="saveData()"
+        >
+          <i class="bi bi-save"></i>
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,165 @@
+<page-header class="bg-green-50"></page-header>
+
+<div class="row">
+  <div class="col-sm-12 mb-2 d-flex justify-content-end">
+    <button class="mx-2" mat-flat-button color="success" (click)="add()">
+      <mat-icon>add</mat-icon>Add Stock
+    </button>
+    <button class="mx-2" mat-flat-button (click)="filters()">
+      <mat-icon>settings</mat-icon>Filter
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div *ngIf="isSomeSelected() || isAllSelected()">
+      <!-- Add bulk action buttons if needed -->
+    </div>
+  </div>
+  <div class="col-md-6 d-flex justify-content-end">
+    <mat-paginator
+      [length]="totalRecords"
+      [pageSize]="pageSize"
+      [pageIndex]="page"
+      [pageSizeOptions]="[5, 10, 50, 100]"
+      (page)="changePage($event)"
+      (perPageChange)="changePage($event)">
+    </mat-paginator>
+  </div>
+</div>
+
+<!-- Scrollable Table -->
+<div class="table-container">
+  <div class="mat-table-wrapper">
+    <div *ngIf="isLoading" class="loader-container">
+      <mat-progress-bar mode="indeterminate" />
+    </div>
+
+    <!-- <mat-table [dataSource]="dataSource" matSort class="mat-table">
+      <ng-container matColumnDef="select">
+        <mat-header-cell *matHeaderCellDef>
+          <mat-checkbox (change)="toggleAllRows($event.checked)"
+            [checked]="isAllSelected()" [indeterminate]="isSomeSelected()">
+          </mat-checkbox>
+        </mat-header-cell>
+        <mat-cell *matCellDef="let row">
+          <mat-checkbox (change)="toggleRow(row)" [checked]="selection.isSelected(row)">
+          </mat-checkbox>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="poDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>Purchase Date</mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.poDate  }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="poCode">
+        <mat-header-cell *matHeaderCellDef>Purchase Id</mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.poCode }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="businessNameFor">
+        <mat-header-cell *matHeaderCellDef>Item Name</mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.businessNameFor }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="inStock">
+        <mat-header-cell *matHeaderCellDef>In Stock</mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.inStock }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="quantity">
+        <mat-header-cell *matHeaderCellDef>Quantity</mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.quantity }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="stockStatus">
+        <mat-header-cell *matHeaderCellDef>Stock Status</mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.stockStatus }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="action" stickyEnd>
+        <mat-header-cell *matHeaderCellDef>Action</mat-header-cell>
+        <mat-cell *matCellDef="let row">
+          <button mat-icon-button color="primary" (click)="edit(row)">
+            <mat-icon>edit</mat-icon>
+          </button>
+
+        </mat-cell>
+      </ng-container>
+
+
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    </mat-table> -->
+
+    <mat-table [dataSource]="productDataSource" matSort class="mat-table">
+      <ng-container matColumnDef="select">
+        <mat-header-cell *matHeaderCellDef>
+          <mat-checkbox (change)="toggleAllRows($event.checked)"
+            [checked]="isAllSelected()" [indeterminate]="isSomeSelected()">
+          </mat-checkbox>
+        </mat-header-cell>
+        <mat-cell *matCellDef="let row">
+          <mat-checkbox (change)="toggleRow(row)" [checked]="selection.isSelected(row)">
+          </mat-checkbox>
+        </mat-cell>
+      </ng-container>
+    
+
+      
+      
+      
+     <ng-container matColumnDef="itemName">
+    <mat-header-cell *matHeaderCellDef>Item Name</mat-header-cell>
+    <mat-cell *matCellDef="let row">{{ row.itemName }}</mat-cell>
+  </ng-container>
+
+      
+
+    <ng-container matColumnDef="quantity">
+    <mat-header-cell *matHeaderCellDef>PO Quantity</mat-header-cell>
+    <mat-cell *matCellDef="let row">{{ row.quantity }}</mat-cell>
+  </ng-container>
+      
+      <ng-container matColumnDef="inStock">
+        <mat-header-cell *matHeaderCellDef>In Stock</mat-header-cell>
+        <mat-cell *matCellDef="let row">
+          {{ row.inStock }}
+        </mat-cell>
+      </ng-container>
+      
+      <ng-container matColumnDef="stockStatus">
+        <mat-header-cell *matHeaderCellDef>Stock Status</mat-header-cell>
+        <mat-cell *matCellDef="let row">
+          <span [ngStyle]="{ color: row.inStock > 0 ? 'green' : 'red' }">
+            {{ row.stockStatus }}
+          </span>
+        </mat-cell>
+      </ng-container>
+      
+      <ng-container matColumnDef="minimumStock">
+        <mat-header-cell *matHeaderCellDef>Minimum Stock</mat-header-cell>
+        <mat-cell *matCellDef="let row">
+          {{ row.minStockLevel }}
+        </mat-cell>
+      </ng-container>
+      
+
+      <ng-container matColumnDef="action" stickyEnd>
+        <mat-header-cell *matHeaderCellDef>Action</mat-header-cell>
+        <mat-cell *matCellDef="let row">
+          <button mat-icon-button color="primary" (click)="add()">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+    
+     
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    </mat-table>
+    
+  </div>
+</div>

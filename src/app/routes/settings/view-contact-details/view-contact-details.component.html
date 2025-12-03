@@ -1,0 +1,25 @@
+<div class="dialog-container">
+  <div class="id-card">
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Title Centered -->
+    <div class="contact-details">
+      <h3 class="contact-name">{{ contact.title }}</h3>
+    </div>
+
+
+    <!-- Contact Info Left Side with Icons -->
+    <div class="info-section">
+      <div *ngFor="let field of fields" class="info-item">
+        <i class="bi {{ getIconClass(field.type) }}"></i>
+
+      
+        <!-- Other fields -->
+        <ng-container *ngIf="field.type !== 'mapurl'">
+          <span>{{ field.value }}</span>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

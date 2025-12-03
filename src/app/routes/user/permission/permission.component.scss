@@ -1,0 +1,30 @@
+.dialog-actions {
+  
+  bottom: 0;
+  background: #fff; /* keep it visible even if you scroll */
+  padding: 12px 16px;
+  display: flex;
+
+}
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  min-width: 600px; /* keeps column width stable */
+  white-space: nowrap;
+}
+
+.table th,
+.table td {
+  vertical-align: middle !important;
+}
+
+.bg-primary {
+  background-color: var(--bs-primary) !important;
+}
+
+.shadow-sm {
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.05);
+}

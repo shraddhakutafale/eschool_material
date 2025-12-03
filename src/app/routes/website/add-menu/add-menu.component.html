@@ -1,0 +1,51 @@
+<h2 mat-dialog-title class="bg-primary text-white p-3">Add Website Menu</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="menuForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <!-- Menu Name -->
+      <div class="col-md-12 mb-4 mt-2">
+        <label class="form-label">Menu Name </label>
+        <input type="text" formControlName="menuName" class="form-control" placeholder="Enter Menu Name" />
+      </div>
+
+      <!-- Parent Menu -->
+      <div class="col-md-12 mb-4">
+        <label class="form-label">Select Parent Menu</label>
+        <select class="form-select" formControlName="parentMenu">
+          <option value="" disabled>Select Parent Menu</option>
+          <option *ngFor="let parent of parentMenus" [value]="parent.id">{{ parent.name }}</option>
+        </select>
+      </div>
+
+      <!-- Menu Type -->
+      <div class="col-md-12 mb-4">
+        <label class="form-label">Select Menu Type </label>
+        <select class="form-select" formControlName="menuType">
+          <option value="" disabled>Select Menu Type</option>
+          <option value="Link">Link</option>
+          <option value="URL">URL</option>
+          <option value="File">File</option>
+        </select>
+      </div>
+
+      <!-- Show input only for URL -->
+      <div class="col-md-12 mb-4" *ngIf="menuForm.value.menuType === 'URL'">
+        <label class="form-label">URL Value </label>
+        <input type="text" formControlName="linkValue" class="form-control" placeholder="Enter URL" />
+      </div>
+
+      <!-- Show file upload only for File -->
+      <div class="col-md-12 mb-4" *ngIf="menuForm.value.menuType === 'File'">
+        <label class="form-label">Upload File</label>
+        <input type="file" class="form-control" (change)="onFileChange($event)" />
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <mat-dialog-actions align="end" class="mt-2">
+      <button mat-raised-button mat-dialog-close class="me-2">Cancel</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="menuForm.invalid">Submit</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

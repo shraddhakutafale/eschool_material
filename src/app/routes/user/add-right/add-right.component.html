@@ -1,0 +1,60 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Add Right
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="rightForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+
+      <!-- Right Name -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Right Name:</label>
+          <input class="form-control" matInput formControlName="rightName" placeholder="Enter Right Name">
+          <div *ngIf="rightName?.invalid && rightName?.touched" class="text-danger">
+            Please provide a valid Right Name.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Label -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Right Label:</label>
+          <input class="form-control" matInput formControlName="rightLabel" placeholder="Enter Right Label">
+          <div *ngIf="rightLabel?.invalid && rightLabel?.touched" class="text-danger">
+            Please provide a valid Right Label.
+          </div>
+        </div>
+      </div>
+
+      <!-- Icon URL -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Icon URL:</label>
+          <input class="form-control" matInput formControlName="iconUrl" placeholder="Enter Icon URL">
+          <div *ngIf="iconUrl?.invalid && iconUrl?.touched" class="text-danger">
+            Please provide a valid Icon URL.
+          </div>
+        </div>
+      </div>
+
+      <!-- Route -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Route:</label>
+          <input class="form-control" matInput formControlName="route" placeholder="Enter Route">
+          <div *ngIf="route?.invalid && route?.touched" class="text-danger">
+            Please provide a valid Route.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="rightForm.invalid" class="btn btn-primary btn-sm">Submit</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

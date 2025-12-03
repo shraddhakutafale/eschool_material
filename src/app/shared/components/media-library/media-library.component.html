@@ -1,0 +1,77 @@
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>
+      <i class="bi bi-images"></i>
+      Media Library
+    </h4>
+    <button type="button" class="btn-close" (click)="closePopup()"></button>
+  </div>
+
+  <div class="row">
+    <!-- Media Grid -->
+    <div class="col-lg-8">
+      <div class="row g-2">
+        <div class="col-6 col-sm-4 col-md-3 mb-3" *ngFor="let media of mediaList">
+          <div 
+            class="card shadow-sm media-card position-relative"
+            [class.selected]="isSelected(media)"
+            (click)="toggleSelection(media)"
+            style="cursor: pointer;"
+          >
+            <div class="ratio ratio-1x1 overflow-hidden">
+              <img [src]="path + media.mediaUrl" alt="media" class="w-100 h-100 object-fit-cover"/>
+              <input 
+                type="checkbox" 
+                class="position-absolute top-0 end-0 m-1"
+                [checked]="isSelected(media)" 
+                (click)="$event.stopPropagation(); toggleSelection(media)" 
+                style="width: 16px; height: 16px;" 
+              />
+
+            </div>
+            <div class="card-body p-1 text-center">
+              <small class="text-truncate d-block">{{ media.type }}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Side Panel -->
+    <div class="col-lg-4 mt-3 mt-lg-0" *ngIf="selectedMedia.length > 0">
+      <div class="card shadow-sm p-3 media-side-panel h-100">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="mb-0">Media Library</h6>
+          <button class="btn-close" (click)="closePanel()"></button>
+        </div>
+
+        <div class="overflow-auto" style="max-height: 400px;">
+          <div *ngFor="let media of selectedMedia" class="mb-3 text-center">
+            <ng-container [ngSwitch]="media.type">
+              <div *ngSwitchCase="'image'">
+                <img [src]="path + media.mediaUrl" alt="media" class="img-fluid rounded mb-1" style="max-height:100px;"/>
+                <div><strong>Format:</strong> {{ media.mediaUrl.split('.').pop() }}</div>
+              </div>
+
+              <div *ngSwitchCase="'video'">
+                <video controls class="w-100 mb-1" style="max-height:100px;">
+                  <source [src]="path + media.mediaUrl" type="video/mp4" />
+                </video>
+                <div><strong>Format:</strong> {{ media.mediaUrl.split('.').pop() }}</div>
+              </div>
+
+              <div *ngSwitchDefault>
+                <i class="bi bi-file-earmark fs-1"></i>
+                <div><strong>Format:</strong> {{ media.mediaUrl.split('.').pop() }}</div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <div class="text-end mt-2">
+          <button class="btn btn-success w-100" (click)="confirmSelection()">Insert</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

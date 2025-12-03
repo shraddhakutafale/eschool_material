@@ -1,0 +1,59 @@
+
+/* Mobile view: up to 767px */
+@media (max-width: 767px) {
+  /* Stack columns vertically */
+  .row > .col-sm-4 {
+    width: 100% !important;
+    margin-bottom: 30px; /* space between stacked fields */
+  }
+
+  /* Move paginator below the selects and full width */
+  .row > .d-flex.justify-content-end {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    margin-top: 30px;
+  }
+
+  /* Make paginator horizontally scrollable if too wide */
+  .row > .d-flex.justify-content-end .mat-paginator {
+    width: 100%;
+    overflow-x: auto;
+    display: block;
+  }
+
+  /* Optional: reduce mat-form-field font size for mobile */
+  .row .mat-form-field {
+    font-size: 13px;
+  }
+}
+/* ✅ Make table horizontally scrollable only on small screens */
+@media (max-width: 767px) {
+  .mat-table-wrapper {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch; /* smooth scroll on iOS */
+  }
+
+  .mat-table {
+    min-width: 900px !important; /* keep all columns visible, enable scroll */
+  }
+
+  /* Reduce padding & font size on mobile */
+  .mat-header-cell,
+  .mat-cell {
+    padding: 6px 8px !important;
+    font-size: 12px !important;
+    white-space: nowrap; /* prevent label text from breaking */
+  }
+
+  /* Time input fields smaller on mobile */
+  .mat-cell input[type="time"] {
+    font-size: 12px !important;
+    padding: 2px 4px !important;
+    width: 100px !important;
+  }
+
+  /* Slide toggle smaller */
+  .mat-slide-toggle {
+    transform: scale(0.9);
+  }
+}

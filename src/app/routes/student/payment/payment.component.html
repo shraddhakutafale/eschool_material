@@ -1,0 +1,61 @@
+<div class="dialog-container">
+  <div class="id-card">
+<!-- Close Button -->
+<button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Profile Name Centered -->
+    <div class="student-name">
+      <strong>{{ payment.firstName }} {{ payment.middleName }} {{ payment.lastName }}</strong>
+    </div>
+
+    <!-- Total Amount & Due Date -->
+    <div class="row">
+      <div class="column">
+        <label for="totalAmount"><strong>Total Amount:</strong></label>
+        <input type="text" id="totalAmount" class="amount-input" [(ngModel)]="payment.totalFee">
+      </div>
+      <div class="column">
+        <label for="dueDate"><strong>Due Date:</strong></label>
+        <input type="date" id="dueDate" class="amount-input" [(ngModel)]="payment.dueDate">
+      </div>
+    </div>
+
+    <!-- Label & Paid Amount -->
+    <div class="row">
+      <div class="column">
+        <label for="label"><strong>Label:</strong></label>
+        <input type="text" id="label" class="amount-input" [(ngModel)]="payment.label">
+      </div>
+      <div class="column">
+        <label for="paidAmount"><strong>Paid Amount:</strong></label>
+        <input type="text" id="paidAmount" class="amount-input" [(ngModel)]="payment.paidAmount">
+      </div>
+
+    </div>
+
+   <!-- Payment Method -->
+    <div class="row">
+      <div class="column">
+        <label for="paymentMethod"><strong>Payment Method:</strong></label>
+        <select id="paymentMethod" class="amount-input" [(ngModel)]="payment.paymentMode">
+          <option selected value="cash">Cash</option>
+          <option value="online">Online</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Transaction ID in a new row -->
+    <div class="row" *ngIf="payment.paymentMode === 'online'">
+      <div class="column">
+        <label for="transactionId"><strong>Transaction ID:</strong></label>
+        <input type="text" id="transactionId" class="amount-input" [(ngModel)]="payment.transactionNo">
+      </div>
+    </div>
+
+
+    <!-- Submit Button -->
+    <div class="row justify-end">
+      <button class="btn-submit" (click)="submitPayment()">Submit Payment</button>
+    </div>
+  </div>
+</div>

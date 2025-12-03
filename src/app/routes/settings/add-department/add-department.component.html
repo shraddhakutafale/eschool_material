@@ -1,0 +1,30 @@
+<h2 mat-dialog-title class="bg-primary text-white p-3">Add Department</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="departmentForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <!-- Menu Name -->
+      <div class="col-md-12 mb-4 mt-2">
+        <label class="form-label">Department Name </label>
+        <input type="text" formControlName="title" class="form-control" placeholder="Enter Menu Name" />
+      
+      </div>
+
+        
+      <!-- Description -->
+      <div class="col-md-12 mb-4">
+        <label class="form-label">Description</label>
+        <textarea formControlName="description" class="form-control" rows="3" placeholder="Enter Description"></textarea>
+      </div>
+
+   
+
+    </div>
+
+    <!-- Actions -->
+    <mat-dialog-actions align="end" class="mt-2">
+      <button mat-raised-button mat-dialog-close class="me-2">Cancel</button>
+      <button mat-raised-button color="primary" type="submit" >Submit</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

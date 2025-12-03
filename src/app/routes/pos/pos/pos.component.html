@@ -1,0 +1,177 @@
+<section class="container-fluid">
+  <div class="d-flex">
+    <!-- Sidebar Section -->
+    <div class="col-auto sidebar-section d-flex flex-column align-items-center p-2 overflow-auto">
+      <div
+        class="sidebar-item text-center p-2 rounded d-flex flex-column align-items-center"
+        [class.active]="selectedCategory === null"
+        (click)="filterByCategory(null)"
+      >
+        <img src="./images/heros/img1.jpeg" alt="All" />
+        <span class="mt-1">All</span>
+      </div>
+
+      <div
+        *ngFor="let category of itemCategories"
+        class="sidebar-item text-center p-2 rounded d-flex flex-column align-items-center"
+        [class.active]="selectedCategory === category.itemCategoryId"
+        (click)="filterByCategory(category.itemCategoryId)"
+      >
+        <img [src]="path + category.coverImage || '/images/heros/img1.jpeg'" />
+        <span class="mt-1">{{ category.itemCategoryName }}</span>
+      </div>
+    </div>
+
+    <!-- Product and Order Area -->
+    <div class="container">
+      <div class="row">
+        <!-- Product Section -->
+        <div class="col-md-8">
+          <div class="flex-grow-1 p-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+              <div class="me-md-5">
+                <h4>Welcome</h4>
+                <p class="text-muted">December 24, 2024</p>
+              </div>
+
+              <div class="d-flex flex-column flex-md-row align-items-center gap-3 w-100 w-md-auto">
+                <div class="input-group" style="max-width: 200px">
+                  <span class="input-group-text bg-white border-end-0">
+                    <i class="bi bi-search"></i>
+                  </span>
+                  <input type="text" class="form-control border-start-0" placeholder="Search..." />
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button class="btn btn-dark">Brands</button>
+                  <button class="btn btn-warning">Featured</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="product-container">
+            <div class="row">
+              <div class="col-md-3 col-sm-6 mb-4" *ngFor="let product of filteredItems">
+                <div class="card product-card">
+                  <img class="product-img" [src]="path + product.coverImage || '/images/heros/img1.jpeg'" />
+                  <div class="card-body">
+                    <h6 class="card-title">{{ product.itemName }}</h6>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <p class="fw-bold mb-0">₹{{ product.mrp }}</p>
+                      <div class="d-flex align-items-center">
+                        <button class="btn btn-sm btn-light" (click)="decreaseProductQty(product)">-</button>
+                        <span class="mx-2">{{ product.quantity || 1 }}</span>
+                        <button class="btn btn-sm btn-light" (click)="increaseProductQty(product)">+</button>
+                      </div>
+                    </div>
+                    <button class="btn btn-primary mt-2 w-100" (click)="addToOrder(product)">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <!-- Order List -->
+        <div class="col-md-4 fixed-order-list order-container" style="overflow-x: auto; white-space: nowrap;">
+          <div class="card shadow p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h4>Order List</h4>
+              <span class="badge bg-dark">{{ orderNo }}</span>
+            </div>
+
+            <!-- Customer Info -->
+            <h6 class="fw-bold">Customer Information</h6>
+            <div class="d-flex gap-2 mb-3">
+              <mat-select class="form-control" placeholder="Select Customer" [(ngModel)]="selectedCustomer">
+                <mat-option *ngFor="let customer of customers" [value]="customer">
+                  {{ customer.name }}
+                </mat-option>
+              </mat-select>
+              <button class="btn btn-success"><i class="bi bi-person-plus"></i></button>
+              <button class="btn btn-primary"><i class="bi bi-box-arrow-up-right"></i></button>
+            </div>
+
+            <div *ngIf="selectedCustomer">
+              <p>📞 <strong>Mobile:</strong> {{ selectedCustomer.mobileNo }}</p>
+              <p>✉️ <strong>Email:</strong> {{ selectedCustomer.emailId }}</p>
+              <p>📍 <strong>Address:</strong> {{ selectedCustomer.address }}</p>
+            </div>
+
+            <!-- Rewards -->
+            <div class="alert alert-warning d-flex justify-content-between align-items-center">
+              <div>
+                <strong>Exiaa</strong><br />
+                <span class="badge text-black">Bonus: 148</span>
+                <span class="badge text-black">Loyalty: $20</span>
+              </div>
+              <button class="btn btn-warning">Apply</button>
+            </div>
+
+            <!-- Order Details Table -->
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h6 class="fw-bold mb-0">Order Details <span class="badge bg-secondary">Items: {{ items.length }}</span></h6>
+              <button class="btn btn-danger btn-sm" >Clear all</button>
+            </div>
+
+            <form [formGroup]="orderForm">
+              <div formArrayName="items">
+                <table class="table table-sm table-bordered">
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Qty</th>
+                      <th>Rate</th>
+                      <th>Amount</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
+                      <td><input class="form-control" formControlName="itemName" readonly /></td>
+                      <td>
+                        <button class="btn btn-sm btn-light" (click)="decreaseQuantity(i)">-</button>
+                        <span class="mx-2">{{ item.get('quantity')?.value }}</span>
+                        <button class="btn btn-sm btn-light" (click)="increaseQuantity(i)">+</button>
+                      </td>
+                      <td><input type="number" formControlName="rate" class="form-control" (change)="calculateAmount(i)" /></td>
+                      <td>₹{{ item.get('amount')?.value }}</td>
+                      <td><button class="btn btn-sm btn-danger" (click)="removeItem(i)">x</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </form>
+
+            <!-- Total & Place Order -->
+            <div class="d-flex justify-content-between fw-bold mt-3">
+              <span>Total:</span>
+              <span>₹{{ getTotalAmount() }}</span>
+            </div>
+
+            <button class="btn btn-success w-100 mt-3" (click)="placeOrder()">Place Order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- Fixed Bottom Action Buttons -->
+  <div class="d-flex flex-wrap justify-content-center gap-3 p-3 bg-transparent fixed-bottom shadow">
+    <button class="btn btn-danger flex-grow-1 flex-md-grow-0">
+      <i class="bi bi-x-circle"></i> Hold
+    </button>
+    <button class="btn btn-secondary flex-grow-1 flex-md-grow-0">
+      <i class="bi bi-trash"></i> Void Payment
+    </button>
+    <button (click)="viewOrders()" class="btn btn-primary flex-grow-1 flex-md-grow-0">
+      <i class="bi bi-eye"></i> View Orders
+    </button>
+    <button class="btn btn-warning flex-grow-1 flex-md-grow-0">
+      <i class="bi bi-arrow-clockwise"></i> Reset
+    </button>
+    <button class="btn btn-success flex-grow-1 flex-md-grow-0">
+      <i class="bi bi-cash-stack"></i> Transaction
+    </button>
+  </div>
+</section>

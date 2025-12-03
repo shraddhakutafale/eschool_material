@@ -1,0 +1,77 @@
+<!-- <div *ngIf="showPermissionTable" class="mt-4">
+  <h4 class="mb-3 text-primary">
+    Permissions for Role: {{ selectedRole?.roleName }}
+  </h4>
+
+  <div class="d-flex justify-content-end mb-2">
+    <button mat-raised-button color="primary" (click)="savePermissions()">Save</button>
+  </div>
+
+  <div class="table-responsive shadow-sm rounded bg-white p-2">
+    <table class="table table-bordered align-middle mb-0">
+      <thead class="bg-primary text-white text-center">
+        <tr>
+          <th class="text-start">Screen Name</th>
+          <th class="text-center">Create</th>
+          <th class="text-center">Read</th>
+          <th class="text-center">Update</th>
+          <th class="text-center">Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let right of rightsForTable">
+          <td class="text-start">{{ right?.rightName }}</td>
+          <td class="text-center"><mat-checkbox [(ngModel)]="right.create"></mat-checkbox></td>
+          <td class="text-center"><mat-checkbox [(ngModel)]="right.read"></mat-checkbox></td>
+          <td class="text-center"><mat-checkbox [(ngModel)]="right.update"></mat-checkbox></td>
+          <td class="text-center"><mat-checkbox [(ngModel)]="right.delete"></mat-checkbox></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div> -->
+
+
+<div *ngIf="showPermissionTable" class="mt-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+    <button mat-stroked-button color="primary" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon> Back
+    </button>
+    </div>
+  <h4 class="mb-3 text-primary">
+    Permissions for Role: {{ selectedRole?.roleName }}
+  </h4>
+
+  <div class="d-flex justify-content-end gap-2 mb-2">
+    <!-- Select All button -->
+    <button mat-stroked-button color="accent" (click)="toggleSelectAll()">
+      {{ allSelected ? 'Unselect All' : 'Select All' }}
+    </button>
+
+    <!-- Save button -->
+    <button mat-raised-button color="primary" (click)="savePermissions()">Save</button>
+  </div>
+
+  <div class="table-responsive shadow-sm rounded bg-white p-2">
+    <table class="table table-bordered align-middle mb-0">
+      <thead class="bg-primary text-white text-center">
+        <tr>
+          <th class="text-start">Screen Name</th>
+          <th class="text-center">Create</th>
+          <th class="text-center">Read</th>
+          <th class="text-center">Update</th>
+          <th class="text-center">Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let right of rightsForTable">
+          <td class="text-start">{{ right?.rightName }}</td>
+          <td class="text-center"><mat-checkbox [(ngModel)]="right.create"></mat-checkbox></td>
+          <td class="text-center"><mat-checkbox [(ngModel)]="right.read"></mat-checkbox></td>
+          <td class="text-center"><mat-checkbox [(ngModel)]="right.update"></mat-checkbox></td>
+          <td class="text-center"><mat-checkbox [(ngModel)]="right.delete"></mat-checkbox></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

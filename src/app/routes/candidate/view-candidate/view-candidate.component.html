@@ -1,0 +1,52 @@
+<div class="dialog-container" (click)="close()">
+  <div class="id-card" (click)="$event.stopPropagation()">
+
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Candidate Photo -->
+    <div class="event-image-container">
+      <img [src]="candidate.profilePhoto ? path + candidate.profilePhoto : '/images/heros/img1.jpeg'"
+     alt="Candidate Photo" class="event-photo">
+
+    </div>
+
+    <!-- Candidate Info -->
+    <div class="date-row">
+      <div class="event-row" *ngIf="candidate.fullName">
+        <label class="event-label">Full Name:</label>
+        <span class="event-value">{{ candidate.fullName }}</span>
+      </div>
+      <div class="event-row" *ngIf="candidate.gender">
+        <label class="event-label">Gender:</label>
+        <span class="event-value">{{ candidate.gender }}</span>
+      </div>
+      <div class="event-row" *ngIf="candidate.email">
+        <label class="event-label">Email:</label>
+        <span class="event-value">{{ candidate.email }}</span>
+      </div>
+      <div class="event-row" *ngIf="candidate.mobileNo">
+        <label class="event-label">Phone:</label>
+        <span class="event-value">{{ candidate.mobileNo }}</span>
+      </div>
+      <!-- <div class="event-row" *ngIf="candidate.dob">
+        <label class="event-label">DOB:</label>
+        <span class="event-value">{{ candidate.dob | date:'dd/MM/yyyy' }}</span>
+      </div> -->
+      <!-- <div class="event-row" *ngIf="candidate.age">
+        <label class="event-label">Age:</label>
+        <span class="event-value">{{ candidate.age }}</span>
+      </div> -->
+      <div class="event-row" *ngIf="candidate.adharNo">
+        <label class="event-label">Aadhar No:</label>
+        <span class="event-value">{{ candidate.adharNo }}</span>
+      </div>
+      <div class="event-row" *ngIf="candidate.address">
+        <label class="event-label">Address:</label>
+        <span class="event-value">{{ candidate.address }}</span>
+      </div>
+     
+    </div>
+
+  </div>
+</div>

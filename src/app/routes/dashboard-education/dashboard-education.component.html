@@ -1,0 +1,233 @@
+<div class="dashboard-container">
+  <!-- Header with Dashboard Title and Academic Year Dropdown -->
+  <div class="dashboard-header">
+    <div class="dashboard-title">Dashboard</div>
+    <div class="dropdown-wrapper">
+      <mat-form-field appearance="outline" class="dropdown-field">
+        <mat-label>Academic Year</mat-label>
+        <mat-select [(ngModel)]="filter.academicYear">
+          <mat-option *ngFor="let year of academicYears" [value]="year">{{ year }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- Cards Section -->
+  <div class="dashboard">
+    <div class="card blue">
+      <h2>Total's Follow-Up</h2>
+      <h1>{{ totalFollow | number }}</h1>
+      <div class="progress-bar">
+        <div class="progress" [style.width.%]="ProgressValue"></div>
+      </div>
+      <p>Monthly</p>
+    </div>
+
+    <div class="card purple">
+      <h2>Total Leads</h2>
+      <h1>{{ totalLead | number }}</h1>
+      <div class="progress-bar">
+        <div class="progress" style="width: 75%"></div>
+      </div>
+      <p>Current</p>
+    </div>
+
+    <div class="card green">
+      <h2>Pending Payments</h2>
+      <h1>₹{{ totalDue | number }}</h1>
+      <div class="progress-bar">
+        <div class="progress" [style.width.%]="progressValue"></div>
+      </div>
+      <p>Current</p>
+    </div>
+
+    <div class="card orange">
+      <h2>Total Revenue</h2>
+      <h1>₹{{ totalRevenue | number }}</h1>
+      <div class="progress-bar">
+        <div class="progress" [style.width.%]="progressValue"></div>
+      </div>
+      <p>Monthly</p>
+    </div>
+  </div>
+
+
+  <div class="col-md-6" style="margin-top: 20px">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Students</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div id="chart1"></div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+
+  <div class="tables-container">
+    <!-- Follow-Up Leads List -->
+    <div class="follow-up-list" style="flex: 1">
+      <h4>Follow-Up Leads</h4>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Sr. No</th>
+              <th>Name</th>
+              <th>Mobile No</th>
+              <th>Date</th>
+              <th>Remark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let lead of followUpLeads; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ lead.fName }}</td>
+              <td>{{ lead.primaryMobileNo }}</td>
+              <td>{{ lead.createdDate | date:'shortDate' }}</td>
+              <td>
+                {{ lead.remark }} -
+                {{ lead.followUpDate | date:'dd/MM/yyyy' }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Due Date Table -->
+    <div class="due-date-table" style="flex: 1">
+      <h4>Today's Payment Due</h4>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Sr. No</th>
+              <th>Student Name</th>
+              <th>Mobile No</th>
+              <th>Balance Amount</th>
+              <th>Due Date</th>
+              <th>Next Due Date</th>
+              <th>View</th> <!-- New Column for the Eye Icon -->
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let student of students; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ student.firstName }}</td>
+              <td>{{ student.mobileNo }}</td>
+              <td>₹40,000</td>
+              <td>
+                <input
+                  type="date"
+                  [(ngModel)]="student.dueDate"
+                  [value]="student.dueDate"
+                />
+              </td>
+              <td>
+                <input
+                  type="date"
+                  [(ngModel)]="student.nextDueDate"
+                  [value]="student.nextDueDate || '2025-05-15'"
+                />
+              </td>
+              <td>
+                <!-- Eye icon using Material Icons -->
+                <mat-icon
+                  style="cursor: pointer; color: #007bff;"
+                  (click)="viewStudentDetails(student)"
+                  title="View Details"
+                >
+                  visibility
+                </mat-icon>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+
+
+  <div class="student-section responsive-layout">
+    <!-- Toppers List -->
+    <div class="student-card">
+      <div class="card-header">
+        <h3>Toppers List</h3>
+        <form [formGroup]="courseForm">
+          <mat-form-field appearance="outline" class="dropdown-field">
+            <mat-label>Select Course</mat-label>
+            <mat-select
+              formControlName="selectedCourses"
+              multiple
+              (selectionChange)="CourseChange($event)">
+              <mat-option *ngFor="let course of courses" [value]="course.itemId">
+                {{ course.itemName }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </form>
+      </div>
+
+      <ul class="avatar-list">
+        <li class="avatar-item" *ngFor="let student of students">
+          <img [src]="'/images/heros/img2.jpg'" [alt]="student.name" />
+          <div class="avatar-text">
+            <h4>{{ student.firstName }}</h4>
+            <span>{{ student.role }} — {{ student.percentage }}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Student Birth Date List -->
+    <div class="student-card">
+      <div class="card-header">
+        <h3>Student Birth Date List</h3>
+        <mat-form-field appearance="outline" class="dropdown-field">
+          <mat-label>By Birthday</mat-label>
+          <mat-select [(value)]="selectedBirthdayFilter" (selectionChange)="filterBirthdays()">
+            <mat-option value="today">Today</mat-option>
+            <mat-option value="tomorrow">Tomorrow</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <ul class="avatar-list">
+        <li class="avatar-item" *ngFor="let student of students">
+          <img [src]="'/images/heros/img2.jpg'" [alt]="student.name" />
+          <div class="avatar-text">
+            <h4>{{ student.firstName }}</h4>
+            <span>{{ getCourseName(student.coursId) }} — {{ student.birthDate }}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- Course Fees Summary Table -->
+    <div class="fees-table" style="flex: 1">
+      <h4>Course Fees Summary</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Course Name</th>
+            <th>Total Fees</th>
+            <th>Pending Fees</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let course of courses">
+            <td>{{ course.itemName }}</td>
+            <td>₹{{ course.totalFee || '80,000' }}</td>
+            <td>₹{{ course.pendingFee || '10,000' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+</div>
+

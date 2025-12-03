@@ -1,0 +1,246 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <!-- Top Bar with Buttons -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-shop-window"></i>
+      Add New Staff
+    </h4>
+    <div>
+      <!-- <button class="btn btn-outline-secondary me-2">
+        <i class="bi bi-stickies"></i>
+        Save Draft
+      </button> -->
+      <button class="btn btn-success rounded-pill" (click)="addStaff()">
+        <i class="bi bi-check2"></i>
+        Save Staff
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="staffForm">
+    <div class="row">
+      <!-- General Information -->
+      <div class="col-md-8">
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3">General Information</h5>
+
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Department <span style="color: red;">*</span></label>
+              <mat-select placeholder="Select Department" formControlName="department"
+                class="form-control w-100">
+                <mat-option *ngFor="let dept of departments" [value]="dept.title">
+                  {{ dept.title }}
+                </mat-option>
+                <mat-option (click)="addDepartment()" class="text-primary">+ Add
+                  Department</mat-option>
+              </mat-select>
+
+              <div
+                *ngIf="staffForm.get('department')?.invalid && staffForm.get('department')?.touched"
+                class="text-danger">
+                Please select department.
+              </div>
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Select Type</label>
+              <mat-select placeholder="Select Type" formControlName="type"
+                class="form-control w-100">
+                <mat-option *ngFor="let t of typeList" [value]="t.title">
+                  {{ t.title }}
+                </mat-option> <mat-option (click)="add()" class="text-primary">+ Add
+                  Type</mat-option>
+              </mat-select>
+            </div>
+
+
+            <!-- Emp Code -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Emp Code <span style="color: red;">*</span></label>
+              <input type="text" class="form-control" formControlName="empCode"
+                placeholder="Enter Employee Code" />
+              <div *ngIf="staffForm.get('empCode')?.invalid && staffForm.get('empCode')?.touched"
+                class="text-danger">
+                Please enter a valid Employee Code.
+              </div>
+            </div>
+
+            <!-- Employee Name -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Emp Name <span style="color: red;">*</span></label>
+              <input type="text" class="form-control" formControlName="empName"
+                placeholder="Enter Employee Name" />
+              <div *ngIf="staffForm.get('empName')?.invalid && staffForm.get('empName')?.touched"
+                class="text-danger">
+                Please enter a valid Employee Name.
+              </div>
+            </div>
+
+            <!-- Designation -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Designation <span style="color: red;">*</span></label>
+              <input type="text" class="form-control" formControlName="empCategory"
+                placeholder="Designation" />
+              <div
+                *ngIf="staffForm.get('empCategory')?.invalid && staffForm.get('empCategory')?.touched"
+                class="text-danger">
+                Please enter a valid Designation.
+              </div>
+            </div>
+
+            <!-- Salary -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Salary</label>
+              <input type="number" class="form-control" formControlName="empSal"
+                placeholder="Enter Salary" />
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Qualification</label>
+              <input type="text" class="form-control" formControlName="qualification"
+                placeholder="Enter Qualification" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" formControlName="email"
+                placeholder="Enter Email" />
+            </div>
+
+            <!-- Date of Joining -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Date of Joining</label>
+              <input type="date" class="form-control" formControlName="empDoj" />
+            </div>
+
+            <!-- Date of Leaving -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Date of Leaving</label>
+              <input type="date" class="form-control" formControlName="empDol" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing  -->
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3">Information</h5>
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Father's Name</label>
+              <input type="text" class="form-control" formControlName="fatherName"
+                placeholder="Enter father's name" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Photo URL</label>
+              <input type="url" class="form-control" formControlName="photoUrl"
+                placeholder="Enter photo URL" />
+            </div>
+
+
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">LinkedIn URL</label>
+              <input type="url" class="form-control" formControlName="linkedinUrl"
+                placeholder="Enter LinkedIn profile URL" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Virtual Card URL</label>
+              <input type="url" class="form-control" formControlName="virtualCardUrl"
+                placeholder="Enter virtual card URL" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Aadhar Number</label>
+              <input type="text" class="form-control" formControlName="aadharNumber"
+                placeholder="Enter Aadhar number" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">PAN Number</label>
+              <input type="text" class="form-control" formControlName="panNumber"
+                placeholder="Enter PAN number" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">UAN Number</label>
+              <input type="text" class="form-control" formControlName="uanNumber"
+                placeholder="Enter UAN number" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">IP Number</label>
+              <input type="text" class="form-control" formControlName="ipNumber"
+                placeholder="Enter IP number" />
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Upload Resume (PDF)</label>
+              <input type="file" class="form-control" (change)="onResumeUpload($event)"
+                accept="application/pdf" />
+              <span *ngIf="resumeFileName" class="mt-1 d-block">{{ resumeFileName }}</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Upload Image and Category -->
+      <div class="col-md-4">
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3">Upload Profile Picture</h5>
+
+          <label for="upload-profile"
+            class="upload-box d-flex justify-content-center align-items-center border border-secondary rounded bg-light text-muted"
+            style="height: 200px; width: 100%; cursor: pointer; text-align: center">
+            <span id="upload-text">Click to Upload</span>
+            <input type="file" id="upload-profile" class="d-none" accept="image/*"
+              (change)="onFileChange($event)" />
+            <app-loading-spinner [visible]="isUploading"
+              message="Uploading..."></app-loading-spinner>
+          </label>
+
+          <div class="d-flex gap-2 mt-2">
+            <!-- <img *ngFor="let staffImage of staffImages" [src]="staffImage" class="img-thumbnail" /> -->
+            <!-- <button class="btn btn-outline-secondary" (click)="openFileChooser()">
+                <i class="bi bi-plus-lg"></i>
+              </button> -->
+            <!-- <input type="file" accept="image/*" name="images"  #fileInput (change)="onFileSelected($event)" hidden /> -->
+            <!-- <div *ngIf="serviceForm.get('productImages')?.value">
+                <div *ngFor="let imageUrl of serviceForm.get('productImages')?.value.split(',')">
+                  <img [src]="imageUrl" alt="Product Image" width="100px" />
+                </div>
+              </div> -->
+            <!-- <div *ngIf="staffForm.get('staffImages')?.value">
+                <div *ngFor="let imageUrl of staffForm.get('staffImages')?.value.split(',')">
+                  <img [src]="imageUrl" alt="Staff Image" width="100px" />
+                </div>
+              </div> -->
+
+          </div>
+        </div>
+
+        <!-- <div class="card shadow-sm p-3">
+          <h5 class="mb-3">Category</h5>
+          <mat-select formControlName="itemCategoryId" placeholder="Select Category" class="form-control" required>
+            <mat-option *ngFor="let category of itemCategories" [value]="category.itemCategoryId">{{ category.itemCategoryName }}</mat-option>
+          </mat-select>
+        </div> -->
+
+        <!-- Buttons at the End -->
+        <!-- <div class="d-flex justify-content-end mt-4">
+          <button type="button" (click)="addCategory()" class="btn btn-success px-4 w-25">Add Category</button>
+        </div> -->
+      </div>
+    </div>
+  </form>
+</div>

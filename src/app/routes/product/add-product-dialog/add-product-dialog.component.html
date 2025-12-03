@@ -1,0 +1,98 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+    Add Item Details
+  </h2>
+  
+  <mat-dialog-content>
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+
+
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <label for="itemTypeId" class="form-label">Product Type:</label>
+          <select class="form-control" id="itemTypeId" formControlName="itemTypeId">
+            <!-- <option value="" disabled selected>Select Product Type</option>
+            <option value="3">Product</option> -->
+            <option value="2" selected >Service</option>
+          </select>
+          <div *ngIf="productForm.get('itemTypeId')?.invalid && productForm.get('itemTypeId')?.touched" class="text-danger">
+            Select Valid Product Type.
+          </div>
+        </div>
+      </div>
+      
+      
+      <!-- Subject Name -->
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <label for="itemName" class="form-label">Product Name:</label>
+          <input
+            id="itemName"
+            type="text"
+            class="form-control border rounded-3 p-2"
+            formControlName="itemName"
+            placeholder="Enter Product Name"
+          />
+          <div *ngIf="productForm.get('itemName')?.invalid && productForm.get('itemName')?.touched" class="text-danger">
+            Please enter a valid Product Name.
+          </div>
+        </div>
+      </div>
+
+      <!-- <div class="row mb-4">
+        <div class="col-md-12">
+          <label for="itemName" class="form-label">Service Name:</label>
+          <select  class="form-control" formControlName="itemName">
+            <option *ngFor="let data of services" [value]="data">{{data}}</option>
+          </select>
+         
+          <div *ngIf="productForm.get('itemName')?.invalid && productForm.get('itemName')?.touched" class="text-danger">
+            Please Select a valid Service Name.
+          </div>
+        </div>
+      </div> -->
+
+     
+  
+      <!-- Subject Description -->
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <label for="sku" class="form-label">SKU:</label>
+          <input
+            id="sku"
+            type="text"
+            class="form-control border rounded-3 p-2"
+            formControlName="sku"
+            placeholder="Enter SKU "
+            />
+          <div *ngIf="productForm.get('sku')?.invalid && productForm.get('sku')?.touched" class="text-danger">
+            Please enter a valid SKU.
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <label for="mrp" class="form-label">Base Pricing:</label>
+          <input
+            id="mrp"
+            type="text"
+            class="form-control border rounded-3 p-2"
+            formControlName="mrp"
+            placeholder="Enter Base Price"
+            />
+          <div *ngIf="productForm.get('mrp')?.invalid && productForm.get('mrp')?.touched" class="text-danger">
+            Please enter a valid Base Pricing.
+          </div>
+        </div>
+      </div>
+  
+      <!-- Dialog Actions -->
+      <mat-dialog-actions align="end">
+        <button mat-raised-button mat-dialog-close>Close</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="productForm.invalid" class="btn btn-primary btn-sm">
+          Submit
+        </button>
+      </mat-dialog-actions>
+    </form>
+  </mat-dialog-content>
+  

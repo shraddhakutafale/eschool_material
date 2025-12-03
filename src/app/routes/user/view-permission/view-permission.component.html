@@ -1,0 +1,108 @@
+<!-- <h2 mat-dialog-title class="course-title bg-primary text-white p-3">View Permission</h2>
+
+<mat-dialog-content class="p-3">
+  <div class="row">
+    <div class="col-md-12 col-lg-12">
+      <div class="form-group">
+        <label class="control-label mb-2">Business Category:</label>
+        <mat-select [(ngModel)]="businessCategory" placeholder="Select Category" class="form-control" (selectionChange)="onBusinessCategoryChange($event)" required>
+          <mat-option *ngFor="let category of businessCategories" [value]="category.categoryId">
+            {{category.categoryName}}
+          </mat-option>
+        </mat-select>
+      </div>
+    </div>
+  </div>
+  <table *ngIf="businessCategory" class="table table-bordered mt-1" style="margin-top: 20px;">
+    <thead class="bg-primary text-white text-center">
+      <tr>
+        <th class="text-start">
+          <label class="d-flex align-items-center">
+            <span class="me-2">Screen Name</span>
+          </label>
+        </th>
+        <th class="text-start">
+          <label class="d-flex align-items-center ">
+            <mat-checkbox  (change)="toggleAll($event, 'create')"></mat-checkbox>
+            Create
+          </label>
+        </th>
+        <th class="text-start">
+          <label class="d-flex align-items-center">
+            <mat-checkbox (change)="toggleAll($event, 'read')"></mat-checkbox>
+            Read
+          </label>
+        </th>
+        <th class="text-start">
+          <label class="d-flex align-items-center">
+            <mat-checkbox (change)="toggleAll($event, 'update')"></mat-checkbox>
+            Update
+          </label>
+        </th>
+        <th class="text-start">
+          <label class="d-flex align-items-center">
+            <mat-checkbox (change)="toggleAll($event, 'delete')"></mat-checkbox>
+            Delete
+          </label>
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let right of rights; let i = index">
+        <td>{{ right?.rightName }}</td>
+        <td>
+          <mat-checkbox
+            [checked]="right.create"
+            (change)="toggleSingle(i, 'create', $event)"
+          ></mat-checkbox>
+        </td>
+        <td>
+          <mat-checkbox
+            [checked]="right.read"
+            (change)="toggleSingle(i, 'read', $event)"
+          ></mat-checkbox>
+        </td>
+        <td>
+          <mat-checkbox
+            [checked]="right.update"
+            (change)="toggleSingle(i, 'update', $event)"
+          ></mat-checkbox>
+        </td>
+        <td>
+          <mat-checkbox
+            [checked]="right.delete"
+            (change)="toggleSingle(i, 'delete', $event)"
+          ></mat-checkbox>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</mat-dialog-content>
+
+<mat-dialog-actions class="d-flex justify-content-end p-3">
+  <button mat-raised-button mat-dialog-close>Close</button>
+
+  <button (click)="onSubmit()" mat-raised-button color="primary" type="submit" class="btn btn-primary btn-sm ms-2">
+    Submit
+  </button>
+</mat-dialog-actions> -->
+
+
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">Select Business Category</h2>
+
+<mat-dialog-content class="p-3">
+  <div class="form-group">
+    <label class="control-label mb-2">Business Category:</label>
+    <mat-select [(ngModel)]="businessCategory" placeholder="Select Category" class="form-control">
+      <mat-option *ngFor="let category of businessCategories" [value]="category.categoryId">
+        {{ category.categoryName }}
+      </mat-option>
+    </mat-select>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="p-3">
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()">OK</button>
+</mat-dialog-actions>

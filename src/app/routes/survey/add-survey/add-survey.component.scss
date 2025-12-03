@@ -1,0 +1,19 @@
+.popup-box {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  min-height: 350px;
+}
+/* Add this to your component.scss or global styles */
+.mobile-frame {
+  width: 100%;
+  max-width: 340px;
+  height: 620px;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: auto;
+  background-color: #fff;
+  padding: 15px;
+  overflow-y: auto;
+  position: relative;
+}

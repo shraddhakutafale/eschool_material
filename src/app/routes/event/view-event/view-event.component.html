@@ -1,0 +1,45 @@
+<div class="dialog-container" (click)="close()">
+  <div class="id-card" (click)="$event.stopPropagation()">
+
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Event Image -->
+    <div class="event-image-container">
+      <img [src]="path + event.profilePic || '/images/heros/img1.jpeg'"
+          alt="Event Image" class="event-photo">
+    </div>
+
+    <!-- Event Name (Centered Below Image) -->
+    <div class="event-name">{{ event.eventName }}</div>
+
+    <!-- Date Row -->
+    <div class="date-row">
+      <div class="event-row">
+        <label class="event-label">Start Date:</label>
+        <span class="event-value">{{ event.startDate | date: 'dd-MM-yyyy' }}</span>
+      </div>
+      <div class="event-row">
+        <label class="event-label">End Date:</label>
+        <span class="event-value">{{ event.endDate | date: 'dd-MM-yyyy' }}</span>
+      </div>
+    </div>
+
+    <!-- Venue -->
+    <div class="event-row">
+      <label class="event-venue-label">Venue:</label>
+      <span class="event-venue-value">{{ event.venue }}</span>
+    </div>
+
+   <!-- Event Description -->
+<div class="event-description">
+  <div *ngIf="!showFullDesc" [innerHTML]="eventShortDesc + '...'"></div>
+  <div *ngIf="showFullDesc" [innerHTML]="event.eventDesc"></div>
+
+  <!-- Read More / Read Less Button -->
+  <a *ngIf="event.eventDesc.length > 300" (click)="toggleDescription()" class="read-more">
+    {{ showFullDesc ? 'Read Less' : 'Read More' }}
+  </a>
+</div>
+
+</div>

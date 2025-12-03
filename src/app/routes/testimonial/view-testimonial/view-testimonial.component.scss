@@ -1,0 +1,131 @@
+/* === Centered Dialog Container === */
+.dialog-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  z-index: 999;
+}
+
+/* === Testimonial Card Styling === */
+.testimonial-card {
+  background: white;
+  color: #0e0d0d;
+  width: 550px;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+/* === Close Button Styling === */
+.close-btn {
+  position: absolute;
+  top: 5px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: #d01515;
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 100;
+  padding: 5px;
+  line-height: 1;
+}
+
+/* === Profile Image Section === */
+.profile-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.user-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  padding: 3px;
+  background: #fff;
+  object-fit: cover;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* === Name & Designation Styling === */
+.customer-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.designation {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+/* === Rating Section (Stars) === */
+.rating {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.filled-star {
+  color: gold;
+  font-size: 24px;
+  margin: 0 2px;
+}
+
+.empty-star {
+  color: #ccc;
+  font-size: 24px;
+  margin: 0 2px;
+}
+
+.testimonial-textarea {
+  width: 100%;
+  height: auto;
+  font-size: 1rem;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  resize: none;
+  outline: none;
+  text-align: center; /* Centering text */
+}
+
+
+/* === Responsive Design === */
+@media (max-width: 600px) {
+  .testimonial-card {
+    width: 90%;
+    padding: 15px;
+  }
+
+  .customer-name {
+    font-size: 1.3rem;
+  }
+
+  .designation {
+    font-size: 1rem;
+  }
+
+  .user-image {
+    width: 100px;
+    height: 100px;
+  }
+
+  .rating span {
+    font-size: 20px;
+  }
+}

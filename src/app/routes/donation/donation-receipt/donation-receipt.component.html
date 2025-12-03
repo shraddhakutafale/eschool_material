@@ -1,0 +1,46 @@
+
+<div class="receipt-container" id="print-section">
+
+    <h2 class="text-center">SHRITEJ PRATISTHAN GADCHANDUR</h2>
+    <p class="text-center">TAH.KORPANA DIST.CHANDRAPUR</p>
+    <p class="text-center">Registration Number : Chandrapur/0000354/2024</p>
+    <p class="text-center">Contact : 9373177947</p>
+    <p class="text-center">E-mail : <a href="mailto:shritejfoundation@gmail.com">shritejfoundation&#64;gmail.com</a></p>
+    <h2 class="text-center"><u>DONATION RECEIPT</u></h2>
+    <div *ngIf="donationData">
+    <div class="row">
+      <div class="col-md-6"><strong>Receipt No :</strong>  {{donationData.receiptNo}} &nbsp;&nbsp;&nbsp;&nbsp;<strong>Date :</strong>  {{donationData.transactionDate }}</div>
+    </div>
+
+    <p><strong>RECEIVED & Thanks From </strong>: Shritej Foundation </p>
+    <p><strong>Name </strong>: {{donationData.name}}</p>
+    <p><strong>Address </strong>:  {{donationData.address}}</p>
+    <p><strong>Aadhar No. </strong>:  {{donationData.aadharCard}}</p>
+    <p><strong>PAN Number  </strong>:  {{donationData.panNo}}</p>
+    <p><strong>Financial Year </strong>:  {{donationData.financialYear}}</p>
+    <p><strong>The sum of </strong>:  {{donationData.amount}}</p>
+    <p><strong>In words ₹ </strong>:  {{donationData.amountInWords}}</p>
+    <p><strong>Towards </strong>: <strong>Donation</strong></p>
+    <p><strong>By mode of </strong>: Online</p>
+    <p><strong>Transaction No </strong>: {{donationData.transactionNo}}</p>
+    <p><strong>Eligible for deduction under section </strong>: Section 80G of the Income Tax Act, 1961</p>
+    <p><strong>Our Income Tax Unique Registration No u/s 80G(5) & Date :</strong>  ACNAS0527LF20251 &nbsp;&nbsp;&nbsp; 06 Feb 2025</p>
+    <h5 class="section-title">Terms & Conditions</h5>
+    <ul>
+        <li>Cheque or DD is subject to realization.</li>
+        <li>Our Registration No is <strong>Chandrapur/0000354/2024</strong></li>
+        <li>Our Income Tax PAN is <strong>ACNA50527L</strong></li>
+        <li>Our Income tax Unique Registration No (URN) u/s 12A is <strong>ACNA50527LZ02041</strong> &nbsp; 06 Feb 2025</li>
+    </ul>
+    <p class="terms text-center"><em>This is a computer-generated receipt.</em></p>
+    <h3 class="terms text-center">Thank You for Your Donation!</h3>
+
+  </div>
+  </div>
+    <!-- Buttons Section -->
+    <div class="button-group">
+      <button class="text-center" class="btn view-btn" (click)="print()">Print</button>
+    </div>
+
+
+

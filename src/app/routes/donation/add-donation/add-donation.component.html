@@ -1,0 +1,177 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-person-plus"></i>
+      Add New Donation
+    </h4>
+    <div>
+      <button class="btn btn-success rounded-pill" (click)="addDonation()">
+        <i class="bi bi-check2"></i>
+        Save Donation
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="donationForm">
+    <div class="row">
+      <div class="col-md-12 mx-auto"> <!-- Full width -->
+        <div class="card shadow-sm mb-4 p-4 w-100"> <!-- Full width card -->
+          <h5 class="mb-3">Donation Information</h5>
+
+
+
+          <div class="row">
+         <!-- Donar Name (Single Row) -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Full Name <span style="color: red;">*</span></label>
+            <input type="text" class="form-control" formControlName="name" placeholder="Enter Full name" />
+            <div *ngIf="donationForm.get('name')?.invalid && donationForm.get('name')?.touched" class="text-danger">
+              Please enter a valid Full Name.
+            </div>
+          </div>
+
+
+            <!-- Aadhar Number -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Aadhar Number </label>
+              <input type="text" class="form-control" formControlName="aadharCard" placeholder="Enter Aadhar Number" />
+            </div>
+
+
+            <div class="row">
+              <!-- PAN Number -->
+              <div class="col-md-4 mb-3">
+                <label class="form-label">PAN Number </label>
+                <input type="text" class="form-control" formControlName="panNo" placeholder="Enter Pan Number" />
+
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Email</label>
+                <input type="text" class="form-control" formControlName="email" placeholder="Enter Email" />
+              </div>
+
+              <!-- Mobile Number -->
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Mobile Number<span style="color: red;">*</span></label>
+                <input type="text" class="form-control" formControlName="mobileNo" placeholder="Enter Mobile Number" />
+                <div *ngIf="donationForm.get('mobileNo')?.invalid && donationForm.get('mobileNo')?.touched" class="text-danger">
+                  Please enter a valid Mobile Number
+                </div>
+              </div>
+              
+
+            </div>
+
+                 <!-- Address -->
+                 <div class="col-md-6 mb-3">
+                  <label class="form-label"> Address </label>
+                  <input type="text" class="form-control" formControlName="address" placeholder="Enter Address" />
+                </div>
+
+                <!-- Financial Year -->
+            <div class="col-md-6 mb-3">
+              <div class="form-group">
+                <label for="financialYear" class="mb-2">Financial Year:<span style="color: red;">*</span></label>
+                <input class="form-control" id="financialYear" matInput formControlName="financialYear" placeholder="Financial Year">
+                <div *ngIf="donationForm.get('financialYear')?.invalid && donationForm.get('financialYear')?.touched" class="text-danger">
+                  Please enter a valid Financial Year.
+                </div>
+              </div>
+            </div>
+
+            <!-- Amount -->
+      <!-- <div class="col-md-6 mb-3">
+        <div class="form-group">
+          <label for="amount" class="mb-2">Amount:<span style="color: red;">*</span></label>
+          <input class="form-control" id="amount" matInput formControlName="amount" placeholder="Amount">
+          <div *ngIf="donationForm.get('amount')?.invalid && donationForm.get('amount')?.touched" class="text-danger">
+            Please provide a valid Amount.
+          </div>
+        </div>
+      </div> -->
+
+      <div class="col-md-6 mb-3">
+        <div class="form-group">
+          <label for="amount" class="mb-2">Amount:<span style="color: red;">*</span></label>
+          <input 
+            class="form-control" 
+            id="amount" 
+            matInput 
+            formControlName="amount" 
+            placeholder="Amount"
+            type="number"
+            (input)="convertNumberToWords($event)" 
+          >
+          <div *ngIf="donationForm.get('amount')?.invalid && donationForm.get('amount')?.touched" class="text-danger">
+            Please provide a valid Amount.
+          </div>
+      
+          <!-- Display the amount in words -->
+          <div class="amount-in-words">
+            <p *ngIf="amountInWords">Amount in words: {{ amountInWords }}</p>
+          </div>
+        </div>
+      </div>
+      
+
+       <!-- Transaction Number -->
+       <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="transactionNo" class="mb-2">Transaction Number:<span style="color: red;">*</span></label>
+          <input class="form-control" id="transactionNo" matInput formControlName="transactionNo" placeholder="Transaction Number">
+          <div *ngIf="donationForm.get('transactionNo')?.invalid && donationForm.get('transactionNo')?.touched" class="text-danger">
+            Please provide a valid Transaction Number.
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Mode -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Payment Mode:<span style="color: red;">*</span></label>
+          <mat-select formControlName="paymentMode" placeholder="Select Payment Mode" class="form-control" required>
+            <mat-option value="razorpay">Razorpay</mat-option>
+            <!-- <mat-option value="cash">Cash</mat-option> -->
+
+          </mat-select>
+          <div *ngIf="donationForm.get('paymentMode')?.invalid && donationForm.get('paymentMode')?.touched" class="text-danger">
+            Please select a Payment Mode.
+          </div>
+        </div>
+      </div>
+
+            <!-- Razorpay No (Conditional Field) -->
+            <div class="col-md-6 mb-4" *ngIf="donationForm.get('paymentMode')?.value === 'razorpay'">
+              <div class="form-group">
+                <label class="control-label mb-2">Razorpay No:<span style="color: red;">*</span></label>
+                <input type="text" class="form-control" matInput formControlName="razorpayNo" placeholder="Enter Razorpay No" required />
+                <div *ngIf="donationForm.get('razorpayNo')?.invalid && donationForm.get('razorpayNo')?.touched" class="text-danger">
+                  Please provide a valid Razorpay No.
+                </div>
+              </div>
+            </div>
+
+      <!-- Transaction Date -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label for="transactionDate" class="mb-2">Transaction Date:<span style="color: red;">*</span></label>
+          <input class="form-control" id="transactionDate" matInput type="date" formControlName="transactionDate">
+          <div *ngIf="donationForm.get('transactionDate')?.invalid && donationForm.get('transactionDate')?.touched" class="text-danger">
+            Please select a valid Transaction Date.
+          </div>
+        </div>
+      </div>
+
+
+          </div>
+
+
+
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

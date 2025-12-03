@@ -1,0 +1,10 @@
+@if (isShowAlert) {
+  <mtx-alert type="info" dismissible (closed)="onAlertDismiss()">
+    🎉 Introducing
+    <a href="https://github.com/acrodata/gui" target="_blank">Acrodata GUI</a>
+    - A JSON powered GUI for configurable panels.
+    <a href="https://github.com/acrodata/gui" target="_blank">Learn more!</a>
+  </mtx-alert>
+}
+
+<app-dashboard-education-traning *ngIf="user.businessCategoryId === '3'" [user]="user"></app-dashboard-education-traning>

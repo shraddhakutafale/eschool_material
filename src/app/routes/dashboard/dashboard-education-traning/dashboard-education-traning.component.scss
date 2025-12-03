@@ -1,0 +1,112 @@
+.stat-card {
+  min-height: 100px !important;
+  padding: 8px !important;
+
+  mat-card-header {
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  mat-card-content {
+    padding: 0 !important;
+
+    h2 {
+      font-size: 1rem; // ~14px
+      margin: 0;
+    }
+
+    small {
+      font-size: 10px;
+    }
+  }
+
+  .mat-card-subtitle {
+    font-size: 18px;
+    line-height: 1;
+  }
+}
+.dash {
+  display: flex;
+  gap: 30px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.card {
+  flex: 1 1 22%; 
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 250px;
+}
+
+.card h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.card h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  background-color: rgba(255, 255, 255, 0.2);
+  height: 5px;
+  border-radius: 5px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background-color: #fff;
+  border-radius: 5px;
+}
+
+/* Card colors */
+.card.blue {
+  background-color: #007bff;
+}
+
+.card.purple {
+  background-color: #6a5acd;
+}
+
+.card.green {
+  background-color: #28a745;
+}
+
+.card.orange {
+  background-color: #1d8ce0;
+}
+.chart-height {
+  height: 412px;
+}
+.dash {
+  -ms-overflow-style: none;  
+  scrollbar-width: none;   
+}
+
+.dash::-webkit-scrollbar {
+  display: none;          
+}
+@media (max-width: 768px) {
+  .dash .card {
+    min-height: 126px; /* reduced height on mobile */
+    padding: 1rem;     /* optional: adjust padding */
+  }
+
+  .dash .card h2 {
+    font-size: 1rem;   /* smaller title */
+  }
+
+  .dash .card h1 {
+    font-size: 1.5rem; /* smaller main number */
+  }
+}
+mat-card {
+  padding: 16px;
+  margin-bottom: 20px;
+}

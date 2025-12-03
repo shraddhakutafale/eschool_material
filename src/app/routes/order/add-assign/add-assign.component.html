@@ -1,0 +1,29 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+    Add Customer Details
+  </h2>
+  
+  <mat-dialog-content>
+    <form [formGroup]="assignForm" (ngSubmit)="onSubmit()">
+      <!-- Subject Name -->
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <label for="name" class="form-label">Customer Name:</label>
+          <select class="form-control" id="customerName" formControlName="assignBy" placeholder="Select Customer">
+            <option *ngFor="let customer of list" [value]="customer.name">{{ customer.name }}</option>
+          </select>
+          <div *ngIf="assignForm.get('name')?.invalid && assignForm.get('name')?.touched" class="text-danger">
+            Please enter a valid Customer Name.
+          </div>
+        </div>
+      </div>
+  
+      <!-- Dialog Actions -->
+      <mat-dialog-actions align="end">
+        <button mat-raised-button mat-dialog-close>Close</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="assignForm.invalid" class="btn btn-primary btn-sm">
+          Submit
+        </button>
+      </mat-dialog-actions>
+    </form>
+  </mat-dialog-content>
+  

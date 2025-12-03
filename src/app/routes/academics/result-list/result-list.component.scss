@@ -1,0 +1,48 @@
+.rectangular-search-button {
+  width: 19%;
+  height: 56px;
+  border-radius: 0; /* Removes rounded corners */
+  border: 1px solid black; /* Black border */
+  background-color: rgb(255, 255, 255); /* Keeps background white */
+  color: black; /* Changes text color to black */
+  text-transform: none; /* Keeps text normal instead of uppercase */
+  font-size: 16px;
+  margin-top: -18px;
+  font-weight: 500;
+}.input-box {
+  display: inline-block;
+  padding: 5px;
+  border: 2px solid #000; /* Border */
+  border-radius: 5px;
+  text-align: center;
+  transform: translateX(-15px); /* Shift 10px left */
+}
+
+.input-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  text-align: left;
+  font-size: 16px;
+  background: transparent;
+}
+
+.search-btn {
+  width: 150px; /* Adjust width as needed */
+}
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.mat-table-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+// This ensures scroll only on smaller screens
+@media (max-width: 1024px) {
+  .mat-table {
+    min-width: 900px; // adjust depending on your column count
+  }
+}

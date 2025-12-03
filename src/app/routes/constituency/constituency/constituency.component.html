@@ -1,0 +1,119 @@
+
+<page-header class="bg-green-50" />
+
+<div class="row">
+  <div class="col-sm-12">
+    <button class="m-x-4" mat-flat-button color="success" style="float: right;" (click)="add()"><mat-icon>add</mat-icon>Add constituency</button>
+    <button class="m-x-4" mat-flat-button style="float: right;" (click)="filters()"><mat-icon>settings</mat-icon>Filter</button>
+    <!-- <button class="m-x-4" mat-flat-button style="float: right;" (click)="assign()"><mat-icon>assign</mat-icon>Assign</button> -->
+
+  </div>
+</div>
+
+<div class="row" style="margin-top: 10px;" *ngIf="showFields">
+    <div class="col-sm-12">
+     <mat-card class="filter">
+ <mat-card-content>
+  <!-- Row 1: Constituency Code, Name, State -->
+  <div class="row mb-3">
+    <div class="col-sm-4 d-flex align-items-center">
+      <label class="col-sm-5 text-end me-2">Constituency Code:</label>
+      <input type="text" [(ngModel)]="filter.constituencyCode" placeholder="Enter Code" class="form-control col-sm-7">
+    </div>
+
+    <div class="col-sm-4 d-flex align-items-center">
+      <label class="col-sm-5 text-end me-2">Constituency Name:</label>
+      <input type="text" [(ngModel)]="filter.constituencyName" placeholder="Enter Name" class="form-control col-sm-7">
+    </div>
+
+    <!-- <div class="col-sm-4 d-flex align-items-center">
+      <label class="col-sm-5 text-end me-2">State Name:</label>
+      <input type="text" [(ngModel)]="filter.stateName" placeholder="Enter State" class="form-control col-sm-7">
+    </div> -->
+  </div>
+
+  <!-- Row 2: Date Range & Start/End Dates -->
+  <!-- <div class="row mb-3">
+    <div class="col-sm-4 d-flex align-items-center">
+      <label class="col-sm-5 text-end me-2">Select Range:</label>
+      <mat-select
+        placeholder="Select Range"
+        class="form-control col-sm-7"
+        [(ngModel)]="filter.dateRange"
+        (selectionChange)="onDateRangeChange()"
+      >
+        <mat-option value="last7days">Last 7 Days</mat-option>
+        <mat-option value="last30days">Last 30 Days</mat-option>
+      </mat-select>
+    </div>
+
+    <div class="col-sm-4 d-flex align-items-center">
+      <label class="col-sm-5 text-end me-2">Start Date:</label>
+      <input type="date" [(ngModel)]="filter.startDate" class="form-control col-sm-7">
+    </div>
+
+    <div class="col-sm-4 d-flex align-items-center">
+      <label class="col-sm-5 text-end me-2">End Date:</label>
+      <input type="date" [(ngModel)]="filter.endDate" class="form-control col-sm-7">
+    </div>
+  </div> -->
+
+  <!-- Row 3: Action Buttons -->
+  <div class="row">
+    <div class="col-sm-12 d-flex justify-content-end">
+      <button mat-raised-button class="me-3" (click)="clearFilter()">
+        <mat-icon>settings_backup_restore</mat-icon>
+        Clear
+      </button>
+      <button mat-raised-button color="primary" (click)="filterSearch()">
+        <mat-icon>youtube_searched_for</mat-icon>
+        Search
+      </button>
+    </div>
+  </div>
+</mat-card-content>
+
+</mat-card>
+
+    </div>
+  </div>
+<!-- Separate paginator to handle total count -->
+<mat-paginator
+  [length]="totalRecords"
+  [pageSize]="pageSize"
+  [pageIndex]="page"
+  [pageSizeOptions]="[5, 10, 50, 100]"
+  (page)="changePage($event)"
+  (perPageChange)="changePageSize($event)"
+  >
+</mat-paginator>
+
+<mtx-grid style="margin-top: 20px;"
+  [data]="constituencyList"
+  [columns]="columns"
+  [loading]="isLoading"
+  [columnResizable]="columnResizable"
+  [multiSelectable]="multiSelectable"
+  [rowSelectable]="rowSelectable"
+  [hideRowSelectionCheckbox]="hideRowSelectionCheckbox"
+  [rowHover]="rowHover"
+  [rowStriped]="rowStriped"
+  [showToolbar]="showToolbar"
+  [toolbarTitle]="' Constituency Data Grid'"
+  [columnHideable]="columnHideable"
+  [columnSortable]="columnSortable"
+  [columnPinnable]="columnPinnable"
+  [expandable]="expandable"
+  [expansionTemplate]="expansionTpl"
+  [pageOnFront]="showPaginator"
+  [showPaginator]="showPaginator"
+  [pageSizeOptions]="[5, 10, 50, 100]"
+  [pageIndex]="0"
+  [pageSize]="5"
+  (sortChange)="changeSort($event)"
+  (selectionChange)="changeSelect($event)"
+>
+<ng-template #expansionTpl let-row>
+  <!-- You can customize what appears when a row is expanded -->
+  {{ row.orderDetails }}
+</ng-template>

@@ -1,0 +1,37 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Fees
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="feeForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <!-- Particular Name -->
+      <div class="col-md-6 mb-4" style="margin-top: 10px;">
+        <div class="form-group">
+          <label class="control-label" for="perticularName" class="mb-2">Perticular Name:</label>
+          <input class="form-control" id="perticularName" matInput formControlName="perticularName" placeholder="Perticular Name">
+          <div *ngIf="feeForm.get('perticularName')?.invalid && feeForm.get('perticularName')?.touched" class="text-danger">
+            Please provide a valid Perticular Name.
+        </div>
+        </div>
+      </div>
+
+      <!-- Amount -->
+      <div class="col-md-6 mb-4" style="margin-top: 10px;">
+        <div class="form-group">
+          <label class="control-label" for="amount" class="mb-2">Amount:</label>
+          <input class="form-control" id="amount" matInput type="number" formControlName="amount" placeholder="Amount">
+          <div *ngIf="feeForm.get('amount')?.invalid && feeForm.get('amount')?.touched" class="text-danger">
+            Please provide a valid Amount.
+        </div>
+        </div>
+      </div>
+
+    </div>
+
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="feeForm.invalid" class="btn btn-primary btn-sm">Submit</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

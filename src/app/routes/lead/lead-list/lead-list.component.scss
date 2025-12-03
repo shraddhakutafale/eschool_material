@@ -1,0 +1,83 @@
+
+.mat-table-scroll-wrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.mat-table {
+  width: 1000px; /* adjust depending on how many columns you have */
+}
+
+.mat-header-cell,
+.mat-cell {
+  white-space: nowrap;
+}
+
+.mat-header-cell[stickyEnd],
+.mat-cell[stickyEnd] {
+  position: sticky;
+  right: 0;
+  background: white;
+  z-index: 10;
+}
+
+// mat-cell:last-of-type,
+// mat-header-cell:last-of-type,
+// mat-footer-cell:last-of-type {
+//     padding-right: 70px !important;
+// }
+
+
+@media (max-width: 768px) {
+  mat-cell:last-of-type,
+  mat-header-cell:last-of-type,
+  mat-footer-cell:last-of-type {
+    padding-right: 70px !important;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .mat-header-cell,
+  .mat-cell {
+    font-size: 12px;
+  }
+
+  .mat-table {
+    min-width: 600px;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+}
+
+.d-flex {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.gap-2 {
+  gap: 10px; /* Adds spacing between buttons */
+}
+
+@media (max-width: 768px) {
+  .d-flex {
+    justify-content: right !important; /* Center buttons on mobile */
+  }
+}
+/* Optional: extra spacing for buttons on mobile */
+.button-group-top .btn {
+  min-width: 140px; /* optional: keep buttons wide enough */
+}
+
+@media (max-width: 576px) {
+  .button-group-top {
+    justify-content: center !important;
+  }
+  .button-group-top .btn {
+    flex: 1 1 100%; /* buttons take full width on mobile */
+    text-align: center;
+  }
+}
+

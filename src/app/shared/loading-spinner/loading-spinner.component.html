@@ -1,0 +1,12 @@
+<div *ngIf="visible" [ngClass]="inline ? 'inline-overlay' : 'overlay'" role="status" aria-live="polite">
+  <div class="spinner-box">
+    <!-- 🔵 Dot Loader -->
+    <div class="dot-loader">
+      <div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div>
+    </div>
+
+    <div *ngIf="message" class="msg">{{ message }}</div>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+
+
+.mat-header-cell,
+.mat-cell {
+  white-space: nowrap;
+}
+
+.mat-header-cell[stickyEnd],
+.mat-cell[stickyEnd] {
+  position: sticky;
+  right: 0;
+  background: white;
+  z-index: 10;
+}
+
+// mat-cell:last-of-type,
+// mat-header-cell:last-of-type,
+// mat-footer-cell:last-of-type {
+//     padding-right: 70px !important;
+// }
+
+
+@media (max-width: 768px) {
+  mat-cell:last-of-type,
+  mat-header-cell:last-of-type,
+  mat-footer-cell:last-of-type {
+    padding-right: 70px !important;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .mat-header-cell,
+  .mat-cell {
+    font-size: 12px;
+  }
+
+  .mat-table {
+    min-width: 600px;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+}
+
+.d-flex {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.gap-2 {
+  gap: 10px; /* Adds spacing between buttons */
+}
+
+@media (max-width: 768px) {
+  .d-flex {
+    justify-content: right !important; /* Center buttons on mobile */
+  }
+}
+.mat-table-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+// This ensures scroll only on smaller screens
+@media (max-width: 1024px) {
+  .mat-table {
+    min-width: 900px; // adjust depending on your column count
+  }
+}
+

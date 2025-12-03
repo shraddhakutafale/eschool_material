@@ -1,0 +1,64 @@
+<mat-dialog-content>
+    <form  class="form-horizontal">
+      <div class="row">
+        <!-- Item Name -->
+        <div class="col-sm-12">
+          <div class="form-group">
+            <label class="control-label col-sm-12 add-member-label">Field Name:&nbsp;</label>
+            <div class="col-sm-12">
+              <input class="form-control" matInput [(ngModel)]="fieldName" [ngModelOptions]="{standalone: true}" placeholder="Enter Item Category" required>
+             
+            </div>
+          </div>
+        </div>
+  
+
+       <!-- Description -->
+        <div class="col-sm-12">
+          <div class="form-group">
+            <label class="control-label col-sm-12 add-member-label">Field Description:&nbsp;</label>
+            <div class="col-sm-12">
+              <textarea class="form-control" matInput [(ngModel)]="fieldDescription" [ngModelOptions]="{standalone: true}" placeholder="Enter Field Description" required rows="4"></textarea>
+              
+            </div>
+          </div>
+        </div>
+
+        <!-- Field Type -->
+        <div class="col-sm-12">
+            <div class="form-group">
+              <label class="control-label col-sm-12 add-member-label">Field Type:&nbsp;</label>
+              <div class="col-sm-12">
+                <select class="form-select" [(ngModel)]="fieldType" [ngModelOptions]="{standalone: true}"  (change)="onFieldTypeChange($event)">
+                    <option [value]="'text'">Short Answer</option>
+                    <option [value]="'textarea'">Paragraph</option>
+                    <option [value]="'heading'">Heading</option>
+                    <option [value]="'sub-heading'">Sub-heading</option>
+                    <option [value]="'number'">Number</option>
+                    <option [value]="'email'">Email</option>
+                    <option [value]="'select'">Select</option>
+                    <option [value]="'checkbox'">Check Box</option>
+                    <option [value]="'radio'">Radio Button</option>
+                    <option [value]="'date'">Date</option>
+                    <option [value]="'time'">Time</option>
+                  </select>
+               
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="fieldType === 'select' || fieldType === 'radio' || fieldType === 'checkbox' " class="mb-3">
+            <label for="selectOptions" class="form-label">Enter Options (comma-separated)</label>
+            <!-- <input type="text" class="form-control" id="selectOptions" [(ngModel)]="selectOptions" name="selectOptions" placeholder="Enter options, e.g. Option 1, Option 2"> -->
+            <textarea class="form-control" id="selectOptions" [(ngModel)]="selectOptions" name="selectOptions"
+              placeholder="Enter options, e.g. Option 1, Option 2" rows="2"></textarea>
+          </div>
+      </div>
+    </form>
+</mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button mat-raised-button (click)="onClose()">Close</button> 
+    <button mat-raised-button color="primary" (click)="addField()">Submit</button>
+  </mat-dialog-actions>
+  

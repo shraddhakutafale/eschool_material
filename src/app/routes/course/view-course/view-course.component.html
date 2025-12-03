@@ -1,0 +1,45 @@
+<div class="dialog-container" (click)="close()">
+  <div class="id-card" (click)="$event.stopPropagation()">
+
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Course Image -->
+    <div class="course-image-container">
+      <img [src]="course.courseImage || '/images/heros/img1.jpeg'"
+           alt="Course Image" class="course-image">
+    </div>
+
+    <!-- Course Name -->
+    <h2 class="course-name">{{ course.courseName }}</h2>
+
+    <hr class="divider">
+
+    <!-- Course Description -->
+    <div class="info-section">
+      <p class="course-description" [innerHTML]="course.courseDesc"></p>
+    </div>
+
+    <!-- Price & Discount in 1 Row -->
+    <div class="info-row">
+      <div class="price-container">
+        <span class="final-price">₹{{ course.finalPrice }}</span>
+        <span class="discount">{{ course.discount }}% off</span>
+        <span class="original-price">₹{{ course.price }}</span>
+
+      </div>
+    </div>
+
+
+    <!-- Start Date & Duration in 1 Row -->
+    <div class="info-row">
+      <div class="info-item">
+        <strong>Start Date:</strong> {{ course.startDate | date: 'dd-MM-yyyy' }}
+      </div>
+      <div class="info-item">
+        <strong>Duration:</strong> {{ course.duration }}
+      </div>
+    </div>
+
+  </div>
+</div>

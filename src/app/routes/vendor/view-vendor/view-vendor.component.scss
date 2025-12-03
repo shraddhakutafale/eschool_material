@@ -1,0 +1,181 @@
+/* Background Overlay */
+.dialog-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+/* ID Card Styling */
+.id-card {
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+}
+
+.id-card:hover {
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Close Button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #ff4d4d;
+  font-size: 22px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+  color: #d40000;
+}
+
+/* Profile Section */
+.profile-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.vendor-photo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #007bff;
+  transition: transform 0.3s ease;
+}
+
+.vendor-photo:hover {
+  transform: scale(1.05);
+}
+
+/* Name & Category */
+.vendor-name {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 3px;
+}
+
+/* Divider */
+.divider {
+  height: 2px;
+  background: #007bff;
+  margin: 15px auto;
+  width: 60%;
+  border-radius: 5px;
+}
+
+/* Contact Info Section */
+.contact-info {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+/* Flexbox for Rows */
+.contact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 55px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* Remove Border for Last Row */
+.contact-row:last-child {
+  border-bottom: none;
+}
+
+/* Contact Item */
+.contact-item {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  min-width: 160px;
+}
+
+.contact-item.left {
+  text-align: left;
+}
+
+.contact-item.right {
+  text-align: right;
+}
+
+/* Labels & Values */
+.contact-item label {
+  font-weight: bold;
+  color: #333;
+  margin-right: 5px;
+}
+
+.contact-item span {
+  color: #555;
+  margin-right: 70px;
+}
+
+/* Address Full Row */
+.full-width {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  padding-top: 10px;
+}
+
+.full-width .contact-item {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+@media (max-width: 600px) {
+  .id-card {
+    padding: 20px;
+    max-width: 90%;
+  }
+
+  /* Keep Contact Rows Side-by-Side */
+  .contact-row {
+    flex-direction: row;  /* Ensure it remains in row format */
+    align-items: center;
+    justify-content: space-between;
+    gap: 55px; /* Maintain gap like desktop */
+  }
+
+  .contact-item {
+    flex-direction: row; /* Keep row layout */
+    justify-content: space-between;
+  }
+
+  .contact-item label,
+  .contact-item span {
+    font-size: 14px; /* Slightly reduce font size if needed */
+  }
+
+  .vendor-photo {
+    width: 90px;  /* Keep the same as desktop */
+    height: 90px;
+  }
+}
+

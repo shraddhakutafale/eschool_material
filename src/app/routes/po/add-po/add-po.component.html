@@ -1,0 +1,532 @@
+<div class="row">
+  <div class="col-lg-12">
+    <div class="quotation-container">
+      <!-- Centered Heading -->
+      <div class="quotation-header">
+        <h1>Purchase Order Form</h1>
+      </div>
+
+      <form [formGroup]="poForm">
+        <!-- Box for Form & Logo -->
+
+        <div >
+          <!-- Left Side - Quotation Form -->
+          <div class="quotation-form">
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <strong>Quotation Info</strong>
+                  </div>
+                  <div class="card-body">
+                    <!-- Quotation No -->
+                    <div class="form-group">
+                      <label for="poCode">
+                        Purchase Order:
+                        <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="poCode"
+                        class="form-control"
+                        placeholder="A00001"
+                        formControlName="poCode"
+                      />
+                      <!-- Error message below the input field -->
+                      <p
+                        *ngIf="poForm.get('poCode')?.invalid && poForm.get('poCode')?.touched"
+                        class="text-danger mt-1"
+                      >
+                        Po No is required
+                      </p>
+                    </div>
+
+                    <!-- Quotation Date -->
+                    <div class="form-group">
+                      <label for="poDate">
+                        Purchase Order Date:
+                        <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="date"
+                        id="poDate"
+                        class="form-control"
+                        formControlName="poDate"
+                      />
+                      <!-- Error message below the input field -->
+                      <p
+                        *ngIf="poForm.get('poDate')?.invalid && poForm.get('poDate')?.touched"
+                        class="text-danger mt-1"
+                      >
+                        Po Date is required
+                      </p>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="taxInvoiceNumber">
+                        Tax Invoice Number:
+                        <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="taxInvoiceNumber"
+                        class="form-control"
+                        placeholder="Enter Tax Invoice Number"
+                        formControlName="taxInvoiceNumber"
+                      />
+                    </div>
+
+                    <div class="form-group">
+                      <label>Upload Invoice</label>
+                      <input type="file"  />
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Card: Client Info -->
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <strong>Client Info</strong>
+                  </div>
+                  <div class="card-body">
+                    <div class="quotation-box-right">
+                      <div class="quotation-form-right">
+                        <div class="row g-3">
+                          <!-- Client Business Name -->
+                          <div class="col-12">
+                            <div class="row">
+                              <div class="col-md-4">
+                                <label class="form-label" for="clientBusinessName">
+                                  Client Name:
+                                </label>
+                              </div>
+                              <div class="col-md-8">
+                                <input
+                                type="text"
+                                class=" form-control"
+                                placeholder="Enter  Vendor"
+                                formControlName="businessNameFor"
+                                [matAutocomplete]="auto"
+                                (keyup)="searchVendor($event)"
+                                (click)="onVendorChange($event)"
+                              />
+                              <mat-autocomplete #auto="matAutocomplete">
+                                <mat-option>
+                                  <a style="cursor: pointer; text-decoration: underline; color: blue" (click)="addVendor()">Add Vendor</a>
+                                </mat-option>
+                                <mat-option *ngFor="let vendor of Vendors" [value]="vendor.name">
+                                  {{ vendor.name }}
+                                </mat-option>
+                              </mat-autocomplete>
+                                <p class="error" *ngIf="poForm.get('businessNameFor')?.invalid && poForm.get('businessNameFor')?.touched" class="text-danger">
+                                Vendor Name is required
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Client Phone -->
+
+                          <div class="col-12">
+                            <div class="row">
+                              <div class="col-md-4">
+                                <label class="form-label" for="phoneFor">Mobile No:</label>
+                              </div>
+                              <div class="col-md-8">
+                                <input
+                                  type="text"
+                                  class="form-control"
+                                  id="phoneFor"
+                                  placeholder="Enter Client's Mobile"
+                                  formControlName="phoneFor"
+                                />
+                              </div>
+                            </div>
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+
+
+        <div class="wide-container mt-4">
+          <!-- Shipping Details Section -->
+          <div class="row g-4">
+            <div class="col-12">
+              <!-- <div class="d-flex align-items-center">
+                <input
+                  type="checkbox"
+                  id="shippingDetailsCheckbox"
+                  class="me-2"
+                  (change)="toggleShippingDetails($event)"
+                />
+                <label for="shippingDetailsCheckbox" class="fw-bold">Add Shipping Details</label>
+              </div> -->
+            </div>
+
+            <!-- Cards Section (using ngClass to control visibility) -->
+            <div class="col-12">
+              <div class="row g-4">
+                <!-- Shipped From Card (in the first row) -->
+                <div class="col-md-6" [ngClass]="{ 'd-none': !showShippingDetails }">
+                  <div class="card shadow p-4" style="height: 350px">
+                    <div class="d-flex">
+                      <h5 class="fw-bold me-auto">Shipped From</h5>
+                      <!-- Align heading to the left -->
+                    </div>
+                    <div class="mb-3 row d-flex align-items-center mt-3">
+                      <label class="col-md-3 form-label" for="shippedFromBusinessName">
+                        Business Name
+                      </label>
+                      <div class="col-md-9">
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="shippedFromBusinessName"
+                          placeholder="Enter Business Name"
+                        />
+                      </div>
+                    </div>
+                    <div class="mb-3 row d-flex align-items-center">
+                      <label class="col-md-3 form-label" for="shippedFromCountry">
+                        Select Country
+                      </label>
+                      <div class="col-md-9">
+                        <select class="form-control" id="shippedFromCountry">
+                          <option>Select Country</option>
+                          <option>India</option>
+                          <option>USA</option>
+                          <option>UK</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="mb-3 row d-flex align-items-center">
+                      <label class="col-md-3 form-label" for="shippedFromPostalCode">
+                        Postal Code
+                      </label>
+                      <div class="col-md-9">
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="shippedFromPostalCode"
+                          placeholder="Enter Postal Code"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Shipped To Card (in the first row) -->
+                <div class="col-md-6" [ngClass]="{ 'd-none': !showShippingDetails }">
+                  <div class="card shadow p-4" style="height: 350px">
+                    <div class="d-flex">
+                      <h5 class="fw-bold me-auto">Shipped To</h5>
+                      <!-- Align heading to the left -->
+                    </div>
+                    <div class="mb-3 row d-flex align-items-center mt-3">
+                      <label class="col-md-3 form-label" for="shippedToBusinessName">
+                        Client's Business Name
+                      </label>
+                      <div class="col-md-9">
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="shippedToBusinessName"
+                          placeholder="Enter Client's Business Name"
+                        />
+                      </div>
+                    </div>
+                    <div class="mb-3 row d-flex align-items-center">
+                      <label class="col-md-3 form-label" for="shippedToCountry">Select Country</label>
+                      <div class="col-md-9">
+                        <select class="form-control" id="shippedToCountry">
+                          <option>Select Country</option>
+                          <option>India</option>
+                          <option>USA</option>
+                          <option>UK</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="mb-3 row d-flex align-items-center">
+                      <label class="col-md-3 form-label" for="shippedToPostalCode">Postal Code</label>
+                      <div class="col-md-9">
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="shippedToPostalCode"
+                          placeholder="Enter Postal Code"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Transport Details Card (in the second row) -->
+                <div class="col-md-6" [ngClass]="{ 'd-none': !showShippingDetails }">
+                  <div class="card shadow p-4" style="height: 350px">
+                    <div class="d-flex">
+                      <h5 class="fw-bold me-auto">Transport Details</h5>
+                      <!-- Align heading to the left -->
+                    </div>
+
+                    <div class="mb-3 row d-flex align-items-center">
+                      <label class="col-md-3 form-label" for="transportCompany">
+                        Select Transporter
+                      </label>
+                      <div class="col-md-9">
+                        <select class="form-control" id="transportCompany">
+                          <option>Select Transporter</option>
+                          <option>Transporter 1</option>
+                          <option>Transporter 2</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="mb-3 row d-flex align-items-center">
+                      <label class="col-md-3 form-label" for="distance">Distance (km)</label>
+                      <div class="col-md-9">
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="distance"
+                          placeholder="Enter Distance in km"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wide-container mt-4">
+          <!-- Select Item & GST Button -->
+          <!-- <div class="d-flex gap-3">
+            <select class="form-select w-50">
+              <option selected>Select Item</option>
+              <option value="Laptop">Laptop</option>
+              <option value="Mouse">Mouse</option>
+              <option value="Keyboard">Keyboard</option>
+              <option value="Monitor">Monitor</option>
+              <option value="Headphones">Headphones</option>
+            </select>
+
+            <button (click)="openGstPopup()" class="btn btn-outline-primary text-primary w-25">
+              <i class="bi bi-percent"></i>
+              Edit GST
+            </button>
+          </div>
+   -->
+
+
+          <div class="wide-container mt-4">
+            <!-- FormArray for items -->
+            <ng-container formArrayName="items" >
+              <!-- Loop through each item in the FormArray -->
+              <div
+                class="table-responsive mt-3 border p-3"
+
+              >
+                <table class="table table-borderless">
+                  <thead class="table-primary">
+                    <tr>
+                      <th class="text-center">Item</th>
+                      <th class="text-center">Item Code</th>
+                      <th class="text-center">Unit Name</th>
+                      <th class="text-center">Unit Size</th>
+                      <th class="text-center">Quantity</th>
+                      <th class="text-center">Rate</th>
+                      <th class="text-center">Amount</th>
+                      <th class="text-center"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
+                      <!-- Item Name -->
+                      <td>
+                        <input
+                          type="text"
+                          class="editable text-center form-control"
+                          placeholder="Enter Item Name"
+                          formControlName="itemName"
+                          [matAutocomplete]="auto"
+                          (keyup)="searchItem($event)"
+                        />
+                        <mat-autocomplete #auto="matAutocomplete">
+                          <mat-option>
+                            <a style="cursor: pointer; text-decoration: underline; color: blue" (click)="addItem()">Add Item</a>
+                          </mat-option>
+                          <mat-option *ngFor="let item of filteredItems" (onSelectionChange)="getDetailsOfItem(item, i)" [value]="item.itemName">
+                            {{ item.itemName }}
+                          </mat-option>
+                        </mat-autocomplete>
+
+
+                      </td>
+                      <!-- Item Code -->
+                      <td>
+                        <input
+                          type="text"
+                          class="editable text-center form-control"
+                          placeholder="Enter Item Code"
+                          formControlName="itemCode"
+                          [readonly]="true"
+                        />
+                      </td>
+                      <!-- Unit -->
+                      <td>
+                        <input
+                          type="text"
+                          class="editable text-center form-control"
+                          placeholder="Enter Unit Name"
+                          formControlName="unitName"
+                          [readonly]="true"
+                        />
+                      </td>
+                      <!-- size -->
+
+                      <td>
+                        <input
+                          type="text"
+                          class="editable text-center form-control"
+                          placeholder="Enter Unit Size"
+                          formControlName="unitSize"
+                          [readonly]="true"
+                        />
+                      </td>
+                      <!-- Quantity -->
+                      <td>
+                        <input
+                          type="number"
+                          class="editable text-center form-control"
+                          placeholder="Enter Quantity"
+                          formControlName="quantity"
+                          (change)="calculateAmount(i)"
+                        />
+                      </td>
+                      <!-- Rate -->
+                      <td>
+                        <input
+                          type="number"
+                          class="editable text-center form-control"
+                          placeholder="Enter Rate"
+                          formControlName="rate"
+                          (change)="calculateAmount(i)"
+                        />
+                      </td>
+                      <!-- Amount -->
+                      <td>
+                        <input
+                          type="text"
+                          class="editable text-center form-control"
+                          placeholder="Enter Amount"
+                          formControlName="amount"
+                          [readonly]="true"
+                          (change)="calculateAmount(i)"
+                        />
+                      </td>
+                      <!-- Remove Button -->
+                      <td class="text-center">
+                        <button
+                          class="btn btn-danger btn-sm"
+                          (click)="removeItem(i)"
+                        >
+                          <i class="bi bi-x-lg"></i>
+                        </button>
+                      </td>
+                    </tr>
+
+                    <!-- Action Buttons Row (Optional for duplication or other actions) -->
+                    <tr>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </ng-container>
+
+            <!-- Button to add a new item (new section) -->
+            <div class="text-center mt-3">
+              <button
+                class="btn btn-outline-primary border-primary text-primary"
+                (click)="addNewItem()">
+                + Add New Item
+              </button>
+            </div>
+          </div>
+
+
+        </div>
+        <div class="container mt-4">
+          <div class="row">
+            <!-- Left Side: Existing Container -->
+            <div class="col-12 col-md-7 p-3">
+              <div class="wide-container">
+                <!-- Your existing table or section -->
+              </div>
+            </div>
+
+            <!-- Right Side: Pricing Details -->
+            <div class="col-12 col-md-5 p-3 text-md-end text-center">
+              <p class="mb-2">
+                <strong>Total Items:</strong>
+                <span formControlName="totalItems">{{ poForm?.get('totalItems')?.value }}</span>
+              </p>
+              <p class="mb-2">
+                <strong>Actual Total Price:</strong>
+                <span formControlName="totalPrice">₹{{ poForm?.get('totalPrice')?.value | number: '1.2-2' }}</span>
+              </p>
+            
+              <!-- <p class="mb-2">
+                <strong>GST :</strong>
+                <span formControlName="gstTax">{{ poForm?.get('gstTax')?.value | number: '1.2-2' }}</span>
+              </p> -->
+              <p class="mb-2">
+                <strong>GST ({{ gstPercentage | number:'1.0-2' }}%) :</strong>
+                <span formControlName="gstTax">{{ poForm?.get('gstTax')?.value | number: '1.2-2' }}</span>
+              </p>
+              
+
+              
+
+              <p class="mb-2">
+                <strong>Discount Amount:</strong>
+                <span formControlName="discount"> - {{ poForm?.get('discount')?.value | number: '1.2-2' }}</span>
+              </p>
+
+              <hr class="my-2" />
+              <p class="mt-2">
+                <strong>Total:</strong>
+                <span formControlName="totalPayableAmount">₹{{totalPayableAmount | number: '1.2-2' }}</span>
+              </p>
+
+              <button class="btn btn-primary w-100 w-md-75 mt-3" >
+                <i class="bi bi-pencil"></i> Add Signature
+              </button>
+            </div>
+          </div>
+        </div>
+
+        </form>
+      <div class="text-center mt-4">
+        <button class="btn btn-primary text-primary" style="width: 300px; font-size: 20px;"   (click)="saveData()">
+          <i class="bi bi-save"></i> Save
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

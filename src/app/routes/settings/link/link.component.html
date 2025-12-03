@@ -1,0 +1,101 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <!-- Top Bar with Buttons -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-shop-window"></i>
+      Add New Link
+    </h4>
+    <div>
+      <button class="btn btn-success rounded-pill" (click)="addLink()">
+        <i class="bi bi-check2"></i>
+        Save Link
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="linkForm">
+    <div class="row">
+      <!-- Left Column -->
+      <div class="col-md-8">
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3">Link Details</h5>
+
+          <div class="row">
+            <!-- Category with Mat-Select -->
+            <div class="col-md-8 mb-3">
+              <label class="form-label d-flex justify-content-between align-items-center">
+                <span>Category <span class="text-danger">*</span></span>
+                <span>
+                  <button type="button" class="btn btn-sm btn-outline-primary me-1" (click)="onAddCategory()" title="Add Category">
+                    <i class="bi bi-plus-circle"></i>
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-danger" (click)="onDeleteCategory()" title="Delete Category">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </span>
+              </label>
+
+    <div class="col-md-12 mb-3">
+  <label class="form-label">Select Category:</label>
+  <mat-select
+    placeholder="Select Category"
+    class="form-control w-100"
+    formControlName="categoryName"
+    required
+  >
+    <!-- Default option -->
+    <mat-option [value]="'social-icons'">Social-Icons</mat-option>
+
+    <!-- Dynamic options from itemCategories -->
+    <mat-option *ngFor="let category of itemCategories" [value]="category.categoryName">
+      {{ category.itemCategoryName }}
+    </mat-option>
+  </mat-select>
+
+  <!-- Validation Message -->
+  <p *ngIf="linkForm.get('categoryName')?.invalid && linkForm.get('categoryName')?.touched" class="text-danger">
+    Please Select Category
+  </p>
+</div>
+
+
+            </div>
+
+
+            <!-- Label Name -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Label Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" formControlName="labelName" placeholder="Enter Label Name" />
+              <div *ngIf="linkForm.get('labelName')?.invalid && linkForm.get('labelName')?.touched" class="text-danger">
+                Please enter a valid label name.
+              </div>
+            </div>
+
+            <!-- Link -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Link <span class="text-danger">*</span></label>
+              <input type="url" class="form-control" formControlName="link" placeholder="Enter Link URL" />
+              <div *ngIf="linkForm.get('link')?.invalid && linkForm.get('link')?.touched" class="text-danger">
+                Please enter a valid link.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Profile Picture Upload -->
+      <div class="col-md-4">
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3">Upload Profile Picture</h5>
+          <label for="upload-profile" class="upload-box d-flex justify-content-center align-items-center border border-secondary rounded bg-light text-muted" style="height: 200px; width: 90%; cursor: pointer; text-align: center">
+            <span id="upload-text">Click to Upload</span>
+            <input type="file" id="upload-profile" class="d-none" accept="image/*" (change)="onFileChange($event)" />
+            <app-loading-spinner [visible]="isUploading" message="Uploading..."></app-loading-spinner>
+
+          </label>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

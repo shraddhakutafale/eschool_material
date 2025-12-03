@@ -1,0 +1,167 @@
+/* Main Dialog Container */
+.dialog-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  font-family: 'Poppins', sans-serif;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Close Button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: red;
+  transition: color 0.3s ease-in-out;
+}
+
+.close-btn:hover {
+  color: red;
+}
+
+/* Lead Card */
+.id-card {
+  text-align: center;
+  padding: 10px;
+}
+
+/* Lead Name */
+.lead-name {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* Divider */
+.divider {
+  border: 0;
+  height: 1px;
+  background: #ddd;
+  margin: 10px 0;
+}
+
+/* Contact Info */
+.contact-info {
+  text-align: left;
+  padding: 10px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 5px; /* Adjust spacing between label and value */
+  margin-bottom: 8px; /* Reduced spacing for better alignment */
+}
+
+.contact-item strong {
+  color: #444;
+  font-size: 14px;
+  white-space: nowrap; /* Prevents wrapping */
+}
+
+.contact-item span {
+  font-size: 14px;
+  color: #666;
+  white-space: nowrap; /* Prevents wrapping */
+}
+
+
+/* Status Dropdown */
+select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #f8f8f8;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+select:focus {
+  outline: none;
+  border-color: #007bff;
+  background: #fff;
+}
+
+/* Follow-Up Date Input */
+input[type="date"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #f8f8f8;
+  transition: all 0.3s ease;
+}
+
+input[type="date"]:focus {
+  outline: none;
+  border-color: #007bff;
+  background: #fff;
+}
+
+/* Textarea for Remarks */
+textarea {
+  width: 100%;
+  height: 60px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #f8f8f8;
+  resize: none;
+  transition: all 0.3s ease;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #007bff;
+  background: #fff;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -55%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Save Button */
+.button-container {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.save-btn {
+  width: 100%;
+  padding: 10px;
+  background: #007bff;
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+}
+
+.save-btn:hover {
+  background: #0056b3;
+}

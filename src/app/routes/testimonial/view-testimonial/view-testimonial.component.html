@@ -1,0 +1,29 @@
+<div class="dialog-container">
+  <div class="testimonial-card">
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+    <!-- Profile Image -->
+    <div class="profile-section">
+      <img [src]="getImageUrl(testimonial.profilePic)" alt="User Image" class="user-image">
+    </div>
+
+    <!-- Name and Designation Centered -->
+    <div class="customer-name"><strong>{{ testimonial.name }}</strong></div>
+    <div class="designation">{{ testimonial.designation }}</div>
+
+    <!-- Selectable Rating -->
+    <div class="rating">
+      <ng-container *ngFor="let star of stars; let i = index">
+        <span
+          (click)="selectRating(i + 1)"
+          [ngClass]="{'filled-star': i < testimonial.rating, 'empty-star': i >= testimonial.rating}">
+          &#9733;
+        </span>
+      </ng-container>
+    </div>
+
+    <!-- Testimonial Message as Textarea -->
+    <textarea [(ngModel)]="testimonial.message" class="testimonial-textarea" rows="4" placeholder="Write your message..."></textarea>
+  </div>
+</div>

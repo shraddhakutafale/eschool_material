@@ -1,0 +1,104 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Add SMTP 
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="smtpForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+
+      <!-- Protocol -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Protocol:</label>
+          <input class="form-control" matInput formControlName="protocol" placeholder="Enter Protocol">
+          <div *ngIf="smtpForm.get('protocol')?.invalid && smtpForm.get('protocol')?.touched" class="text-danger">
+            Protocol is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- SMTP Host -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">SMTP Host:</label>
+          <input class="form-control" matInput formControlName="smtpHost" placeholder="Enter SMTP Host">
+          <div *ngIf="smtpForm.get('smtpHost')?.invalid && smtpForm.get('smtpHost')?.touched" class="text-danger">
+            SMTP Host is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- SMTP Port -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">SMTP Port:</label>
+          <input class="form-control" matInput type="number" formControlName="smtpPort" placeholder="Enter SMTP Port">
+          <div *ngIf="smtpForm.get('smtpPort')?.invalid && smtpForm.get('smtpPort')?.touched" class="text-danger">
+            SMTP Port is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- From Mail -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">From Email:</label>
+          <input class="form-control" matInput type="email" formControlName="fromMail" placeholder="Enter From Email">
+          <div *ngIf="smtpForm.get('fromMail')?.invalid && smtpForm.get('fromMail')?.touched" class="text-danger">
+            From Email is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- SMTP User -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">SMTP User:</label>
+          <input class="form-control" matInput formControlName="smtpUser" placeholder="Enter SMTP User">
+          <div *ngIf="smtpForm.get('smtpUser')?.invalid && smtpForm.get('smtpUser')?.touched" class="text-danger">
+            SMTP User is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- SMTP Password -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">SMTP Password:</label>
+          <input class="form-control" matInput type="password" formControlName="smtpPass" placeholder="Enter SMTP Password">
+          <div *ngIf="smtpForm.get('smtpPass')?.invalid && smtpForm.get('smtpPass')?.touched" class="text-danger">
+            SMTP Password is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- Updated User ID -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Updated User ID:</label>
+          <input class="form-control" matInput formControlName="updUserId" placeholder="Enter Updated User ID">
+          <div *ngIf="smtpForm.get('updUserId')?.invalid && smtpForm.get('updUserId')?.touched" class="text-danger">
+            Updated User ID is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- Updated Datetime -->
+      <div class="col-md-6 mb-4">
+        <div class="form-group">
+          <label class="control-label mb-2">Updated Datetime:</label>
+          <input class="form-control" matInput type="datetime-local" formControlName="updDatetime">
+          <div *ngIf="smtpForm.get('updDatetime')?.invalid && smtpForm.get('updDatetime')?.touched" class="text-danger">
+            Updated Datetime is required.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <mat-dialog-actions align="end">
+      <button mat-raised-button mat-dialog-close>Close</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="smtpForm.invalid" class="btn btn-primary btn-sm">Submit</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

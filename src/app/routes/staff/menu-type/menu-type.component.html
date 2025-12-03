@@ -1,0 +1,23 @@
+<h2 mat-dialog-title class="bg-primary text-white p-3">Add Type</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="menuForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      
+      <!-- Title Field -->
+      <div class="col-md-12 mb-4 mt-2">
+        <label class="form-label">Title</label>
+        <input type="text" class="form-control" placeholder="Enter Title" formControlName="title" />
+      </div>
+
+ 
+
+    </div>
+
+    <!-- Actions -->
+    <mat-dialog-actions align="end">
+      <button mat-button mat-dialog-close class="me-2">Cancel</button>
+      <button mat-raised-button color="primary" type="submit" >Submit</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

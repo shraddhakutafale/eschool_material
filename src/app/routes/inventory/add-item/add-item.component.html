@@ -1,0 +1,191 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<mat-dialog-title>Items</mat-dialog-title>
+
+<mat-dialog-content>
+  <form [formGroup]="itemForm" class="form-horizontal">
+    <div class="row">
+
+      <!-- Item Name -->
+      <div class="col-sm-12">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label" style="font-size: 15px;">Item Name&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="itemName" placeholder="Enter Item Name" required>
+            <div *ngIf="itemForm.get('itemName')?.touched && itemForm.get('itemName')?.invalid" class="error-text">
+              Please provide a valid Item Name.
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Brand Name -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label" style="font-size: 15px;">Brand Name&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="brandName" placeholder="Enter brand Name" required>
+            <div *ngIf="itemForm.get('brandName')?.touched && itemForm.get('brandName')?.invalid" class="error-text">
+              Please provide a valid Brand Name.
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Category Name -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label" style="font-size: 15px;">Category Name&nbsp;</label>
+          <div class="col-sm-12">
+            <mat-select formControlName="itemCategoryId" placeholder="Select Category" class="form-control" required>
+              <mat-option *ngFor="let category of itemCategories" [value]="category.itemCategoryId">{{ category.itemCategoryName }}</mat-option>
+            </mat-select>
+            <div *ngIf="itemForm.get('itemCategoryId')?.touched && itemForm.get('itemCategoryId')?.invalid" class="error-text">
+              Please select a valid Category.
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+        <!-- MRP -->
+        <div class="col-sm-4">
+          <div class="form-group">
+            <label class="control-label col-sm-12 add-member-label" style="font-size: 15px;">MRP&nbsp;</label>
+            <div class="col-sm-12">
+              <input type="number" class="form-control" matInput formControlName="mrp" placeholder="Enter MRP" required>
+              <div *ngIf="itemForm.get('mrp')?.touched && itemForm.get('mrp')?.invalid" class="error-text">
+                Please enter a valid MRP.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GST -->
+        <div class="col-sm-4">
+          <div class="form-group">
+            <label class="control-label col-sm-12 add-member-label" style="font-size: 15px;">GST&nbsp;</label>
+            <div class="col-sm-12">
+              <input type="number" class="form-control" matInput formControlName="gstPercentage" placeholder="Enter GST" required>
+              <div *ngIf="itemForm.get('gstPercentage')?.touched && itemForm.get('gstPercentage')?.invalid" class="error-text">
+                Please enter a valid GST.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Min Stock Level -->
+        <div class="col-sm-4">
+          <div class="form-group">
+            <label class="control-label col-sm-12 add-member-label" style="font-size: 15px;">Min Stock&nbsp;</label>
+            <div class="col-sm-12">
+              <input type="number" class="form-control" matInput formControlName="minStockLevel" placeholder="Enter Minimum Stock Level">
+              <div *ngIf="itemForm.get('minStockLevel')?.touched && itemForm.get('minStockLevel')?.invalid" class="error-text">
+                Please enter a valid Minimum Stock Level.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unit -->
+
+        <div class="col-sm-6">
+          <div class="form-group">
+            <label class="control-label col-sm-12 add-member-label" style="font-size: 15px;">Unit&nbsp;</label>
+            <div class="col-sm-12">
+              <mat-select formControlName="unit" placeholder="Select Unit" class="form-control" required>
+                <mat-option *ngFor="let unit of units" [value]="unit.unitId">{{ unit.unitName }}</mat-option>
+              </mat-select>
+              <div *ngIf="itemForm.get('unit')?.touched && itemForm.get('unit')?.invalid" class="error-text">
+                Please select a valid Unit.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Min Stock Level -->
+        <div class="col-sm-6">
+          <div class="form-group">
+            <label class="control-label col-sm-12 add-member-label" style="font-size: 15px;">Item Size&nbsp;</label>
+            <div class="col-sm-12">
+              <input type="number" class="form-control" matInput formControlName="unitSize" placeholder="Enter Item Size">
+            </div>
+          </div>
+        </div>
+
+        <!-- Discount Type -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label" style="font-size: 15px;">Discount Type&nbsp;</label>
+          <div class="col-sm-12">
+            <mat-select formControlName="discountType" placeholder="Select Discount Type" class="form-control">
+              <mat-option value="Amount">Amount</mat-option>
+              <mat-option value="Percentage">Percentage</mat-option>
+            </mat-select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Discount -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label" style="font-size: 15px;">Discount&nbsp;</label>
+          <div class="col-sm-12">
+            <input type="number" class="form-control" matInput formControlName="discount" placeholder="Enter Discount Percentage">
+            <div *ngIf="itemForm.get('discount')?.touched && itemForm.get('discount')?.invalid" class="error-text">
+              Please provide a valid Discount.
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- Barcode -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label" style="font-size: 15px;">Barcode&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="barcode" placeholder="Enter Barcode" required>
+            <div *ngIf="itemForm.get('barcode')?.touched && itemForm.get('barcode')?.invalid" class="error-text">
+              Please enter a valid Barcode.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HSN Code -->
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label" style="font-size: 15px;">HSN Code&nbsp;</label>
+          <div class="col-sm-12">
+            <input class="form-control" matInput formControlName="hsnCode" placeholder="Enter HSN Code" required>
+            <div *ngIf="itemForm.get('hsnCode')?.touched && itemForm.get('hsnCode')?.invalid" class="error-text">
+              Please enter a valid HSN Code.
+            </div>
+          </div>
+        </div>
+      </div>
+
+   <!-- Description -->
+      <div class="col-sm-12">
+        <div class="form-group">
+          <label class="control-label col-sm-12 add-member-label" style="font-size: 15px;">Description&nbsp;</label>
+          <div class="col-sm-12">
+            <textarea class="form-control" matInput formControlName="description" placeholder="Enter Item Description" required rows="4"></textarea>
+            <div *ngIf="itemForm.get('description')?.touched && itemForm.get('description')?.invalid" class="error-text">
+              Please enter a valid Description
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button (click)="onClose()">Close</button> <!-- Close button triggers onClose() -->
+  <button mat-raised-button color="primary" (click)="onSubmit()">Submit</button>
+</mat-dialog-actions>
+

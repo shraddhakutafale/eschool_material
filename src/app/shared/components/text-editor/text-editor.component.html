@@ -1,0 +1,28 @@
+<div id="custom-toolbar">
+ 
+
+  <button style="margin: 10px;" type="button" class="btn btn-sm btn-outline-primary" (click)="openMedia('image')">
+              <i class="bi bi-image"></i> Add Image
+            </button>
+  <!-- <button (click)="openMedia('video')" type="button">
+    🎥
+  </button> -->
+</div>
+
+<quill-editor
+  [(ngModel)]="content"
+  [modules]="editorModules"
+  (onEditorCreated)="onEditorCreated($event)"
+  (onContentChanged)="onChange()"
+  style="height: 300px;">
+  
+</quill-editor>
+
+<!-- Media Library Popup -->
+<app-media-library
+  *ngIf="showMediaLibrary"
+  (mediaSelected)="onMediaSelected($event)"
+  (close)="showMediaLibrary = false">
+</app-media-library>
+
+

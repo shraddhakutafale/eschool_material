@@ -1,0 +1,32 @@
+<h2 mat-dialog-title class="course-title bg-primary text-white p-3">
+  Assign Fees
+</h2>
+
+<mat-dialog-content>
+  <table class="table table-striped table-bordered" style="width: 100%;">
+    <thead class="tbl-head">
+      <tr>
+        <th class="text-center">
+          <mat-checkbox type="checkbox" (change)="toggleAllRows($event.checked)" [checked]="isAllSelected()" [indeterminate]="isSomeSelected()"></mat-checkbox>
+        </th>
+        <th>Perticular Name</th>
+        <th>Fee Type</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let fee of fees">
+        <td class="text-center">
+          <mat-checkbox (change)="toggleRow(fee)" [checked]="selection.isSelected(fee)"></mat-checkbox>
+        </td>
+        <td>{{ fee.perticularName }}</td>
+        <td>{{ fee.feeType }}</td>
+        <td>{{ fee.amount }}</td>
+      </tr>
+    </tbody>
+  </table>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-raised-button mat-dialog-close>Close</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" class="btn btn-primary btn-sm">Submit</button>
+</mat-dialog-actions>

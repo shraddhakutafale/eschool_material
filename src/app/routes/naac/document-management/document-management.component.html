@@ -1,0 +1,48 @@
+<h2 mat-dialog-title class="bg-primary text-white p-3">Add Document</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="documentForm" (ngSubmit)="submit()">
+    <div class="row">
+      <!-- Name Field -->
+      <div class="col-md-12 mb-4 mt-2">
+        <label for="name" class="form-label">Name:</label>
+        <input formControlName="name" type="text" id="name" class="form-control" placeholder="Enter name" />
+        <div *ngIf="documentForm.get('name')?.invalid && documentForm.get('name')?.touched" class="text-danger">
+          Please enter a valid name.
+        </div>
+      </div>
+
+      <!-- Type Field -->
+      <div class="col-md-12 mb-4">
+        <label for="type" class="form-label">Type:</label>
+        <select formControlName="type" id="type" class="form-select" (change)="onTypeChange($event)">
+          <option value="" disabled>Select type</option>
+          <option value="jpeg">JPEG</option>
+          <option value="pdf">PDF</option>
+        </select>
+        <div *ngIf="documentForm.get('type')?.invalid && documentForm.get('type')?.touched" class="text-danger">
+          Please select a type.
+        </div>
+      </div>
+
+      <!-- File Upload Field -->
+      <div class="col-md-12 mb-4">
+        <label for="file" class="form-label">Choose File:</label>
+        <input
+          type="file"
+          id="file"
+          class="form-control"
+          (change)="onFileSelected($event)"
+          [attr.accept]="fileAcceptType"
+        />
+        <div *ngIf="fileError" class="text-danger">{{ fileError }}</div>
+      </div>
+    </div>
+
+   <mat-dialog-actions align="end">
+  <button mat-raised-button mat-dialog-close class="me-2">Close</button>
+  <button mat-raised-button color="primary" type="submit" [disabled]="documentForm.invalid">Submit</button>
+</mat-dialog-actions>
+
+  </form>
+</mat-dialog-content>

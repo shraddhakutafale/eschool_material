@@ -1,0 +1,19 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<div class="p-3">
+  <h5 class="mb-3">Add Category</h5>
+
+  <form [formGroup]="categoryForm">
+    <div class="form-group mb-3">
+      <label class="form-label">Category Name</label>
+      <input type="text" class="form-control" formControlName="categoryName" placeholder="Enter category name" />
+      <small class="text-danger" *ngIf="categoryForm.get('categoryName')?.touched && categoryForm.get('categoryName')?.invalid">
+        Category Name is required
+      </small>
+    </div>
+  </form>
+
+  <div class="text-end">
+    <button class="btn btn-secondary me-2" (click)="onClose()">Cancel</button>
+    <button class="btn btn-primary" (click)="onSubmit()">Add</button>
+  </div>
+</div>

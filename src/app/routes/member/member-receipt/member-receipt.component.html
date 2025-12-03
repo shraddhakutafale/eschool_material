@@ -1,0 +1,38 @@
+
+<div class="receipt-container" id="print-section">
+
+    <h2 class="text-center">SHRITEJ PRATISTHAN GADCHANDUR</h2>
+    <p class="text-center">TAH.KORPANA DIST.CHANDRAPUR</p>
+    <p class="text-center">Registration Number : Chandrapur/0000354/2024</p>
+    <p class="text-center">Contact : 9373177947</p>
+    <p class="text-center">E-mail : <a href="mailto:shritejfoundation@gmail.com">shritejfoundation&#64;gmail.com</a></p>
+    <h2 class="text-center"><u>REGISTRATION RECEIPT</u></h2>
+    <div *ngIf="memberData">
+    <div class="row">
+      <div class="col-md-6"><strong>Receipt No :</strong>  {{memberData.receiptNo}} &nbsp;&nbsp;&nbsp;&nbsp;<strong>Date :</strong>  {{memberData.transactionDate }}</div>
+    </div>
+
+    <p><strong>RECEIVED & Thanks From </strong>: Shritej Foundation </p>
+    <p><strong>Name </strong>:  {{memberData.name}}</p>
+    <p><strong>Mobile No </strong>:  {{memberData.mobileNo}}</p>
+    <p><strong>Address </strong>:  {{memberData.address}}</p>
+    <p><strong>Aadhar No. </strong>:  {{memberData.aadharCard}}</p>
+    <p><strong>The sum of </strong>: {{memberData.fees}}</p>
+    <p><strong>Towards </strong>: <strong>Swayamsewak</strong></p>
+
+    <h5 class="section-title">Terms & Conditions</h5>
+    <ul>
+        <li>Valid for one year.</li>
+    </ul>
+    <p class="terms text-center"><em>This is a computer-generated receipt.</em></p>
+    <h3 class="terms text-center">Thank You for Your Registration!</h3>
+
+  </div>
+  </div>
+    <!-- Buttons Section -->
+    <div class="button-group">
+      <button class="text-center" class="btn view-btn" (click)="print()">Print</button>
+    </div>
+
+
+

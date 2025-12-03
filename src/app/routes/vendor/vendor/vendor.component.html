@@ -1,0 +1,161 @@
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-person-plus"></i>
+      Add New Vendor
+    </h4>
+    <div>
+      <button class="btn btn-success rounded-pill" (click)="addVendor()">
+        <i class="bi bi-check2"></i>
+        Save Vendor
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="vendorForm">
+    <div class="row">
+      <div class="col-md-8">
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3">Vendor Information</h5>
+
+          <!-- Full Name & Vendor Type in One Row -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Vendor Type<span class="text-danger">*</span></label>
+              <mat-select placeholder="Select Vendor Type" class="form-control w-100" formControlName="vendorType">
+                <mat-option value="Retailers">Retailers</mat-option>
+                <mat-option value="Wholesalers">Wholesalers</mat-option>
+                <mat-option value="Manufacturers">Manufacturers</mat-option>
+                <mat-option value="Packaging and Courier Transport">Packaging and Courier Transport</mat-option>
+                <mat-option value="Service and Maintenance Providers">Service and Maintenance Providers</mat-option>
+                <mat-option value="Independent Vendors">Independent Vendors</mat-option>
+              </mat-select>
+              <div *ngIf="vendorForm.get('vendorType')?.invalid && vendorForm.get('vendorType')?.touched" class="text-danger">
+                Please select a vendor type.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Full Name<span class="text-danger">*</span></label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="name"
+                placeholder="Enter full name"
+              />
+              <div *ngIf="vendorForm.get('name')?.invalid && vendorForm.get('name')?.touched" class="text-danger">
+                Please enter a vendor Name.
+              </div>
+            </div>
+          </div>
+
+           <!-- Three-Column Layout: Vendor Code, Gender, DOB -->
+           <div class="row">
+            <!-- Vendor Code Input -->
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Vendor Code</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="vendorCode"
+                placeholder="Enter vendor code"
+              />
+            </div>
+
+            <!-- Gender Dropdown -->
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Gender</label>
+              <mat-select placeholder="Select Gender" class="form-control w-100" formControlName="gender">
+                <mat-option value="Male">Male</mat-option>
+                <mat-option value="Female">Female</mat-option>
+                <mat-option value="Other">Other</mat-option>
+              </mat-select>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Date of Birth</label>
+              <input type="date" class="form-control" formControlName="dateOfBirth" />
+            </div>
+
+
+           <!-- Mobile Number, Alternate Mobile Number, and Email in One Row -->
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <label class="form-label">Mobile Number<span class="text-danger">*</span></label>
+                  <input
+                    type="text"
+                    maxlength="10"
+                    class="form-control"
+                    formControlName="mobileNo"
+                    placeholder="Enter mobile number"
+                  />
+                  <div *ngIf="vendorForm.get('mobileNo')?.invalid && vendorForm.get('mobileNo')?.touched" class="text-danger">
+                    Please enter a valid mobile number.
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <label class="form-label">Alternate Mobile Number</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="alternateMobileNo"
+                    placeholder="Enter alternate mobile number"
+                  />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <label class="form-label">Email<span class="text-danger">*</span></label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    formControlName="emailId"
+                    placeholder="Enter email ID"
+                  />
+                  <div *ngIf="vendorForm.get('emailId')?.invalid && vendorForm.get('emailId')?.touched" class="text-danger">
+                    Please enter a valid email.
+                  </div>
+                </div>
+              </div>
+          </div>
+
+          <!-- Address Field -->
+          <!-- <div class="mb-3">
+            <label class="form-label">Address<span class="text-danger">*</span></label>
+            <textarea
+              class="form-control"
+              formControlName="address"
+              rows="3"
+              placeholder="Enter vendor address"
+            ></textarea>
+            <div *ngIf="vendorForm.get('address')?.invalid && vendorForm.get('address')?.touched" class="text-danger">
+              Please enter an address.
+            </div>
+          </div> -->
+        </div>
+      </div>
+
+      <!-- Profile Picture Upload -->
+      <div class="col-md-4">
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3">Upload Profile Picture</h5>
+          <label
+            for="upload-profile"
+            class="upload-box d-flex justify-content-center align-items-center border border-secondary rounded bg-light text-muted"
+            style="height: 200px; width: 90%; cursor: pointer; text-align: center"
+          >
+            <span id="upload-text">Click to Upload</span>
+            <input
+              type="file"
+              id="upload-profile"
+              class="d-none"
+              accept="image/*"
+              (change)="onFileChange($event)"
+            />
+          </label>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,140 @@
+<div class="edit-survey-container" *ngIf="surveyForm">
+  <h2>Edit Survey Form</h2>
+
+  <div class="row">
+    <!-- LEFT SIDE: Form Builder -->
+    <div class="col-md-7">
+      <form [formGroup]="surveyForm" (ngSubmit)="saveForm()" class="p-4 border rounded bg-light">
+
+        <!-- Add Field Button -->
+        <div class="text-end mb-3">
+          <button type="button" class="btn btn-success" (click)="openModal()">+ Add Field</button>
+        </div>
+
+        <!-- Header -->
+        <div class="mb-3" *ngIf="surveyForm.value.formHeader?.trim()">
+          <label class="form-label">Title</label>
+          <input type="text" class="form-control" formControlName="formHeader" />
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3" *ngIf="surveyForm.value.formDescripton?.trim()">
+          <label class="form-label">Footer Message</label>
+          <textarea class="form-control" formControlName="formDescripton"></textarea>
+        </div>
+
+        <!-- Footer -->
+        <div class="mb-3" *ngIf="surveyForm.value.footerMessage?.trim()">
+          <label class="form-label">Footer Message</label>
+          <textarea class="form-control" formControlName="footerMessage"></textarea>
+        </div>
+
+        <!-- Draggable Fields -->
+        <div cdkDropList class="cdk-drop-list" (cdkDropListDropped)="dropField($event)">
+          <div *ngFor="let field of formStructure; let i = index"
+               cdkDrag
+               class="inputfield-item d-flex align-items-center p-2 mb-2 border rounded bg-light">
+
+            <!-- Drag Icon -->
+            <div class="drag-icon me-2" cdkDragHandle style="cursor: move;">
+              <svg width="8" height="16" fill="#82828290" viewBox="0 0 256 512">
+                <path d="M0 96C0 69.49 21.49 48 48 48C74.51 48 96 69.49 96 96C96 122.5 74.51 144 48 144C21.49 144 0 122.5 0 96zM0 256C0 229.5 21.49 208 48 208C74.51 208 96 229.5 96 256C96 282.5 74.51 304 48 304C21.49 304 0 282.5 0 256zM96 416C96 442.5 74.51 464 48 464C21.49 464 0 442.5 0 416C0 389.5 21.49 368 48 368C74.51 368 96 389.5 96 416zM160 96C160 69.49 181.5 48 208 48C234.5 48 256 69.49 256 96C256 122.5 234.5 144 208 144C181.5 144 160 122.5 160 96zM256 256C256 282.5 234.5 304 208 304C181.5 304 160 282.5 160 256C160 229.5 181.5 208 208 208C234.5 208 256 229.5 256 256zM160 416C160 389.5 181.5 368 208 368C234.5 368 256 389.5 256 416C256 442.5 234.5 464 208 464C181.5 464 160 442.5 160 416z"/>
+              </svg>
+            </div>
+
+            <!-- Field Name -->
+            <input type="text" class="form-control me-2" [placeholder]="field.name" [value]="field.value || ''" disabled />
+
+            <!-- Remove Button -->
+            <button type="button" class="btn btn-sm text-danger" (click)="removeField(i)" title="Remove">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16">
+                <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3">Save</button>
+        
+      </form>
+    </div>
+
+    <!-- RIGHT SIDE: Mobile Preview -->
+    <div class="col-md-5 d-flex justify-content-center">
+  <div class="mobile-frame">
+    <h4 class="text-center fw-bold mb-4">{{ surveyForm?.value.formHeader || 'Untitled Form' }}</h4>
+    <form>
+      <div *ngFor="let field of formStructure" class="mb-3">
+        <label class="form-label">{{ field.name }}</label>
+        <ng-container [ngSwitch]="field.type">
+          <input *ngSwitchCase="'Short Answer'" type="text" class="form-control" [placeholder]="field.description" />
+          <textarea *ngSwitchCase="'Paragraph'" class="form-control" [placeholder]="field.description"></textarea>
+          <h4 *ngSwitchCase="'Heading'">{{ field.description }}</h4>
+          <h6 *ngSwitchCase="'Sub-heading'">{{ field.description }}</h6>
+          <input *ngSwitchCase="'Number'" type="number" class="form-control" [placeholder]="field.description" />
+          <input *ngSwitchCase="'Email'" type="email" class="form-control" [placeholder]="field.description" />
+          <select *ngSwitchCase="'Select'" class="form-select">
+            <option *ngFor="let option of field.options">{{ option }}</option>
+          </select>
+          <div *ngSwitchCase="'Check Box'">
+            <div *ngFor="let option of field.options">
+              <input type="checkbox" [id]="option" />
+              <label [for]="option">{{ option }}</label>
+            </div>
+          </div>
+          <div *ngSwitchCase="'Radio Button'">
+            <div *ngFor="let option of field.options">
+              <input type="radio" [name]="field.name" [id]="option" />
+              <label [for]="option">{{ option }}</label>
+            </div>
+          </div>
+          <input *ngSwitchCase="'Date'" type="date" class="form-control" />
+          <input *ngSwitchCase="'Time'" type="time" class="form-control" />
+          <input *ngSwitchDefault type="text" class="form-control" [placeholder]="field.description" />
+        </ng-container>
+      </div>
+    </form>
+    <div *ngIf="surveyForm?.value.footerMessage" class="mt-3 pt-2 text-center border-top text-muted">
+      {{ surveyForm.value.footerMessage }}
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  <!-- Add Field Modal -->
+  <div class="modal fade" #addFieldModalRef id="addFieldModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Add Field</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Field Name</label>
+            <input type="text" class="form-control" [(ngModel)]="fieldName" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Field Description</label>
+            <input type="text" class="form-control" [(ngModel)]="fieldDescription" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Field Type</label>
+            <select class="form-select" [(ngModel)]="fieldType" (change)="onFieldTypeChange()">
+              <option *ngFor="let type of fieldTypes" [value]="type">{{ type }}</option>
+            </select>
+          </div>
+          <div *ngIf="showOptionsInput()" class="mb-3">
+            <label class="form-label">Options (comma-separated)</label>
+            <textarea class="form-control" rows="2" [(ngModel)]="fieldOptions"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" (click)="saveField()" data-bs-dismiss="modal">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

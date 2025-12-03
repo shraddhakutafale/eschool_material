@@ -1,0 +1,66 @@
+<div class="dialog-container">
+  <div class="id-card">
+
+    <!-- Close Button -->
+    <button class="close-btn" (click)="close()">&times;</button>
+
+
+
+    <h2 class="lead-name">{{item.itemName }}</h2>
+
+    <hr class="divider">
+
+    <!-- Item Details -->
+    <div class="contact-info">
+      <div class="contact-item">
+        <strong>Brand Name:</strong> <br>
+        {{ item.brandName || 'N/A' }}
+      </div>
+      <div class="contact-item">
+        <strong>Item Category:</strong> <br>
+        {{ item.itemCategoryId || 'N/A' }}
+      </div>
+      <div class="contact-item">
+        <strong>Unit:</strong> <br>
+        {{ item.unit || 'N/A' }}
+      </div>
+      <div class="contact-item">
+        <strong>Unit Size:</strong> <br>
+        {{ item.unitSize || 'N/A' }}
+      </div>
+      <div class="contact-item">
+        <strong>MRP:</strong> <br>
+        {{ item.mrp || 'N/A' }}
+      </div>
+      <div class="contact-item">
+        <strong>Discount Type:</strong> <br>
+        {{ item.discountType || 'N/A' }}
+      </div>
+      <div class="contact-item">
+        <strong>Discount:</strong> <br>
+        {{ item.discount || 'N/A' }}
+      </div>
+      <div class="contact-item">
+        <strong>GST Percentage:</strong> <br>
+        {{ item.gstPercentage || 'N/A' }}
+      </div>
+      <div class="contact-item">
+        <strong>Barcode:</strong> <br>
+        {{ item.barcode || 'N/A' }}
+      </div>
+      <div class="contact-item">
+        <strong>HSN Code:</strong> <br>
+        {{ item.hsnCode || 'N/A' }}
+      </div>
+      <div class="contact-item">
+        <strong>Min Stock Level:</strong> <br>
+        {{ item.minStockLevel || 'N/A' }}
+      </div>
+      <div class="contact-item full-width">
+        <strong>Description:</strong> <br>
+        {{ item.description || 'N/A' }}
+      </div>
+    </div>
+
+  </div>
+</div>

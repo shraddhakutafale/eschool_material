@@ -1,0 +1,109 @@
+<div class="container mt-4 shadow-lg p-4 bg-white rounded">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+      <i class="bi bi-person-plus"></i>
+      Add New Event
+    </h4>
+    <div>
+      <button class="btn btn-success rounded-pill" (click)="addEvent()">
+        <i class="bi bi-check2"></i>
+        Save Event
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="eventForm">
+    <div class="row">
+      <!-- Left Side: Event Information & Course Details -->
+      <div class="col-md-8">
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3">Event Information</h5>
+
+          <div class="mb-3">
+            <label class="form-label">Event Name <span style="color: red;">*</span></label>
+            <input type="text" class="form-control" formControlName="eventName" placeholder="Enter Event name" />
+            <div *ngIf="eventForm.get('eventName')?.invalid && eventForm.get('eventName')?.touched" class="text-danger">
+              Please enter a valid Event Name.
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Start Date <span style="color: red;">*</span></label>
+              <input type="date" class="form-control" formControlName="startDate" />
+              <div *ngIf="eventForm.get('startDate')?.invalid && eventForm.get('startDate')?.touched" class="text-danger">
+                Please enter a valid Start Date.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">End Date </label>
+              <input type="date" class="form-control" formControlName="endDate" />
+              <div *ngIf="eventForm.get('endDate')?.invalid && eventForm.get('endDate')?.touched" class="text-danger">
+                Please enter a valid End Date.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Start Time </label>
+              <input type="time" class="form-control" formControlName="startTime" />
+              <div *ngIf="eventForm.get('startTime')?.invalid && eventForm.get('startTime')?.touched" class="text-danger">
+                Please enter a valid Start Time.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">End Time </label>
+              <input type="time" class="form-control" formControlName="endTime" />
+              <div *ngIf="eventForm.get('endTime')?.invalid && eventForm.get('endTime')?.touched" class="text-danger">
+                Please enter a valid End Time.
+              </div>
+            </div>
+
+
+          </div>
+        </div>
+
+        <!-- Course Description & Fees & Venue Section -->
+        <div class="card shadow-sm mb-4 p-3">
+          <mat-tab-group dynamicHeight>
+            <mat-tab>
+              <br />
+              <ng-template mat-tab-label>Event Description</ng-template>
+              <app-quill-editor formControlName="eventDesc"></app-quill-editor>
+            </mat-tab>
+            <mat-tab>
+              <br />
+              <ng-template mat-tab-label>
+                <span style="display: flex; align-items: center; gap: 5px;">
+                  Venue <span style="color: red; margin-left: auto;">*</span>
+                </span>
+              </ng-template>
+              <div class="col-md-12 mt-3">
+                <textarea class="form-control" formControlName="venue" placeholder="Enter Venue" rows="4"></textarea>
+                <div *ngIf="eventForm.get('venue')?.invalid && eventForm.get('venue')?.touched" class="text-danger">
+                  Please enter a valid Venue.
+                </div>
+              </div>
+            </mat-tab>
+          </mat-tab-group>
+        </div>
+      </div>
+
+      <!-- Right Side: Upload Profile Picture -->
+      <div class="col-md-4">
+        <div class="card shadow-sm mb-4 p-3">
+          <h5 class="mb-3"> Upload Event Image</h5>
+          <label for="upload-profile" class="upload-box d-flex justify-content-center align-items-center border border-secondary rounded bg-light text-muted"
+            style="height: 200px; width: 100%; cursor: pointer; text-align: center">
+            <span id="upload-text">Click to Upload</span>
+            <input type="file" id="upload-profile" class="d-none" accept="image/*" (change)="onFileChange($event)" />
+            <app-loading-spinner [visible]="isUploading" message="Uploading..."></app-loading-spinner>
+
+
+          </label>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

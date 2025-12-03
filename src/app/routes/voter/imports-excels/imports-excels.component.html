@@ -1,0 +1,81 @@
+<h2 mat-dialog-title class="bg-primary text-white p-3">
+  Import Excel File
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="excelForm" (ngSubmit)="import()">
+
+  <div class="row mb-4 mt-2">
+    <!-- State -->
+    <div class="col-md-6">
+      <label class="form-label">State <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="stateName" (change)="onStateChange($event)">
+        <option value="">Select State</option>
+        <option *ngFor="let state of stateList" [value]="state.state_name">
+          {{ state.state_name }}
+        </option>
+      </select>
+    </div>
+
+    <!-- District -->
+    <div class="col-md-6" *ngIf="districtList && districtList.length">
+      <label class="form-label">District <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="districtName">
+        <option value="">Select District</option>
+        <option *ngFor="let district of districtList" [value]="district.dist_name">
+          {{ district.dist_name }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row mb-4 mt-2">
+    <!-- Assembly Constituency -->
+    <div class="col-md-6">
+      <label class="form-label">Assembly Constituency <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="constituencyId">
+        <option value="">Select Assembly Constituency</option>
+        <option *ngFor="let part of parts" [value]="part.constituencyId">{{ part.constituencyName }}</option>
+      </select>
+    </div>
+
+    <!-- Part Number -->
+    <div class="col-md-6">
+      <label class="form-label">Part Number <span class="text-danger">*</span></label>
+      <select class="form-control" formControlName="partNumber" (change)="onPartChange($event)">
+        <option value="">Select Part Number</option>
+        <option *ngFor="let part of parts" [value]="part.partNo">{{ part.partId }} - {{part.partName}}</option>
+      </select>
+    </div>
+  </div>
+
+
+
+    <!-- Language -->
+     <div class="row mb-4 mt-2">
+      <div class="col-md-6">
+      <label class="form-label">Language <span class="text-danger">*</span></label>
+      <select class="form-control" formControlName="language">
+        <option value="">Select language</option>
+        <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
+      </select>
+      </div>
+    </div>
+    
+    <div class="mb-4 mt-2">
+      <label class="form-label">Choose Excel File</label>
+      <input type="file" #fileInput class="form-control" (change)="onFileChange($event)"
+        accept=".xlsx,.xls" />
+    </div>
+
+    <mat-dialog-actions align="end" class="gap-2">
+      <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3"
+        mat-dialog-close>
+        Close
+      </button>
+      <button type="submit" class="btn btn-primary btn-sm rounded-pill px-4">
+        Submit
+      </button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

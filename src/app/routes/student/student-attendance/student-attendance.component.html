@@ -1,0 +1,134 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<page-header class="bg-green-50" />
+
+<div class="row">
+  <div class="col-sm-12">
+    <button class="m-x-4" mat-flat-button color="success" style="float: right" (click)="add()">
+      <mat-icon>add</mat-icon>
+      Student Attendance
+    </button>
+    <button class="m-x-4" mat-flat-button style="float: right" (click)="filters()">
+      <mat-icon>settings</mat-icon>
+      Filter
+    </button>
+  </div>
+</div>
+
+
+
+
+<!-- Academic Year + Course + Paginator -->
+<div class="row align-items-center mt-3 g-3">
+  <div class="col-12 col-md-3">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Academic Year</mat-label>
+      <mat-select [(ngModel)]="filter.academicYear" (ngModelChange)="filterSearch()">
+        <mat-option *ngFor="let year of academicYears" [value]="year">{{ year }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="col-12 col-md-3">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Select Course</mat-label>
+      <mat-select [(ngModel)]="filter.itemId" (ngModelChange)="filterSearch()">
+        <mat-option *ngFor="let course of courses" [value]="course.itemId">{{ course.itemName }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="col-12 col-md-6 d-flex justify-content-md-end mt-2 mt-md-0">
+    <mat-paginator
+      [length]="totalRecords"
+      [pageSize]="pageSize"
+      [pageIndex]="page"
+      [pageSizeOptions]="[5, 10, 50, 100]"
+      (page)="changePage($event)">
+    </mat-paginator>
+  </div>
+</div>
+
+<!-- Table Wrapper for scrollable -->
+<div class="mat-table-wrapper mt-3" style="overflow-x: auto;">
+  <!-- Loader Spinner -->
+  <div *ngIf="isLoading" class="loader-container text-center py-3">
+    <mat-progress-bar mode="indeterminate" color="primary"></mat-progress-bar>
+  </div>
+
+  <table mat-table [dataSource]="dataSource" matSort class="mat-table" style="min-width: 900px;">
+    <!-- Columns -->
+    <ng-container matColumnDef="select">
+      <th mat-header-cell *matHeaderCellDef>
+        <mat-checkbox (change)="toggleAllRows($event.checked)" [checked]="isAllSelected()" [indeterminate]="isSomeSelected()"></mat-checkbox>
+      </th>
+      <td mat-cell *matCellDef="let row">
+        <mat-checkbox (change)="toggleRow(row)" [checked]="selection.isSelected(row)"></mat-checkbox>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="generalRegisterNo">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>General Register No</th>
+      <td mat-cell *matCellDef="let row">{{ row.generalRegisterNo }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="studentCode">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Student Code</th>
+      <td mat-cell *matCellDef="let row">{{ row.studentCode }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="firstName">
+      <th mat-header-cell *matHeaderCellDef>First Name</th>
+      <td mat-cell *matCellDef="let row">{{ row.firstName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="lastName">
+      <th mat-header-cell *matHeaderCellDef>Last Name</th>
+      <td mat-cell *matCellDef="let row">{{ row.lastName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="mobileNo">
+      <th mat-header-cell *matHeaderCellDef>Mobile No</th>
+      <td mat-cell *matCellDef="let row">{{ row.mobileNo }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="admissionDate">
+      <th mat-header-cell *matHeaderCellDef>Admission Date</th>
+      <td mat-cell *matCellDef="let row">{{ row.admissionDate }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="inTime">
+      <th mat-header-cell *matHeaderCellDef>In Time</th>
+      <td mat-cell *matCellDef="let row">
+        <input matInput type="time" [(ngModel)]="row.inTime">
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="outTime">
+      <th mat-header-cell *matHeaderCellDef>Out Time</th>
+      <td mat-cell *matCellDef="let row">
+        <input matInput type="time" [(ngModel)]="row.outTime">
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let row">{{ row.isMarkedPresent ? 'Present' : 'Absent' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="action" stickyEnd>
+      <th mat-header-cell *matHeaderCellDef>Action</th>
+      <td mat-cell *matCellDef="let row">
+        <mat-slide-toggle [(ngModel)]="row.isMarkedPresent" (change)="updateStudentAttendance(row)"></mat-slide-toggle>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && dataSource.data.length === 0" class="d-flex flex-column align-items-center justify-content-center py-5" style="min-height: 200px;">
+    <h5 class="text-muted mb-2">No students available</h5>
+    <p class="text-muted mb-0">Please add student details to view them here.</p>
+  </div>
+</div>
